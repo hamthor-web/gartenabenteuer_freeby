@@ -1,0 +1,30 @@
+# Entscheidungen und offene Fragen
+Stand 09.12.2026 · Konzeptphase
+
+## Festgehaltene Vorgaben von Heike
+- Kostenloses eigenständiges Schnupper-Leseabenteuer mit Würstchen als Hauptfigur, comicartige Bilder, kurze Lesetexte und zu ergänzende Denk-/Sprechblasen.
+- Richtige Leseantworten lassen zunächst entfärbte Bilder oder Gegenstände wieder farbig werden.
+- Wiederspielreiz durch echte Entscheidungen und unterschiedliche Handlungen, nicht lediglich ausgetauschte Farben oder Wörter.
+- Erste Geschichte: geheimnisvoller Garten. Häkelfiguren statt Knetfiguren; Würstchen, Drache und Blume wurden als Gestaltungsvorlagen erzeugt.
+- Figuren und interaktive Gegenstände für spätere flexible Verwendung freistellen; Hintergründe getrennt. Blume zunächst als Gestaltungsvorlage belassen, Freistellung nach Bedarf.
+- Gartenübersicht: bereits besuchte Bereiche bleiben über Spieldurchgänge hinweg farbig; unbesuchte Bereiche bleiben entfärbt. Drachenstartbahn gehört dazu.
+- Zu Beginn drei Kisten. Das Kind öffnet eine, findet einen Schlüssel mit einer Farbaufschrift und öffnet die dazu passende Eingangstür. Dahinter beginnt das Abenteuer. Die drei Türen sind ausdrücklich **Eingänge**, keine abschließenden Ausgänge.
+- Schlüssel kann später weitere Schlösser öffnen, beispielsweise am Bachwehr (Wasser für Samen) oder an einem Gartentor zum Hügel. Frühere Entscheidungen müssen Folgen haben.
+- Dieses Repository ist zentrale Spielakte für Entscheidungen und sämtliche spielbezogenen Materialien.
+
+## Gemeinsam weiterverfolgte Richtung
+- Verzweigte Wege, die sich wieder treffen, wobei Begleiter, Fundstücke und Schlüssel erhalten bleiben.
+- Keine Sackgassen aufgrund eines fehlenden Schlüssels; andere Erlebnisse ermöglichen (Konzeptvorschlag).
+- Gemeinsame technische Grundlage für mögliche weitere kostenlose Würstchen-Geschichten; Einzel-Apps oder Sammlung offen.
+- Gartenübersicht als möglicher Startbildschirm; keine erzwungene Vollständigkeit.
+- Farbneutrale Schlüssel mit lesbarer Aufschrift vorgeschlagen, damit die Aufgabe nicht allein visuell gelöst wird.
+
+## Noch nicht entschieden
+- Feste oder wechselnde Zuordnung der Schlüssel zu Kisten; Symbole der Kisten.
+- Konkrete Zuordnung zusätzlicher Schlösser zu ROT/GELB/BLAU, genaue Wege hinter den Eingängen.
+- Anzahl der Gartenbereiche und Enden; genaue Karte und Namen.
+- Dauerhafte Einfärbung beim Betreten oder nach Abschluss einer Szene; zwei oder drei Fortschrittsstufen.
+- Abschlussbilder/gespeicherte vollständige Comics zusätzlich zur Karte.
+- Texte, Humor, Figurencharaktere, Gartenschnecke, konkrete Aufgaben und Videos.
+- Zielgruppe im Detail, Dauer, technische Plattform, Veröffentlichung und Vertrieb.
+- Keine Freigabe zur produktiven Implementierung oder App-Veröffentlichung aus diesem Dokument ableiten.
