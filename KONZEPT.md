@@ -52,3 +52,19 @@ Gartenkarte als mögliche Start- und Rückkehransicht. Grau = unbesucht, farbig 
 Heike schlägt statt der langsamen Gartenschnecke einen Derwisch als unterstützende Figur vor. Dieser gibt unterwegs kurze, vom aktuellen Spielzustand abhängige Lesehinweise. Beispiel: Wenn Würstchen den roten Schlüssel besitzt, lautet der Hinweis „Mit deinem roten Schlüssel kannst du die blaue Tür öffnen.“ Danach bewegt sich Würstchen durch den Garten, entdeckt mehrere Türen und muss sich an die genannte Zielfarbe erinnern, um die richtige zu öffnen. Die spätere Türfarbe muss also nicht mit der Schlüsselaufschrift übereinstimmen. Dies erweitert die bisherige Idee gleichfarbiger Schlüssel und Schlösser; die drei Eingangstüren bleiben zunächst wie besprochen gleichfarbig zugeordnet.
 
 Ergänzende Vorschläge von Aven: Derwisch erscheint kurz an passenden Stellen, ohne das Bewegungstempo vorzugeben. Hinweis verschwindet nach dem Lesen; Wiederaufruf als freiwillige Hilfe ohne Strafe. Zwischen Hinweis und Ziel ein bis zwei kleine Wege oder Begegnungen; später auch räumliche Merkmale, etwa „die blaue Tür neben dem Brunnen“. Falsche Tür: freundlicher Hinweis, erneutes Suchen möglich. Keine Zeitvorgabe. Ziel und tatsächlich öffnbare Schlösser müssen mit dem aktuellen Schlüssel und der Handlung übereinstimmen; keine Sackgasse. Gestaltung des Derwischs, endgültiger Ersatz der Schnecke, Wegsteuerung und konkrete Schlossregeln bleiben offen. Keine Implementierungsfreigabe.
+
+## Erweiterungsidee: kurze Spielstationen aus bestehenden Lesespielen (09.12.2026)
+Heike schlägt vor, an einzelnen Gartenstationen sehr kurze Spielansätze aus den anderen Lesespielen zu integrieren, beispielsweise ein Memory mit sechs Karten oder eine Der-die-das-Aufgabe. Die Schnupper-App kann so verschiedene Spielprinzipien erlebbar machen.
+
+Vorschläge von Aven (nicht beschlossen): Jede Station soll eine erzählerische Funktion haben und nicht als beliebige Unterbrechung erscheinen. Mögliche Zuordnungen:
+| Station | Mini-Spiel | Folge |
+| --- | --- | --- |
+| Schmetterlingswiese | Memory mit sechs Karten, drei Wort-Bild-Paare | Schmetterling verrät Samenversteck |
+| Alter Brunnen | Drei Wörter nach der/die/das zuordnen | Kurbel und Wassereimer werden nutzbar |
+| Rankengarten | Gegensätze finden | Wollranken lösen sich, Flämmchen wird frei |
+| Höhle | Zwei Wörter, ein Ding | Schatztruhe öffnet sich |
+| Drachenstartbahn | Stimmt das? mit drei kurzen Sätzen | Starterlaubnis |
+| Zauberhügel | Eigenschaften zuordnen | Geeigneten Pflanzplatz finden |
+| Gartenhäuschen (möglicher zusätzlicher Ort) | Satzsalat | Zusammengesetzter Satz verrät ein Geheimnis |
+
+Pro Durchgang nur wenige kurze Stationen, abhängig vom gewählten Weg; bei Wiederbesuchen wechselnde passende Aufgaben denkbar. Keine Zeitmessung als bisheriger Vorschlag. Spielerische Belohnungen und Handlungsfolgen statt isolierter Punkte; keine Sackgassen. Bestehende Spielmechaniken möglichst wiederverwenden, nicht ungeprüft vollständige Spiele übernehmen. Welche Stationen, Inhalte, Aufgabenanzahl und technische Wiederverwendung tatsächlich umgesetzt werden, bleibt offen. Keine Entwicklungsfreigabe.
