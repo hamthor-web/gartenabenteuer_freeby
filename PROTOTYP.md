@@ -1,0 +1,17 @@
+# Prototypstand
+Stand 09.12.2026
+
+Ein interaktiver Chat-Prototyp (AppBlock, HTML/CSS/JavaScript) wurde im Gespräch erstellt. Er ist ein Entwurf, keine veröffentlichte App. Der ursprüngliche Quellcode ist bisher nur im Gespräch vorhanden; eine eigenständige Datei wurde dort nicht erzeugt. Die spätere Konzeptentwicklung ist im Prototyp noch nicht umgesetzt.
+
+## Bisherige Funktionen laut Entwurf
+- Start, lila Tor (Leseaufgabe), Wahl Schmetterling/Rascheln, Samen/Flämmchen, Brunnen, Wahl Treppe/Hügel, Schlussaufgabe, vier Enden.
+- SVG-Platzhalterbilder, Farbwechsel nach korrekter Antwort, kurze Rückmeldungen, A+/A− und Neustart.
+- Vier Abschlussbilder als symbolische Sammlung, Wiederlesen des erlebten Comics.
+- Sammlung nur im laufenden Sitzungszustand, keine persistente Speicherung.
+- Keine Geräteprüfung oder unabhängige Funktionsabnahme erfolgt.
+
+## Noch einzubauen, wenn die Entwicklung freigegeben wird
+Drei Kisten und beschriftete Schlüssel vor drei Eingangstüren; Schlüsselzustand und zusätzliche Schlösser; freie Entscheidungen mit Folgen; Gartenkarte und dauerhaft farbige besuchte Bereiche; Häkel-Assets; gegebenenfalls Videos, Geräusche und Musik. Konkrete Aufgaben und vollständige Handlung zuerst abstimmen.
+
+## Nächster konzeptioneller Schritt
+Einstieg und Gartenstruktur verbindlich ausarbeiten, danach einzelne Handlungen mit Lesetexten, Entscheidungen, Rückmeldungen und benötigten Medien. Erst anschließend Produktionscode bzw. einen aktualisierten spielbaren Prototyp erstellen. Kein Deployment beauftragt.
