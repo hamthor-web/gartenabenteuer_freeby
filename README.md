@@ -20,6 +20,6 @@ Konzept in Arbeit. Ein erster Chat-Prototyp mit vier Ausgängen wurde erstellt; 
 
 Entscheidungen von Heike ausdrücklich kennzeichnen; Vorschläge nicht als Beschlüsse behandeln. Geplant, implementiert, getestet und veröffentlicht getrennt dokumentieren. Neue Entscheidungen hier fortlaufend ergänzen, frühere Fassungen nachvollziehbar halten. Keine eigenmächtige Veröffentlichung oder Änderungen an bestehenden anderen Spielen.
 
-Dieses Repository ist öffentlich. Keine persönlichen Daten, Zugangsdaten oder privaten Inhalte eintragen. Das Repository selbst ist nicht gleichbedeutend mit einer veröffentlichten App.
+Dieses Repository ist privat (Sichtbarkeit am 09.12.2026 geprüft). Keine persönlichen Daten, Zugangsdaten oder privaten Inhalte eintragen. Das Repository selbst ist nicht gleichbedeutend mit einer veröffentlichten App.
 
 Übergreifende Ideen zur möglichen kostenlosen Würstchen-Reihe (Garten, großer Wind, geheimnisvolle Kiste) bleiben in der Ideensammlung der Arbeitszentrale; hier liegt das Material des Gartenabenteuers. Die Entscheidung zwischen drei Einzel-Apps und einer gemeinsamen Sammlung ist offen.
