@@ -1,5 +1,5 @@
 # Figuren, Bildsprache und Medienplan
-Stand 09.12.2026
+Stand 10.12.2026
 
 ## Bildsprache
 Häkel-/Amigurumi-Figuren und textile Miniaturwelt; ergänzend Filz, Wolle und natürliche Materialien möglich. Bestehende Würstchen-Gestalt als Referenz, nicht durch beliebige Stockbilder ersetzen. Figuren und interaktive Gegenstände als separate transparente PNGs; Hintergründe ohne Figuren; Videos als zusammengesetzte Szenen. Blume zunächst nur Gestaltungsvorlage, einzelne Wachstumsstadien später bei Bedarf.
@@ -11,6 +11,7 @@ Häkel-/Amigurumi-Figuren und textile Miniaturwelt; ergänzend Filz, Wolle und n
 | gekrönter_schlafanzug_wurstkönig.png | erzeugte Würstchen-Häkelfigur | Gestaltungsvorlage |
 | süsses_amigurumi_drachenbaby_flämmchen.png | erzeugte Drachen-Häkelfigur | Gestaltungsvorlage |
 | a_highly_detailed_realistic_amigurumi_crochet_to.png | Blumen-Entwurf mit Hintergrund, Ansichten und Wachstumsstadien | Gestaltungsvorlage, noch nicht freistellen |
+| derwisch-haekelfigur.png | Derwisch, wiederkehrender Hinweisgeber | Von Heike als Figur freigegeben (10.12.2026); PNG 1170 × 1344, transparenter Hintergrund; Binär-Upload noch offen |
 
 Originaldateien sind zum Zeitpunkt der Dokumentation noch nicht als Binärdateien im Repository abgelegt. Keine erfundenen Asset-Pfade. Stock-/Suchbilder aus dem Gespräch sind keine verbindlichen Assets.
 
