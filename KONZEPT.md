@@ -4,6 +4,9 @@ Stand 09.12.2026 · Entwurf, nicht endgültig
 ## Grundprinzip
 Richtige Leseantworten verändern die Bilder. Freie Entscheidungen verändern die Handlung. Frühere Erlebnisse verändern spätere Möglichkeiten. Kein Zeitdruck als bisheriger Vorschlag. Das Lesen soll Handlung ermöglichen, nicht aus zusammenhanglosen Übungen bestehen.
 
+## Verbindliche Bildsprache (10.12.2026)
+Handelnde Figuren und besondere bewegliche bzw. magische Gegenstände: Häkeloptik. Hintergründe, Landschaften und feste Umgebungsobjekte: Filzoptik. Keine Mischtechnik innerhalb einzelner Elemente. Die [Verbindliche Gestaltungsgrundlage](docs/GESTALTUNGSGRUNDLAGE.md) hat Vorrang vor früheren Materialvorschlägen; die Handlungsentwürfe bleiben unverändert.
+
 ## Aktueller Einstieg
 Würstchen steht vor einer Gartenmauer mit drei Türen und drei Kisten. Es wählt eine Kiste, liest die Aufschrift des Schlüssels (ROT, GELB oder BLAU) und öffnet die passende Tür. Schlüssel bleibt dabei, möglichst jederzeit lesbar. Keine Entscheidung darüber getroffen, ob die Türen direkt unterschiedliche Wege eröffnen oder zunächst zu einem gemeinsamen Ort führen.
 

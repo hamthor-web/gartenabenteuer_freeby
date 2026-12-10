@@ -2,7 +2,7 @@
 Stand 10.12.2026 · Vorschlag von Aven zur gemeinsamen Weiterentwicklung, keine endgültige Freigabe und kein Produktionscode.
 
 ## Ziel
-Eine kurze, eigenständige kostenlose Leseabenteuer-App in einer Häkel-/Wollwelt. Lesen ermöglicht Handlungen, freie Entscheidungen verändern Erlebnisse, frühere Entscheidungen bleiben wirksam. Die Gartenkarte speichert besuchte Bereiche dauerhaft farbig. Keine Zeitmessung und kein Zwang zur Vollständigkeit als Entwurfsregeln.
+Eine kurze, eigenständige kostenlose Leseabenteuer-App in einer Filzlandschaft mit gehäkelten handelnden Figuren und besonderen beweglichen/magischen Gegenständen (siehe [verbindliche Gestaltungsgrundlage](GESTALTUNGSGRUNDLAGE.md)). Lesen ermöglicht Handlungen, freie Entscheidungen verändern Erlebnisse, frühere Entscheidungen bleiben wirksam. Die Gartenkarte speichert besuchte Bereiche dauerhaft farbig. Keine Zeitmessung und kein Zwang zur Vollständigkeit als Entwurfsregeln.
 
 ## Bewegungsmodell und Orte
 Vorschlag: Stationen mit sichtbaren Gartenwegen; das Kind wählt an einer Weggabelung, Würstchen läuft animiert zur nächsten Szene. Keine Joystick-Steuerung nötig. Drei Eingangstüren führen über kurze unterschiedliche Wegszenen zu einer gemeinsamen Gabelung mit Derwisch-Begegnung. Der Derwisch kann an mehreren Orten auftauchen, kein dauerhaft festgelegter Standort. Wahl Blumenwiese (Samen) oder Rankengarten (Flämmchen); Zusammenführung am alten Brunnen. Dort mehrere Türen/Wege zu Höhle, Zauberhügel, Bachgarten und Drachenstartbahn. Der Bach liegt zwischen Brunnen, Wiese und Höhle; räumliche Details offen. Gartenkarte zeigt besuchte Orte, aber nicht die Lösung des aktuellen Merkauftrags. Karte ist keine Teleportation; Rückkehr nach Abschluss möglich.

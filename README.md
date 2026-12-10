@@ -1,7 +1,7 @@
 # Würstchen und der geheimnisvolle Garten
 
 Kostenloses interaktives Leseabenteuer für Grundschulkinder. Arbeitstitel.
-Stand: 09.12.2026.
+Stand: 10.12.2026.
 
 Dieses Repository ist die zentrale, verbindliche Ablage für alles, was dieses Spiel betrifft: Entscheidungen, Entwürfe, Texte, Medien, Prototypen, später Code, Tests und Veröffentlichungsstände.
 
@@ -10,7 +10,10 @@ Dieses Repository ist die zentrale, verbindliche Ablage für alles, was dieses S
 - [Entscheidungen und offene Fragen](ENTSCHEIDUNGEN.md)
 - [Handlungs- und Spielkonzept](KONZEPT.md)
 - [Medienplan und Figuren](MEDIEN.md)
+- [Verbindliche Gestaltungsgrundlage](docs/GESTALTUNGSGRUNDLAGE.md)
 - [Prototypstand](PROTOTYP.md)
+
+**Verbindliche Bildsprache:** Handelnde Figuren und besondere bewegliche/magische Objekte in Häkeloptik; Landschaft und Umgebung in Filzoptik, keine Mischtechnik innerhalb einzelner Elemente.
 
 ## Status
 

@@ -2,18 +2,18 @@
 Stand 10.12.2026
 
 ## Bildsprache
-Häkel-/Amigurumi-Figuren und textile Miniaturwelt; ergänzend Filz, Wolle und natürliche Materialien möglich. Bestehende Würstchen-Gestalt als Referenz, nicht durch beliebige Stockbilder ersetzen. Figuren und interaktive Gegenstände als separate transparente PNGs; Hintergründe ohne Figuren; Videos als zusammengesetzte Szenen. Blume zunächst nur Gestaltungsvorlage, einzelne Wachstumsstadien später bei Bedarf.
+Verbindlich seit 10.12.2026: Handelnde Figuren und besondere bewegliche/magische Gegenstände in Häkeloptik; Hintergründe, Landschaften und Umgebungsobjekte in Filzoptik. Keine Mischtechnik innerhalb eines Elements. Details und erste Assetliste: [Verbindliche Gestaltungsgrundlage](docs/GESTALTUNGSGRUNDLAGE.md). Bestehende Würstchen-Gestalt als Referenz, nicht durch beliebige Stockbilder ersetzen. Figuren und interaktive Gegenstände als separate transparente PNGs; Hintergründe ohne Figuren; Videos als zusammengesetzte Szenen. Blume zunächst nur Gestaltungsvorlage, einzelne Wachstumsstadien später bei Bedarf.
 
 ## Vorhandene Originaldateien aus dem Chat
 | Datei | Rolle | Stand |
 | --- | --- | --- |
-| 1000273298.png | ursprüngliche Würstchen-Bildreferenz | vorhanden im Chat |
-| gekrönter_schlafanzug_wurstkönig.png | erzeugte Würstchen-Häkelfigur | Gestaltungsvorlage |
-| süsses_amigurumi_drachenbaby_flämmchen.png | erzeugte Drachen-Häkelfigur | Gestaltungsvorlage |
-| a_highly_detailed_realistic_amigurumi_crochet_to.png | Blumen-Entwurf mit Hintergrund, Ansichten und Wachstumsstadien | Gestaltungsvorlage, noch nicht freistellen |
-| derwisch-haekelfigur.png | Derwisch, wiederkehrender Hinweisgeber | Von Heike als Figur freigegeben (10.12.2026); PNG 1170 × 1344, transparenter Hintergrund; Binär-Upload noch offen |
+| [wuerstchen-original.webp](assets/referenzen/wuerstchen-original.webp) | ursprüngliche Würstchen-Bildreferenz | im Repository vorhanden |
+| [wuerstchen-haekelfigur.png](assets/referenzen/wuerstchen-haekelfigur.png) | Würstchen-Häkelfigur | Gestaltungsvorlage vorhanden |
+| [flaemmchen-haekelfigur.png](assets/referenzen/flaemmchen-haekelfigur.png) | Drachen-Häkelfigur | Gestaltungsvorlage vorhanden |
+| [zauberblume-entwurf.png](assets/referenzen/zauberblume-entwurf.png) | Blumenentwurf | Gestaltungsvorlage, noch nicht freistellen |
+| [derwisch-haekelfigur.png](assets/figuren/derwisch-haekelfigur.png) | Derwisch, wiederkehrender Hinweisgeber | freigegebene Figur, im Repository vorhanden |
 
-Originaldateien sind zum Zeitpunkt der Dokumentation noch nicht als Binärdateien im Repository abgelegt. Keine erfundenen Asset-Pfade. Stock-/Suchbilder aus dem Gespräch sind keine verbindlichen Assets.
+Die fünf Bildpfade sind am 10.12.2026 im main-Baum geprüft. Stock-/Suchbilder aus dem Gespräch sind keine verbindlichen Assets.
 
 ## Bildplan
 Kisten, neutraler Schlüssel mit wechselbarer Textaufschrift, drei Eingangstüren, Gartenkarte, Schmetterling, Samen, Ranken, Brunnen, Bachwehr, Höhlengitter, Kristalle, Hügeltor, Hügel, Pflanzstadien, Startbahn und Windsack. Erst konkrete Szenen ausarbeiten, dann benötigte Einzelbilder und freigestellte Varianten erstellen. Kleine Farb- und Öffnungseffekte bevorzugt programmieren.
@@ -34,7 +34,7 @@ Kisten, neutraler Schlüssel mit wechselbarer Textaufschrift, drei Eingangstüre
 Standbilder zuerst; Flow-Clips aus konsistenten Referenzbildern erstellen. Vorschlag 4–8 Sekunden je Clip, abhängig von verfügbaren Funktionen. Keine Schrift oder gesprochenen Worte in Clips, Text im Spiel separat. Keine Flow-Credits ausgeben, bevor die jeweilige Szene ausgearbeitet ist.
 
 ## Musikidee
-Wiedererkennbares instrumentales Würstchen-Thema, auch für weitere Abenteuer verwendbar. Gezupfte Streicher, Klarinette, Marimba, Glockenspiel und sanfte Percussion; neugierig, verspielt, leicht verschmitzt, nicht hektisch, kein Gesang. Varianten: Start, Entdeckung, Verwandlung, Flug, Abschluss. Während des Lesens vorzugsweise Ruhe. Musik und Geräusche separat regelbar als Vorschlag. Noch keine Musik oder Videos erstellt.
+Wiedererkennbares instrumentales Würstchen-Thema, auch für weitere Abenteuer verwendbar. Gezupfte Streicher, Klarinette, Marimba, Glockenspiel und sanfte Percussion; neugierig, verspielt, leicht verschmitzt, nicht hektisch, kein Gesang. Varianten: Start, Entdeckung, Verwandlung, Flug, Abschluss. Während des Lesens vorzugsweise Ruhe. Musik und Geräusche separat regelbar als Vorschlag. Der Derwisch-Auftritt wurde separat erstellt und von Heike als fertig bezeichnet. Ein Video-Asset war im zuletzt geprüften main-Baum noch nicht vorhanden. Weitere Musik und Videos bleiben geplant.
 
 ## Beispielprompt für Flow (an textile Welt angepasst)
-Liebevolle Stop-Motion-Animation in einer märchenhaften textilen Miniaturwelt aus Wolle, Häkelarbeit und Filz. Verwende die Referenzbilder und behalte Aussehen und Proportionen der Figuren bei. Würstchen löst vorsichtig die Wollranken, in denen der kleine grüne Drache gefangen ist. Der Drache schüttelt sich, breitet fröhlich seine Flügel aus und niest eine winzige orangefarbene Wollflamme. Würstchen erschrickt kurz und lacht. Warme Beleuchtung, feste Kameraposition, keine Schnitte, keine Schrift, keine gesprochenen Worte. Leises Rascheln und lustiges Niesen.
+Liebevolle Stop-Motion-Animation in einer märchenhaften Filzlandschaft mit klar getrennten gehäkelten Figuren und magischen Objekten. Verwende die Referenzbilder und behalte Aussehen und Proportionen der Figuren bei. Würstchen löst vorsichtig die Wollranken, in denen der kleine grüne Drache gefangen ist. Der Drache schüttelt sich, breitet fröhlich seine Flügel aus und niest eine winzige orangefarbene Wollflamme. Würstchen erschrickt kurz und lacht. Warme Beleuchtung, feste Kameraposition, keine Schnitte, keine Schrift, keine gesprochenen Worte. Leises Rascheln und lustiges Niesen.

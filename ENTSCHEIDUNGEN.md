@@ -1,5 +1,5 @@
 # Entscheidungen und offene Fragen
-Stand 09.12.2026 · Konzeptphase
+Stand 10.12.2026 · Konzeptphase
 
 ## Festgehaltene Vorgaben von Heike
 - Kostenloses eigenständiges Schnupper-Leseabenteuer mit Würstchen als Hauptfigur, comicartige Bilder, kurze Lesetexte und zu ergänzende Denk-/Sprechblasen.
@@ -11,6 +11,12 @@ Stand 09.12.2026 · Konzeptphase
 - Zu Beginn drei Kisten. Das Kind öffnet eine, findet einen Schlüssel mit einer Farbaufschrift und öffnet die dazu passende Eingangstür. Dahinter beginnt das Abenteuer. Die drei Türen sind ausdrücklich **Eingänge**, keine abschließenden Ausgänge.
 - Schlüssel kann später weitere Schlösser öffnen, beispielsweise am Bachwehr (Wasser für Samen) oder an einem Gartentor zum Hügel. Frühere Entscheidungen müssen Folgen haben.
 - Dieses Repository ist zentrale Spielakte für Entscheidungen und sämtliche spielbezogenen Materialien.
+
+## Beschluss vom 10.12.2026 – Material und Bildsprache
+- Alle handelnden Figuren sowie besondere bewegliche und magische Objekte (z. B. Schlüssel, Zaubersamen, wegweisender Schmetterling) in Häkeloptik.
+- Alle Hintergründe, Landschaften und festen Umgebungsobjekte (einschließlich Türen und Kisten) in Filzoptik.
+- Keine Mischtechnik innerhalb eines einzelnen Elements; bewegliche Teile von Umgebungsobjekten bleiben Filz.
+- [Verbindliche Gestaltungsgrundlage](docs/GESTALTUNGSGRUNDLAGE.md). Dieser Beschluss ersetzt frühere abweichende Materialvorschläge.
 
 ## Gemeinsam weiterverfolgte Richtung
 - Verzweigte Wege, die sich wieder treffen, wobei Begleiter, Fundstücke und Schlüssel erhalten bleiben.
