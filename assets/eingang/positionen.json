@@ -1,0 +1,27 @@
+{
+  "width": 1672,
+  "height": 941,
+  "doors": {
+    "rot": {
+      "x": 356,
+      "y": 322,
+      "width": 266,
+      "height": 371,
+      "file": "filztuer-rot.png"
+    },
+    "gelb": {
+      "x": 716,
+      "y": 322,
+      "width": 269,
+      "height": 371,
+      "file": "filztuer-gelb.png"
+    },
+    "blau": {
+      "x": 1077,
+      "y": 322,
+      "width": 265,
+      "height": 371,
+      "file": "filztuer-blau.png"
+    }
+  }
+}
