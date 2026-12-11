@@ -217,6 +217,7 @@ function showDerwischHint(video) {
   figure.alt = 'Derwisch';
   figure.src = derwischPoster;
   video.replaceWith(figure);
+  landscape.querySelector('.key')?.remove();
   phase = 'derwisch-hint';
   say('Der Derwisch zeigt auf den Schlüssel.','Merk dir die Farbe auf deinem Schlüssel. Du brauchst ihn später noch.','','Auftritt noch einmal ansehen');
   const restart = document.createElement('button');

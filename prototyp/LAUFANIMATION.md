@@ -23,7 +23,7 @@ Die zehn Medien aus der ursprünglichen HTML-Spielprobe und die Spieltexte wurde
 
 ## Derwisch an der Weggabelung
 
-Sobald Würstchen vor der Gabelung steht, lässt sich der Auftritt über „Derwisch ansehen“ starten. Die Probe verwendet das [vorhandene Originalvideo](../assets/animationen/derwisch-auftritt-freistellung-v3.webm), unverändert mit Transparenz und Originalton. Format WebM, VP9 mit Alpha und Opus, 640 × 800 Pixel, 8,028 Sekunden. Der Derwisch erscheint rechts neben Würstchen. Nach dem Auftritt, bei „Zum Hinweis“ oder falls der Clip nicht abgespielt werden kann, zeigt ein aus dem Video erzeugtes Standbild den Derwisch. Der Hinweis bleibt lesbar und die Animation lässt sich noch einmal abspielen.
+Sobald Würstchen vor der Gabelung steht, lässt sich der Auftritt über „Derwisch ansehen“ starten. Die Probe verwendet das [vorhandene Originalvideo](../assets/animationen/derwisch-auftritt-freistellung-v3.webm), unverändert mit Transparenz und Originalton. Format WebM, VP9 mit Alpha und Opus, 640 × 800 Pixel, 8,028 Sekunden. Der Derwisch erscheint rechts neben Würstchen. Nach dem Auftritt, bei „Zum Hinweis“ oder falls der Clip nicht abgespielt werden kann, zeigt ein aus dem Video erzeugtes Standbild den Derwisch. Der Hinweis bleibt lesbar und die Animation lässt sich noch einmal abspielen. Sobald der Merksatz erscheint, verschwindet das Schlüsselbild und bleibt auch beim Wiederholen des Auftritts verborgen.
 
 Die Szene endet mit der Bitte, sich die Schlüsselfarbe zu merken. Der Entwurf für spätere Türfarben und die Wegwahl folgen erst in einer weiteren Spielprobe. Die GitHub-Fassung verwendet den relativen Pfad zum Original. Die separate Offline-Testdatei enthält dasselbe Video eingebettet.
 
