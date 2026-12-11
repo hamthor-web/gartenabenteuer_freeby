@@ -1,23 +1,23 @@
-# Würstchens Laufanimation · Testfassung
+# Würstchens Laufanimation im Seitenprofil
 
 [Arbeitsauftrag #7](https://github.com/hamthor-web/Arbeitszentrale/issues/7)
 
 - [Spielprobe](gartenabenteuer-spielprobe.html) herunterladen und im Browser öffnen. Die HTML-Datei enthält alle Medien und lässt sich offline spielen.
-- [Laufprobe als MP4](wuerstchen-laufprobe.mp4) zeigt Stehen, Gehen nach rechts und links sowie erneutes Loslaufen. Auflösung 800 × 430, 24 Bilder pro Sekunde, 8 Sekunden, 267 527 Byte.
+- [Laufprobe als MP4](wuerstchen-laufprobe.mp4) zeigt Anlaufen, Gehen nach rechts und links sowie Stehenbleiben. Auflösung 800 × 430, 24 Bilder pro Sekunde, 8 Sekunden, 245 034 Byte.
 
 ## Figur und Bewegung
 
-Das transparente WebP im HTML besteht aus separat freigestellten Teilen der freigegebenen [Häkelvorlage](../assets/referenzen/wuerstchen-haekelfigur.png). Der Bildatlas ist 512 × 606 Pixel groß und umfasst 234 128 Byte. Die Figur bleibt in der Dreiviertelansicht der Vorlage. Der Gehzyklus verwendet dieselben Teile für beide Richtungen und spiegelt die Figur beim Richtungswechsel.
+Würstchen ist in der von Heike gewählten Seitenansicht zu sehen und schaut in Laufrichtung. Für die Pose wurden die [freigegebene Häkelvorlage](../assets/referenzen/wuerstchen-haekelfigur.png) und die [ursprünglichen Gangposen](../assets/referenzen/wuerstchen-original.webp) als visuelle Referenzen genutzt. Die neuen Ansichten wurden daraus gestaltet und für die Spielprobe freigestellt. Der eingebettete transparente WebP-Bildatlas ist 696 × 1440 Pixel groß und umfasst 318 390 Byte. Er enthält acht vollständige Gehposen im Stop-Motion-Rhythmus und eine Standpose. Für die Gegenrichtung wird das Seitenprofil gespiegelt.
 
-Der Figurenrahmen misst 512 × 624 Pixel. Seine horizontale Mitte liegt bei x = 256, die Sohlen liegen in der Standpose ungefähr bei y = 618. Der Weg ist als horizontale Strecke in der jeweiligen Szene definiert. Aus der zurückgelegten Strecke ergeben sich Schrittlänge und Takt. Der jeweils aufgesetzte Fuß behält seine Position in der Szene, bis der nächste Schritt beginnt. Die Knie biegen sich in der Schwungphase, die Arme bewegen sich gegenläufig. Am Ziel steht die Figur wieder ruhig. Bei aktivierter Systemeinstellung für reduzierte Bewegung erscheint sie direkt am Ziel.
+Jede Pose hat einen gemeinsamen Rahmen von 232 × 480 Pixeln mit der Sohlenlinie nahe y = 475. Bei jedem Posewechsel ändert sich gleichzeitig die Position in der Szene. Die Abstände orientieren sich an der Position des aufgesetzten Fußes. Beim Anhalten erscheint die Standpose in der jeweiligen Blickrichtung. Bei aktivierter Einstellung für reduzierte Bewegung erscheint sie direkt am Ziel.
 
-Der unveränderte HTML-Anhang liegt im Elterncommit dieser Testfassung. Die zehn darin eingebetteten Medien und die Spieltexte wurden mit der Testfassung verglichen. Die separate Derwisch-Datei gehört zum Repository. Der vorliegende HTML-Anhang endet an der Weggabelung und spielt sie nicht ab.
+Im Einstieg läuft Würstchen links vor dem Gartentor bis neben die erste Kiste. An der Weggabelung bleibt seine seitliche Strecke auf dem breiten Filzweg im Vordergrund. Die zehn Medien aus der ursprünglichen HTML-Spielprobe und die Spieltexte wurden mit der Testfassung verglichen. Die separate Derwisch-Datei gehört zum Repository. Der HTML-Anhang endet an der Weggabelung und spielt sie nicht ab.
 
 ## Prüfung
 
 | Prüfung | Ergebnis |
 | --- | --- |
-| Laufprobe | Rechts und links, Fußwechsel, Stillstand und erneutes Loslaufen im Browser geprüft. Abgespielte Posen visuell in der Einzelprobe und im Spiel kontrolliert. |
+| Laufprobe | Seitenprofil bei Bewegung nach rechts und links, Fußwechsel, Stillstand und erneutes Loslaufen im Browser geprüft. Posen in der Einzelprobe und im Spiel visuell kontrolliert. |
 | Spielablauf | Kistenwahl, variierende Schlüsselverteilung, alle drei Türfarben, jeweils beide falschen Türen, richtige Tür, Weggabelung, Neustart über beide Einstiege und Aa-Regler geprüft. |
 | Ansichten | Chromium mit 393 × 873, 873 × 393, 768 × 1024 und 1024 × 768 Pixeln. Alle Spielabläufe mit deaktiviertem Netzwerk ausgeführt. |
 | Browser | Keine JavaScript-Fehler und keine HTTP-Anfragen im Test. Reduzierte Bewegung zusätzlich geprüft. |
