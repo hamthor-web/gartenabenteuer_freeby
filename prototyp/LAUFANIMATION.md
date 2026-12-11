@@ -19,7 +19,13 @@ Im Einstieg läuft Würstchen links vor dem Gartentor bis neben die erste Kiste.
 
 An der Weggabelung geht Würstchen auf dem breiten Filzweg gerade von uns weg und bleibt vor der Verzweigung stehen. Seine Darstellung wird mit der Entfernung kleiner. Die Rückansicht orientiert sich an derselben Häkelvorlage und an der gezeichneten Rückansicht aus der ursprünglichen Referenz. Der eingebettete transparente WebP-Atlas ist 696 × 1440 Pixel groß und umfasst 319 176 Byte. Er enthält einen achtteiligen Gehzyklus und eine Standpose. Die alternierenden Bewegungen nutzen teilweise gespiegelte Posen derselben Figur. Alle Posen liegen in einem Rahmen von 232 × 480 Pixeln mit der Sohlenlinie nahe y = 475.
 
-Die zehn Medien aus der ursprünglichen HTML-Spielprobe und die Spieltexte wurden mit der Testfassung verglichen. Die separate Derwisch-Datei gehört zum Repository. Der HTML-Anhang endet an der Weggabelung und spielt sie nicht ab.
+Die zehn Medien aus der ursprünglichen HTML-Spielprobe und die Spieltexte wurden mit der Testfassung verglichen. Die vorliegende Spielprobe führt von der Weggabelung zur Begegnung mit dem Derwisch.
+
+## Derwisch an der Weggabelung
+
+Sobald Würstchen vor der Gabelung steht, lässt sich der Auftritt über „Derwisch ansehen“ starten. Die Probe verwendet das [vorhandene Originalvideo](../assets/animationen/derwisch-auftritt-freistellung-v3.webm), unverändert mit Transparenz und Originalton. Format WebM, VP9 mit Alpha und Opus, 640 × 800 Pixel, 8,028 Sekunden. Der Derwisch erscheint rechts neben Würstchen. Nach dem Auftritt, bei „Zum Hinweis“ oder falls der Clip nicht abgespielt werden kann, zeigt ein aus dem Video erzeugtes Standbild den Derwisch. Der Hinweis bleibt lesbar und die Animation lässt sich noch einmal abspielen.
+
+Die Szene endet mit der Bitte, sich die Schlüsselfarbe zu merken. Der Entwurf für spätere Türfarben und die Wegwahl folgen erst in einer weiteren Spielprobe. Die GitHub-Fassung verwendet den relativen Pfad zum Original. Die separate Offline-Testdatei enthält dasselbe Video eingebettet.
 
 ## Prüfung
 
@@ -28,5 +34,6 @@ Die zehn Medien aus der ursprünglichen HTML-Spielprobe und die Spieltexte wurde
 | Laufprobe | Seitenprofil bei Bewegung nach rechts und links, Fußwechsel, Stillstand und erneutes Loslaufen im Browser geprüft. Posen im Seitenprofil und von hinten visuell kontrolliert. Auf dem Gartenweg zusätzlich Blickrichtung, Bewegung in die Tiefe, Größenabnahme und Stillstand vor der Gabelung geprüft. |
 | Spielablauf | Kistenwahl, variierende Schlüsselverteilung, alle drei Türfarben, jeweils beide falschen Türen, richtige Tür, Weggabelung, Neustart über beide Einstiege und Aa-Regler geprüft. |
 | Ansichten | Chromium mit 393 × 873, 873 × 393, 768 × 1024 und 1024 × 768 Pixeln. Alle Spielabläufe mit deaktiviertem Netzwerk ausgeführt. |
+| Derwisch | Start nach Ankunft, transparenter Auftritt, Übergang zum Hinweis beim Clipende, Überspringen, Wiederholen und Neustart während der Wiedergabe geprüft. Bei fehlender Datei erscheinen Standbild und Hinweis. |
 | Browser | Keine JavaScript-Fehler und keine HTTP-Anfragen im Test. Reduzierte Bewegung zusätzlich geprüft. |
 | Geräte | Die Ansichten wurden im Browser simuliert. Physische Geräte und Safari waren nicht Teil der Prüfung. |
