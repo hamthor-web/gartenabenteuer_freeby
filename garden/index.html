@@ -1228,7 +1228,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       for(const [q,a] of [['Was soll ich machen?','Setze die Wörter zusammen und prüfe, welches zum Rätsel passt.'],['Gibst du mir einen Tipp?',puzzles[progress.n][4]],['Hast du auch „Hilfe!“ gehört?','Ja, das kam von dort hinten!']]){
         button(q,()=>question(q,()=>{say('',a,'','','derwisch');button('Weiter zum Rätsel',clue,'action');button('Weitere Fragen',help)}),'choice question');
       }
-      button('Ich versuche es erst einmal allein.',clue);
+      button('Danke, ich versuche es noch mal.',clue);
     }
     function pinkYarn(ctx,d){
       const curve=document.createElementNS('http://www.w3.org/2000/svg','path');
@@ -1862,20 +1862,20 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         function next(j){
           say('',a[j],'','',j===1?'hero':'derwisch');
           if(j<2)button('Weiter',()=>next(j+1),'action');
-          else {button('Weitere Fragen',()=>menu(page));button('Ich versuche es erst einmal allein.',leave)}
+          else {button('Weitere Fragen',()=>menu(page));button('Danke, ich versuche es noch mal.',leave)}
         }
         next(0);return;
       }
       line(a);
       if(i!==undefined && i+1<tips.length)button(i?'Und dann?':'Ich komme noch nicht weiter.',()=>respond('',tips[i+1],i+1),'choice question');
       button('Weitere Fragen',()=>menu(page));
-      button('Ich versuche es erst einmal allein.',leave);
+      button('Danke, ich versuche es noch mal.',leave);
       actions.firstChild.focus({preventScroll:true});
     }
     for(const entry of (well&&!done()&&page===0?questions[page].slice(1):questions[page]))button(entry[0],()=>question(entry[0],()=>respond(...entry)),'choice question');
     if(well&&!done()&&page===0)button('Was bedeutet „'+words[state.step][1]+'“?',()=>question('Was bedeutet „'+words[state.step][1]+'“?',()=>respond('',meanings[state.step])),'choice question');
     button(page?'Zurück zu den Fragen':'Mehr über Flitzi',()=>menu(1-page));
-    button('Ich versuche es erst einmal allein.',leave);
+    button('Danke, ich versuche es noch mal.',leave);
     actions.firstChild.focus({preventScroll:true});
   }
   function ask(){
