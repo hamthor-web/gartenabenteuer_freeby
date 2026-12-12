@@ -1,5 +1,9 @@
 # Handlungs- und Spielkonzept
-Stand 09.12.2026 · Entwurf, nicht endgültig
+## Verbindlicher Rahmen vom 12.12.2026
+
+Das kostenpflichtig geplante Gartenabenteuer hat ein gemeinsames Ende für alle Wege. Die älteren Varianten mit vier oder sechs Ausgängen bleiben als Ideensammlung für unterwegs erhalten. Die konkrete Schlussszene ist offen.
+
+## Frühere Entwürfe ab 09.12.2026
 
 ## Grundprinzip
 Richtige Leseantworten verändern die Bilder. Freie Entscheidungen verändern die Handlung. Frühere Erlebnisse verändern spätere Möglichkeiten. Kein Zeitdruck als bisheriger Vorschlag. Das Lesen soll Handlung ermöglichen, nicht aus zusammenhanglosen Übungen bestehen.

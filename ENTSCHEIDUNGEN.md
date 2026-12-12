@@ -1,8 +1,13 @@
 # Entscheidungen und offene Fragen
-Stand 10.12.2026 · Konzeptphase
+Stand 12.12.2026 · Konzept und Spielprobe
+
+## Entscheidung von Heike am 12.12.2026
+
+- Es gibt genau ein gemeinsames Spielende. Kinder können es auf verschiedenen Wegen erreichen. Die frühere Idee mit sechs Ausgängen ist damit abgelöst. Die konkrete Schlussszene ist noch offen.
+- Das Gartenabenteuer ist als kostenpflichtiges Spiel geplant. Preis und Vertriebsform sind offen. Diese Entscheidung betrifft nur dieses Spiel.
 
 ## Festgehaltene Vorgaben von Heike
-- Kostenloses eigenständiges Schnupper-Leseabenteuer mit Würstchen als Hauptfigur, comicartige Bilder, kurze Lesetexte und zu ergänzende Denk-/Sprechblasen.
+- Eigenständiges Leseabenteuer mit Würstchen als Hauptfigur, comicartige Bilder, kurze Lesetexte und zu ergänzende Denk-/Sprechblasen.
 - Richtige Leseantworten lassen zunächst entfärbte Bilder oder Gegenstände wieder farbig werden.
 - Wiederspielreiz durch echte Entscheidungen und unterschiedliche Handlungen, nicht lediglich ausgetauschte Farben oder Wörter.
 - Erste Geschichte: geheimnisvoller Garten. Häkelfiguren statt Knetfiguren; Würstchen, Drache und Blume wurden als Gestaltungsvorlagen erzeugt.
@@ -28,7 +33,7 @@ Stand 10.12.2026 · Konzeptphase
 ## Noch nicht entschieden
 - Feste oder wechselnde Zuordnung der Schlüssel zu Kisten; Symbole der Kisten.
 - Konkrete Zuordnung zusätzlicher Schlösser zu ROT/GELB/BLAU, genaue Wege hinter den Eingängen.
-- Anzahl der Gartenbereiche und Enden; genaue Karte und Namen.
+- Anzahl der Gartenbereiche; genaue Karte und Namen.
 - Dauerhafte Einfärbung beim Betreten oder nach Abschluss einer Szene; zwei oder drei Fortschrittsstufen.
 - Abschlussbilder/gespeicherte vollständige Comics zusätzlich zur Karte.
 - Texte, Humor, Figurencharaktere, Gartenschnecke, konkrete Aufgaben und Videos.

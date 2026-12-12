@@ -1,6 +1,6 @@
 # Das kleine Würstchen und der geheimnisvolle Garten
 
-Kostenloses interaktives Leseabenteuer für Grundschulkinder. Arbeitstitel.
+Interaktives Leseabenteuer für Grundschulkinder. Verschiedene Wege führen zu einem gemeinsamen Ende. Eine kostenpflichtige Veröffentlichung ist geplant. Preis und Vertriebsform sind offen.
 Stand 12.12.2026.
 
 Dieses Repository ist die zentrale, verbindliche Ablage für alles, was dieses Spiel betrifft: Entscheidungen, Entwürfe, Texte, Medien, Prototypen, später Code, Tests und Veröffentlichungsstände.
@@ -25,4 +25,4 @@ Entscheidungen von Heike ausdrücklich kennzeichnen; Vorschläge nicht als Besch
 
 Dieses Repository ist privat (Sichtbarkeit am 09.12.2026 geprüft). Keine persönlichen Daten, Zugangsdaten oder privaten Inhalte eintragen. Das Repository selbst ist nicht gleichbedeutend mit einer veröffentlichten App.
 
-Übergreifende Ideen zur möglichen kostenlosen Würstchen-Reihe (Garten, großer Wind, geheimnisvolle Kiste) bleiben in der Ideensammlung der Arbeitszentrale; hier liegt das Material des Gartenabenteuers. Die Entscheidung zwischen drei Einzel-Apps und einer gemeinsamen Sammlung ist offen.
+Übergreifende Ideen zur möglichen Würstchen-Reihe (Garten, großer Wind, geheimnisvolle Kiste) bleiben in der Ideensammlung der Arbeitszentrale; hier liegt das Material des Gartenabenteuers. Die Entscheidung zwischen drei Einzel-Apps und einer gemeinsamen Sammlung ist offen.
