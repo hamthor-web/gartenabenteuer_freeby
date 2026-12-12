@@ -283,8 +283,7 @@ function playDerwisch() {
   video.addEventListener('error',() => revealDerwisch(video),{once:true});
   video.src = derwischSource;
   landscape.append(video);
-  say(wonderText,'','','Zum Gespräch');
-  $('#next').focus({preventScroll:true});
+  say(wonderText,'');
   video.play().catch(() => revealDerwisch(video));
 }
 
@@ -418,7 +417,7 @@ function showFork() {
   } else {
     $('#derwisch-figure')?.remove();
   }
-  say('Links siehst du einen Brunnen. Rechts liegt die Blumenwiese.','Welchen Weg nimmst du?');
+  say('Links ist ein Brunnen. Rechts liegt die Blumenwiese.','Wohin soll das kleine Würstchen gehen?');
   $('#actions').innerHTML = '<div class="branch-actions">'+
     Object.entries(destinations).map(([id, path]) =>
       `<button class="action" data-path="${id}">${path.name}</button>`
@@ -516,8 +515,6 @@ $('#actions').onclick = event => {
     else finishConversation();
   } else if (phase === 'destination') {
     showFork();
-  } else if (phase === 'derwisch-playing') {
-    revealDerwisch($('#derwisch-video'));
   }
 };
 $('#restart').onclick=reset;$('#size').onclick=()=>{font=(font+1)%3;document.documentElement.style.setProperty('--fs',[ '1.14rem','1.35rem','1.55rem'][font])};reset();
