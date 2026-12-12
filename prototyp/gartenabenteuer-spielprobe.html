@@ -288,6 +288,102 @@ function playDerwisch() {
   video.play().catch(() => revealDerwisch(video));
 }
 
+function paintDerwischTurn(ctx, still, pose, amount) {
+  const {width, height, data: source} = still;
+  const {data: pixels} = pose;
+  const neckX = 129;
+  const neckY = 156;
+  // The lower edge blends back to the original neck. The arm and the rest of
+  // the body retain their original pixels.
+  for (let y = 0; y < 162; y++) {
+    const neckBlend = Math.min(1, (162 - y) / 18);
+    for (let x = 0; x < 190; x++) {
+      const headBlend = neckBlend * Math.min(1, (190 - x) / 18);
+      const angle = amount * .095 * headBlend;
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      const dx = x - neckX;
+      const dy = y - neckY;
+      let sx = neckX + dx * cos - dy * sin;
+      let sy = neckY + dx * sin + dy * cos;
+      // Shift the facial features toward the small character below and left.
+      const faceX = (sx - 125) / 43;
+      const faceY = (sy - 126) / 23;
+      const gaze = amount * headBlend * Math.exp(-faceX * faceX - faceY * faceY);
+      sx += 21 * gaze;
+      sy -= 4 * gaze;
+      const ix = Math.floor(sx);
+      const iy = Math.floor(sy);
+      const target = 4 * (y * width + x);
+      if (ix < 0 || iy < 0 || ix + 1 >= width || iy + 1 >= height) {
+        pixels[target + 3] = 0;
+        continue;
+      }
+      const fx = sx - ix;
+      const fy = sy - iy;
+      const upper = 4 * (iy * width + ix);
+      const lower = upper + width * 4;
+      // Premultiply during sampling so the transparent yarn edges stay clean.
+      const a = source[upper + 3] * (1 - fx) * (1 - fy);
+      const b = source[upper + 7] * fx * (1 - fy);
+      const c = source[lower + 3] * (1 - fx) * fy;
+      const d = source[lower + 7] * fx * fy;
+      const alpha = a + b + c + d;
+      pixels[target + 3] = alpha;
+      if (!alpha) continue;
+      for (let channel = 0; channel < 3; channel++) {
+        pixels[target + channel] = (
+          source[upper + channel] * a + source[upper + 4 + channel] * b +
+          source[lower + channel] * c + source[lower + 4 + channel] * d
+        ) / alpha;
+      }
+    }
+  }
+  ctx.putImageData(pose, 0, 0);
+}
+
+async function turnDerwisch() {
+  const figure = $('#derwisch-figure');
+  if (!(figure instanceof HTMLImageElement)) return;
+  try {
+    await figure.decode();
+  } catch {
+    return;
+  }
+  if (phase !== 'derwisch-dialogue' || !figure.isConnected) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.id = figure.id;
+  canvas.className = figure.className;
+  canvas.width = figure.naturalWidth;
+  canvas.height = figure.naturalHeight;
+  canvas.setAttribute('role','img');
+  canvas.setAttribute('aria-label',figure.alt);
+  const ctx = canvas.getContext('2d',{willReadFrequently:true});
+  if (!ctx) return;
+  ctx.drawImage(figure,0,0);
+  const still = ctx.getImageData(0,0,canvas.width,canvas.height);
+  const pose = ctx.getImageData(0,0,canvas.width,canvas.height);
+  figure.replaceWith(canvas);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    paintDerwischTurn(ctx,still,pose,1);
+    canvas.dataset.look = 'toward-hero';
+    return;
+  }
+
+  canvas.dataset.look = 'turning';
+  let started;
+  function tick(time) {
+    if (!canvas.isConnected || phase !== 'derwisch-dialogue') return;
+    started ??= time;
+    const t = Math.min(1,(time - started) / 560);
+    paintDerwischTurn(ctx,still,pose,t * t * (3 - 2 * t));
+    if (t < 1) requestAnimationFrame(tick);
+    else canvas.dataset.look = 'toward-hero';
+  }
+  requestAnimationFrame(tick);
+}
+
 const conversation = [
   {speaker:'hero', text:'Ja, wer bist du denn?'},
   {speaker:'derwisch', text:'Ich bin der Derwisch.'},
@@ -474,6 +570,7 @@ $('#actions').onclick = event => {
     phase = 'derwisch-dialogue';
     conversationStep = 0;
     showDialogueLine();
+    turnDerwisch();
   } else if (phase === 'derwisch-dialogue') {
     conversationStep++;
     if (conversationStep < conversation.length) showDialogueLine();
