@@ -327,7 +327,7 @@ const conversation = [
   {speaker:'hero', text:'Ja, wer bist du denn?'},
   {speaker:'derwisch', text:'Ich bin der Derwisch.'},
   {speaker:'derwisch', text:'Ich bin hier, um dir zu helfen.'},
-  {speaker:'derwisch', text:'Mein erster Tipp: Merk dir die Farbe von deinem Schlüssel.', hidesKey:true},
+  {speaker:'derwisch', text:'Mein erster Tipp: Merk dir die Farbe von deinem Schlüssel.', hideKeyAfter:true},
   {speaker:'derwisch', text:'Die wird noch mal wichtig sein!'},
   {speaker:'hero', text:'Danke für den Tipp. Auf Wiedersehen!'}
 ];
@@ -345,7 +345,6 @@ const dialogueLayout = new ResizeObserver(reserveDialogueSpace);
 
 function showDialogueLine() {
   const line = conversation[conversationStep];
-  if (line.hidesKey) landscape.querySelector('.key')?.remove();
   let balloon = root.querySelector('.dialogue-balloon');
   if (!balloon) {
     balloon = document.createElement('div');
@@ -511,6 +510,7 @@ $('#actions').onclick = event => {
     showDialogueLine();
     turnDerwisch();
   } else if (phase === 'derwisch-dialogue') {
+    if (conversation[conversationStep].hideKeyAfter) landscape.querySelector('.key')?.remove();
     conversationStep++;
     if (conversationStep < conversation.length) showDialogueLine();
     else finishConversation();
