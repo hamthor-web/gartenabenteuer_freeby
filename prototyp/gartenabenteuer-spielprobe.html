@@ -25,17 +25,20 @@
 
 .story:empty {display:none}
 .scene.with-dialogue {overflow:visible}
+.dialogue-measures {position:absolute; inset:0; visibility:hidden; pointer-events:none; overflow:hidden}
+.game {overflow-anchor:none}
+html {scrollbar-gutter:stable}
 .scene.with-dialogue #landscape {position:absolute; inset:0; border-radius:inherit; overflow:hidden}
 .scene.with-dialogue + .copy .feedback:empty {display:none}
 .dialogue-balloon {
-  position:absolute; z-index:9; width:min(57%,24rem); box-sizing:border-box;
+  position:absolute; z-index:9; width:min(74%,32rem); box-sizing:border-box;
   padding:.55em .75em; border:2px solid #44634d; background:#fffdf6;
   color:#243b2b; font-size:var(--fs,1.14rem); line-height:1.28;
   font-weight:650; text-align:center; overflow-wrap:break-word;
   box-shadow:0 2px 6px #243b2b26;
 }
 .dialogue-balloon[data-speaker="hero"] {
-  right:46%; bottom:54%; width:min(50%,24rem); border-radius:1.5em;
+  right:48%; bottom:calc(52% + 24px); width:min(51%,24rem); border-radius:1.5em;
 }
 .dialogue-balloon[data-speaker="hero"]::before,
 .dialogue-balloon[data-speaker="hero"]::after {
@@ -45,7 +48,7 @@
 .dialogue-balloon[data-speaker="hero"]::before {width:8px; height:8px; top:calc(100% + 2px)}
 .dialogue-balloon[data-speaker="hero"]::after {width:4px; height:4px; top:calc(100% + 13px)}
 .dialogue-balloon[data-speaker="derwisch"] {
-  right:25%; bottom:74%; border-radius:1.1em;
+  right:25%; bottom:calc(78.5% + 13px); border-radius:1.1em;
 }
 .dialogue-balloon[data-speaker="derwisch"]::after {
   content:""; position:absolute; right:14%; bottom:-7px; transform:rotate(45deg);
@@ -251,11 +254,11 @@ function revealDerwisch(video) {
   const figure = new Image();
   figure.className = 'derwisch-layer';
   figure.id = 'derwisch-figure';
-  figure.alt = 'Derwisch';
+  figure.alt = 'Fritzi';
   figure.src = derwischPoster;
   video.replaceWith(figure);
   phase = 'derwisch-arrived';
-  say('','','','Sprich mit dem Derwisch');
+  say('','','','Sprich mit Fritzi');
   const replay = document.createElement('button');
   replay.type = 'button';
   replay.className = 'action';
@@ -324,48 +327,78 @@ async function turnDerwisch() {
 
 const conversation = [
   {speaker:'hero', text:'Ja, wer bist du denn?'},
-  {speaker:'derwisch', text:'Ich bin der Derwisch.'},
+  {speaker:'derwisch', text:'Hallo!'},
+  {speaker:'derwisch', text:'Ich bin Fritzi, der Geist aus der Häkelnadel.'},
+  {speaker:'derwisch', text:'Andere Geister kommen aus einer Flasche.'},
+  {speaker:'derwisch', text:'Ich komme aus einer Häkelnadel.'},
+  {speaker:'derwisch', text:'Und wie du siehst, bin ich aus Wolle gemacht!'},
   {speaker:'derwisch', text:'Ich bin hier, um dir zu helfen.'},
-  {speaker:'derwisch', text:'Mein erster Tipp: Merk dir die Farbe von deinem Schlüssel.', hideKeyAfter:true},
+  {speaker:'derwisch', text:'Mein erster Tipp: Merk dir die Farbe, die auf dem Anhänger von deinem Schlüssel steht.', hideKeyAfter:true},
   {speaker:'derwisch', text:'Die wird noch mal wichtig sein!'},
-  {speaker:'hero', text:'Danke für den Tipp. Auf Wiedersehen!'}
+  {speaker:'hero', text:'Danke für den Tipp.'},
+  {speaker:'hero', text:'Auf Wiedersehen!'}
 ];
 let conversationStep = 0;
 let fadeTimer;
 
+// Measure every line with the same CSS as its visible counterpart.
+// Speaker changes never change the garden's position.
+let measures;
 function reserveDialogueSpace() {
-  const balloon = root.querySelector('.dialogue-balloon');
-  if (!balloon) return;
-  const anchor = balloon.dataset.speaker === 'hero' ? .54 : .74;
-  const extra = Math.max(0, Math.ceil(balloon.offsetHeight + 4 - root.clientHeight * (1 - anchor)));
-  root.style.marginTop = extra + 'px';
+  if (!measures?.isConnected) return;
+  const top = root.getBoundingClientRect().top;
+  const highest = Math.min(...Array.from(measures.children,
+    item => item.getBoundingClientRect().top));
+  const margin = Math.max(0, Math.ceil(top - highest + 6)) + 'px';
+  if (root.style.marginTop !== margin) root.style.marginTop = margin;
 }
 const dialogueLayout = new ResizeObserver(reserveDialogueSpace);
 
+function prepareDialogueSpace() {
+  if (measures) return;
+  measures = document.createElement('div');
+  measures.className = 'dialogue-measures';
+  measures.setAttribute('aria-hidden','true');
+  root.append(measures);
+  for (const line of conversation) {
+    const sample = document.createElement('div');
+    sample.className = 'dialogue-balloon';
+    sample.dataset.speaker = line.speaker;
+    sample.textContent = line.text;
+    measures.append(sample);
+    dialogueLayout.observe(sample);
+  }
+  dialogueLayout.observe(root);
+  reserveDialogueSpace();
+}
+
+function releaseDialogueSpace() {
+  dialogueLayout.disconnect();
+  measures?.remove();
+  measures = null;
+  root.style.marginTop = '';
+}
+
 function showDialogueLine() {
   const line = conversation[conversationStep];
-  let balloon = root.querySelector('.dialogue-balloon');
+  let balloon = root.querySelector(':scope > .dialogue-balloon');
   if (!balloon) {
     balloon = document.createElement('div');
     balloon.className = 'dialogue-balloon';
     balloon.setAttribute('role','status');
     root.classList.add('with-dialogue');
     root.append(balloon);
-    dialogueLayout.observe(balloon);
-    dialogueLayout.observe(root);
+
   }
   balloon.dataset.speaker = line.speaker;
   balloon.textContent = line.text;
-  reserveDialogueSpace();
   say('','','','Weiter');
   $('#next').focus({preventScroll:true});
 }
 
 function clearDialogue() {
-  dialogueLayout.disconnect();
-  root.querySelector('.dialogue-balloon')?.remove();
+  root.querySelector(':scope > .dialogue-balloon')?.remove();
   root.classList.remove('with-dialogue');
-  root.style.marginTop = '';
 }
 
 function finishConversation() {
@@ -448,6 +481,7 @@ function takePath(destination) {
       onArrival() {
         if (phase !== 'walking-path') return;
         phase = 'destination';
+        releaseDialogueSpace();
         landscape.innerHTML = `<img src="${destination.image}" class="layer" alt="" draggable="false">`;
         const [x, bottom] = destination.arrival;
         canvas.parentElement.style.bottom = bottom + '%';
@@ -462,6 +496,7 @@ function takePath(destination) {
 
 function render(){
 if(phase === 'garden'){
+  prepareDialogueSpace();
   landscape.innerHTML = img('garden','layer') + keyBadge();
   say('Das kleine Würstchen geht durch die Tür. Dahinter liegt ein großer Garten. Der Weg teilt sich.','Was gibt es hier wohl zu entdecken?');
   placeHero(true, () => {
@@ -477,7 +512,7 @@ if(phase==='intro')say('Das kleine Würstchen macht einen Spaziergang. Plötzlic
 if(phase==='key')say('In der Kiste liegt ein Schlüssel. An ihm hängt ein kleines Schild.','Was steht auf dem Schild?','','Weiter');
 if(phase==='door')say('Das kleine Würstchen schaut sich die drei Türen an.','Welche Tür öffnet mein Schlüssel?','Tippe auf eine Tür.');
 if(phase==='opened')say('Die '+adj[chosen]+' Tür öffnet sich!','Was ist wohl dahinter?','Gut gemacht!','In den Garten gehen');}
-function reset(){clearTimeout(fadeTimer);clearDialogue();$('#derwisch-video')?.pause();phase='intro';selected=-1;chosen='';order=shuffle();render()}
+function reset(){clearTimeout(fadeTimer);clearDialogue();releaseDialogueSpace();$('#derwisch-video')?.pause();phase='intro';selected=-1;chosen='';order=shuffle();render()}
 let audio;function chime(){try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();[660,880,1100].forEach((f,i)=>{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.07;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.26)})}catch(e){}}
 root.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(phase==='intro'&&b.dataset.chest!==undefined){selected=+b.dataset.chest;chosen=order[selected];phase='key';chime();render()}else if(phase==='door'&&b.dataset.door){if(b.dataset.door!==chosen){$('#feedback').textContent='Schau noch einmal auf das Schild am Schlüssel.';return}phase='opened';chime();b.classList.add('open');root.querySelectorAll('.door').forEach(x=>x.disabled=true);say('Die '+adj[chosen]+' Tür öffnet sich!','Was ist wohl dahinter?','Gut gemacht!','In den Garten gehen')}});
 $('#actions').onclick = event => {
