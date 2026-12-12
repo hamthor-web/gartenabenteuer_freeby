@@ -59,3 +59,7 @@ Erst das jeweilige Abschlussbild wirken lassen. Danach erscheint Flitzi am Bildr
 - Rollbahn im Landschaftsbild verankern. Auf Handy und Tablet in Hoch- und Querformat mit unabhängig vergrößerter Schrift und Spielfläche kontrollieren. Keine Überschneidung mit Wegen oder Bedienelementen. Kein Bildsprung. Bewegliche Zauberfigur in Häkeloptik, Landschaft aus Filz.
 - Beobachten, was das Kind nach dem Abschied von sich aus tut. Offen fragen „Was möchtest du jetzt machen?“ Sucht es Flitzi, tippt auf die Berge oder folgt einer vermeintlichen Spur, zuerst Rollbahn und Blickrichtung überprüfen.
 - Nach jedem Weg bleiben die drei passenden Varianten erreichbar. Hilfe ändert weder Schlüssel noch Fundstück oder Begleiter.
+
+## Umsetzung · 12.12.2026 · private Vorschau 6
+Ersetzt die Standangabe oben zur Gabelung. Name Flitzi, Verwandlung und Abschied bis zur Wegwahl umgesetzt. Beim Verwandeln hebt Flitzi über den rechten Weg ab. Auf dem Gras zwischen beiden Wegen rollt das Knäuel bis vor die Berge. Nach einer halben Sekunde Ruhe folgt die Wahl. Bei reduzierter Bewegung erscheint direkt der Endzustand. Auf schmalen Querformaten stehen die Ziele untereinander. Die Vorschau (9c5ef7b5) behält die iPad-Videofassung. GitHub-Testzweig behält seine eigene Auftrittsdatei.
+Chromium-Simulation mit 360 × 640, 390 × 844 und 768 × 1024 in beiden Ausrichtungen und je drei Schriftstufen. Wegwahl und Neustart kontrolliert. Prüfung auf echten Geräten, Kindertest und unabhängiger Spielfeldzoom offen. Die späteren Begegnungen und Leseaufgaben bleiben Entwürfe.
