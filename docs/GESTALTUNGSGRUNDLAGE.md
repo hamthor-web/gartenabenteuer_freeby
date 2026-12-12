@@ -35,3 +35,14 @@ Vorhandene Häkelfiguren und Derwisch-Auftritt bleiben erhalten. Die Nutzerin ha
 
 ## 5. Geltung und Status
 Diese Entscheidung ersetzt frühere Vorschläge für gehäkelte Landschaften, gemischte Filz-/Häkelobjekte und zusätzliche natürliche Materialien. Sie gilt für neue Bilder und Animationen dieses Gartenabenteuers; bestehende andere Spiele bleiben unverändert. Gestaltung beschlossen, konkrete Assets noch zu erstellen bzw. zu prüfen. Keine Implementierungs- oder Veröffentlichungsfreigabe.
+
+## 6. Dialoge und Lesetempo – Ergänzung vom 12.12.2026 (Version 1.1)
+
+Verbindlich für alle bestehenden und künftigen Szenen.
+
+- Gesprächspartner wenden sich einander zu. Bei einem Wechsel des Gegenübers Blickrichtung und Körperhaltung vor dem nächsten Satz anpassen.
+- Jede Figur behält im ganzen Spiel dieselbe Farbe für Denk- und Sprechblasen. Das kleine Würstchen hat Hellgelb (#FFF0A6), Flitzi Hellgrün (#C2EDB4), die Fledermaus Rosa (#FFC1DF) und das Höhlenwesen Hellblau (#A9E3FF). Die Schrift ist dunkel (#172130). Blasen und Spitzen zeigen zur jeweiligen Figur. Neue Figuren erhalten eine eigene, gut unterscheidbare Farbe.
+- Das Kind bestimmt das Lesetempo. Jeder erzählende Begleittext bleibt vollständig sichtbar, bis das Kind „Weiter“ antippt. Weder Zeitablauf noch das Ende von Animationen, Ton oder Video dürfen den Text ersetzen oder die nächste Handlung auslösen. Das gilt auch beim Stolpern über den Faden und während des Flugs.
+- Bei der Prüfung bewusst länger als die Animation warten. Erst nach „Weiter“ darf der nächste Schritt erscheinen. Beide Bildschirmrichtungen und vergrößerte Schrift berücksichtigen.
+
+Für den Trommelschlägel am Fluss gilt auf ausdrücklichen Wunsch Filzoptik als Ausnahme zu Abschnitt 1.
