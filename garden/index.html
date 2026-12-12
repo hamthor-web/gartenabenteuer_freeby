@@ -1853,10 +1853,10 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       ['Merke dir, wo das Bild liegt.', 'Suche die Karte mit dem passenden Wort.', 'Drehe zwei verschiedene Karten um und vergleiche sie.'];
     const questions=[
       [['Wer bist du noch mal?','Ich bin Flitzi, der Geist aus der Häkelnadel!'],['Was soll ich hier machen?',well&&done()?'Hör mal, da ruft jemand um Hilfe!':done()?'Hier hast du schon alles geschafft!':well?'Setze der, die oder das vor das Wort.':'Decke ein Wort und das passende Bild auf.'],['Kannst du mir einen Tipp geben?',tips[0],0]],
-      well?[['Kannst du schwimmen?','Ich kann hervorragend untergehen!'],['Warum hilfst du mir nicht selbst?','Weißt du eigentlich, wie lange nasse Wolle zum Trocknen braucht?']]:
+      well?[['Kannst du schwimmen?','Ich kann hervorragend untergehen!'],['Kann ich dich nicht in die Hosentasche stecken?',['In welche denn?','Ach so …','Genau.']]]:
       [['Was kitzelt dich da?','Ein Schmetterling ist auf meiner Nase gelandet!'],['Schläfst du auch als Wollknäuel?','Klar, so habe ich meine Decke immer dabei!']]
     ];
-    if(meetings>=2)questions[1].push(['Kann ich dich nicht einfach in die Hosentasche stecken?',['In welche denn?','Ach so …','Genau.']]);
+    if(!well&&meetings>=2)questions[1].push(['Kann ich dich nicht in die Hosentasche stecken?',['In welche denn?','Ach so …','Genau.']]);
     function respond(q,a,i){
       if(Array.isArray(a)){
         function next(j){
