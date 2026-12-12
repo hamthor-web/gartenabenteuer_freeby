@@ -1,0 +1,47 @@
+<section id="welcome" aria-label="Startseite">
+ <div class="book">
+  <div class="cover">
+   <h1>Das kleine Würstchen<br>und der geheimnisvolle Garten</h1>
+   <img id="king" alt="Das kleine Würstchen mit Krönchen im gestreiften Schlafanzug">
+  </div>
+  <div class="welcomeText">
+   <div class="toprow"><span>Ein Leseabenteuer</span><button class="infoBtn" aria-label="Informationen und Kontakt" aria-haspopup="dialog">i</button></div>
+   <h2 id="hello">Wer spielt mit?</h2>
+   <div id="playChoices"></div>
+   <div id="selection">
+    <div id="names"></div>
+    <form id="newName">
+     <label for="nickname">Dein Spitzname</label>
+     <input id="nickname" maxlength="20" autocomplete="off" placeholder="Zum Beispiel Fuchs">
+     <button class="primary">Profil erstellen</button>
+    </form>
+    <p id="nameError" role="alert"></p>
+    <button id="guest">Ohne Namen spielen</button>
+   </div>
+   <p id="saveHint">Jeder Spielstand bleibt auf diesem Gerät.</p>
+  </div>
+ </div>
+</section>
+<p id="storageWarning" role="status" hidden>Das Speichern ist blockiert. Dein Spielstand bleibt nur bis zum Schließen erhalten.</p>
+<dialog id="panel" aria-labelledby="panelTitle"><div id="panelBody"></div></dialog>
+<template id="infoText">
+ <h2 id="panelTitle">Informationen &amp; Kontakt</h2>
+ <p>Das kleine Würstchen und der geheimnisvolle Garten · Heike Amthor</p>
+ <details open><summary>Für Eltern und Lesebegleiter</summary>
+ <p>Ein Leseabenteuer ab etwa der zweiten Klasse. Lest abwechselnd, wenn ein Wort noch zu schwer ist. Die Bilder helfen beim Verstehen. Das bunte Wollknäuel verrät Tipps. Mit „Aa“ lässt sich die Schrift ändern.</p>
+ <p>Jedes Profil hat einen eigenen Spielstand. Beim Fortsetzen kann sich ein kurzer Abschnitt wiederholen. Die Profile sind für alle sichtbar, die dieses Gerät benutzen.</p>
+ </details>
+ <details><summary>Datenschutz im Spiel</summary>
+ <p>Verantwortlich ist Heike Amthor. Kontakt über das Impressum oder per E-Mail an lesespiele.heike.amthor@gmx.de.</p>
+ <p>Das Spiel läuft ohne Anmeldung und ohne Internet. Ein frei gewählter Spitzname, eine zufällige Profilnummer, die Profilauswahl, Einstellungen und der aktuelle Aufgabenstand werden lokal gespeichert, damit du weiterspielen kannst. Ein echter Name ist nicht nötig. Auch das Spielen ohne Namen nutzt einen lokalen Spielstand.</p>
+ <p>Das Spiel versendet diese Daten nicht und verwendet keine Analyse- oder Werbedienste. Auf der Startseite lassen sich Profile mit ihrem Spielstand löschen. „Neu anfangen“ ersetzt nur den aktuellen Spielstand. Beim Löschen der App- oder Browserdaten können alle lokalen Daten verloren gehen.</p>
+ <p>Beim Öffnen anderer Seiten gelten die Datenschutzregeln des jeweiligen Anbieters. Die E-Mail-App öffnet einen Entwurf. Du entscheidest selbst, ob du ihn abschickst.</p>
+ </details>
+ <button id="adult">Weitere Spiele und Website für Eltern</button>
+ <nav id="external" aria-label="Externe Links">
+  <a href="https://lesespiele.heike-amthor.de/impressum">Impressum</a>
+  <a href="https://lesespiele.heike-amthor.de/datenschutz">Datenschutz auf der Website</a>
+  <a href="mailto:lesespiele.heike.amthor@gmx.de">Nachricht an Heike Amthor</a>
+ </nav>
+ <p class="fine">Externe Seiten benötigen Internet.</p>
+</template>

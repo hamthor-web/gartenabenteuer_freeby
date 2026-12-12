@@ -1,4 +1,8 @@
 # Handlungs- und Spielkonzept
+## Ergänzung vom 13.12.2026
+
+Im [Android-Teststand vom 13.12.2026](garden/README.md) erklärt Flitzi schwierige Wörter am Brunnen. Die Abkürzung erklärt die Ranken. Nach der Drachenflamme greift eine Verständnisfrage den ersten Hilferuf auf. Die Links zu weiteren Spielen finden Erwachsene im Info-Bereich.
+
 ## Verbindlicher Rahmen vom 12.12.2026
 
 Das kostenpflichtig geplante Gartenabenteuer hat ein gemeinsames Ende für alle Wege. Die älteren Varianten mit vier oder sechs Ausgängen bleiben als Ideensammlung für unterwegs erhalten. Die [Spielprobe mit Drachenfeuer und Spielende](prototypen/2026-12-12-spielende/README.md) setzt beide Pflanzwege und den gemeinsamen Schluss um. Das kleine Würstchen bringt Flämmchen entweder den bepflanzten Topf oder einen Strauß. Die Blumen kitzeln Flämmchen in der Nase. Nach dem Niesen und den Funken kann der kleine Drache wieder Feuer speien.

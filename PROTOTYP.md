@@ -1,4 +1,8 @@
-## Aktueller Stand vom 12.12.2026
+## [Android-Teststand vom 13.12.2026](garden/README.md)
+
+Für die Weiterentwicklung den Ordner garden verwenden. Die archivierten Teile vom 12.12. liefern die eingebetteten Medien und müssen erhalten bleiben.
+
+## Stand vom 12.12.2026
 
 [Spielprobe mit Drachenfeuer und Spielende](prototypen/2026-12-12-spielende/README.md). Die Anleitung enthält Spielverlauf, Testumfang und offene Punkte. Die folgenden älteren Angaben bleiben zur Nachverfolgung erhalten.
 

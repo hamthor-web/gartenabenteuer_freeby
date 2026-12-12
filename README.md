@@ -1,7 +1,7 @@
 # Das kleine Würstchen und der geheimnisvolle Garten
 
 Interaktives Leseabenteuer für Grundschulkinder. Verschiedene Wege führen zu einem gemeinsamen Ende. Eine kostenpflichtige Veröffentlichung ist geplant. Preis und Vertriebsform sind offen.
-Stand 12.12.2026.
+Stand 13.12.2026.
 
 Dieses Repository ist die zentrale, verbindliche Ablage für alles, was dieses Spiel betrifft: Entscheidungen, Entwürfe, Texte, Medien, Prototypen, später Code, Tests und Veröffentlichungsstände.
 
@@ -16,6 +16,10 @@ Dieses Repository ist die zentrale, verbindliche Ablage für alles, was dieses S
 **Verbindliche Bildsprache:** Handelnde Figuren und besondere bewegliche/magische Objekte in Häkeloptik; Landschaft und Umgebung in Filzoptik, keine Mischtechnik innerhalb einzelner Elemente.
 
 ## Status
+
+[Android-Teststand vom 13.12.2026](garden/README.md) mit Startseite, getrennten Profilen, Info-Bereich, überarbeiteten Spielwegen, Abschlussfrage, Quelltext und Build-Anleitung. Noch keine Geräte- oder Kinderabnahme.
+
+## Archiv vom 12.12.2026
 
 [Spielprobe mit Drachenfeuer und Spielende](prototypen/2026-12-12-spielende/README.md) mit vollständigem Spiel, Endvorschau und Anleitung zur Wiederherstellung. Beide Wege führen zu Flämmchen. Stand der Browsertests und offene Geräteprüfungen stehen in der Anleitung.
 

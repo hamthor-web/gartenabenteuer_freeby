@@ -52,3 +52,7 @@ Von Heike zur Sicherung beauftragt. [Spielprobe mit Drachenfeuer und Spielende](
 - Begleittexte bleiben bis „Weiter“ stehen. Keine vorab grün markierte Antwort. Maximal drei Gesprächsfragen auf einmal. Flitzi bietet Hilfe als anklickbares Wollknäuel an. Die Befreiung im Rankengarten ist eine eigene Begegnung.
 - Wasser, Licht und Erde vor der Ortswahl besprechen. Im Garten den Topf samt Erde bis in die Höhle mitnehmen, auf dem Hügel den Strauß pflücken. Gemeinsames Ende mit Flämmchen und sichtbarem Drachenfeuer.
 - „Spiel beenden“ steht unter „Zur Weggabelung“. Die Verweise führen zur [Entwicklerseite mit allen Apps](https://play.google.com/store/apps/developer?id=Heike+Amthor) und zur [Lesespiele-Webseite](https://lesespiele.heike-amthor.de/).
+
+## 13.12.2026 · Umsetzung zur Prüfung
+
+Heike beauftragte die Überarbeitung für Android mit der Memory-Sammlung als Vorbild. [Android-Teststand vom 13.12.2026](garden/README.md). Lokale Profile sind optional. Der Info-Button bündelt Kontakte, Datenschutz, Impressum und die Verweise auf weitere Spiele. Der Entwicklerlink bleibt erhalten und ist aus dem Schlussmenü in den Elternbereich gewandert. Neustart mit Rückfrage. Rechenaufgabe, Testkennung und genaue Menügestaltung sind Implementierungsentscheidungen zur Prüfung. Keine Freigabe für den Verkauf. 4,99 € ist ein Vorschlag, kein beschlossener Preis.
