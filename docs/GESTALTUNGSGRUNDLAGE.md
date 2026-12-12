@@ -46,3 +46,12 @@ Verbindlich für alle bestehenden und künftigen Szenen.
 - Bei der Prüfung bewusst länger als die Animation warten. Erst nach „Weiter“ darf der nächste Schritt erscheinen. Beide Bildschirmrichtungen und vergrößerte Schrift berücksichtigen.
 
 Für den Trommelschlägel am Fluss gilt auf ausdrücklichen Wunsch Filzoptik als Ausnahme zu Abschnitt 1.
+
+## 7. Verbindliche Ergänzungen vom 12.12.2026 (Version 1.2)
+
+- In Titel und Erzähltext heißt die Figur „das kleine Würstchen“. Der Geist aus der Häkelnadel heißt Flitzi. Hinter der Tür liegt ein großer Park. Der Garten bleibt im Titel.
+- Ein Satz pro Sprechblase. Keine zusätzlichen Sprecherzeilen. Blasen so platzieren, dass die Zuordnung klar bleibt und die Handlung sichtbar ist. Die Frage zum Eimer erscheint erst nach dem Stillstand der Kurbel.
+- Höchstens drei inhaltliche Fragen oder Entscheidungen gleichzeitig. Jede Wahl erhält eine passende Antwort. Nach erfolglosen Ideen bleibt die weitere Auswahl zugänglich.
+- Wörter bleiben in allen Schriftgrößen und Ausrichtungen vollständig auf einer Zeile, auch an Bindestrichen. Ganze Wörter dürfen auf die nächste Zeile wechseln. Textfelder wachsen mit. Keine abgeschnittenen Texte oder verdeckten Antworten.
+- Bei Fragen und Szenenwechseln bleibt die Spielfläche bei gleicher Einstellung stabil. Schrift und Spielfeld sind getrennt einstellbar. Größenregler, automatische Einstellung und Wiederherstellung der gewählten Größe erhalten. „Weiter“ auch im iPad-Querformat gut erreichbar platzieren.
+- Bei Bewegungen die räumliche Logik prüfen. Das kleine Würstchen läuft vor Truhe und Wollfaden vorbei, stolpert erst bei den Steinen und landet nach dem Flug auf dem Ufer. Beim Lauschen liegt der Filzschlägel unbenutzt am Boden.

@@ -1,7 +1,7 @@
-# Würstchen und der geheimnisvolle Garten
+# Das kleine Würstchen und der geheimnisvolle Garten
 
 Kostenloses interaktives Leseabenteuer für Grundschulkinder. Arbeitstitel.
-Stand: 10.12.2026.
+Stand 12.12.2026.
 
 Dieses Repository ist die zentrale, verbindliche Ablage für alles, was dieses Spiel betrifft: Entscheidungen, Entwürfe, Texte, Medien, Prototypen, später Code, Tests und Veröffentlichungsstände.
 
@@ -17,7 +17,7 @@ Dieses Repository ist die zentrale, verbindliche Ablage für alles, was dieses S
 
 ## Status
 
-Konzept in Arbeit. Ein erster Chat-Prototyp mit vier Ausgängen wurde erstellt; die spätere Schlüsselmechanik und dauerhaft farbige Gartenübersicht sind darin noch nicht enthalten. Keine produktive App, keine Geräteabnahme, keine Veröffentlichung.
+[Bestätigte Spielprobe und Anleitung](prototypen/2026-12-12/README.md) bis zur Entscheidung für den Leuchtsamen. Die ältere Konzeptfassung ist in PROTOTYP.md beschrieben. Geräteabnahme und Veröffentlichung sind offen.
 
 ## Arbeitsweise
 

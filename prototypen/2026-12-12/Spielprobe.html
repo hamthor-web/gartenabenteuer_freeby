@@ -1,0 +1,22 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spielprobe wiederherstellen</title>
+<style>body{font:18px/1.6 system-ui;color:#253831;background:#f4f3e8;margin:8vh auto;padding:1em;max-width:38em}h1{line-height:1.2}input,a{font:inherit;max-width:100%}a{color:#245534}</style>
+<h1>Das kleine Würstchen und der geheimnisvolle Garten</h1>
+<p>Spielprobe vom 12. Dezember 2026</p>
+<label>Wähle alle sechs Dateien von <b>spiel-00</b> bis <b>spiel-05</b> zusammen aus. Die Prüfung läuft lokal auf deinem Gerät.<br><br><input type="file" multiple></label>
+<p role="status"></p><a hidden download="Gartenprobe-Spielfeld.html">Geprüfte Spielprobe speichern</a>
+<script>
+const statusText=document.querySelector('p[role]'),link=document.querySelector('a');
+document.querySelector('input').onchange=async function(){
+ link.hidden=true;this.disabled=true;
+ try{
+  const parts=Array.from(this.files).sort((a,b)=>a.name.localeCompare(b.name));
+  if(parts.length!==6||parts.some((p,i)=>p.name!=='spiel-0'+i))throw Error('Bitte alle sechs Teile mit den ursprünglichen Namen auswählen.');
+  const file=new Blob(parts,{type:'text/html;charset=utf-8'});
+  const hash=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+  const hex=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
+  if(hex!=='591fca86919c481da7625010a2cdb8641fe64779bc6af69b630f5ad2beb8cd18')throw Error('Die Prüfsumme stimmt nicht. Bitte die Teile erneut herunterladen.');
+  if(link.href)URL.revokeObjectURL(link.href);
+  link.href=URL.createObjectURL(file);link.hidden=false;statusText.textContent='Die Datei stimmt mit dem Original überein.';
+ }catch(e){statusText.textContent=e.message}finally{this.disabled=false}
+};
+</script></html>

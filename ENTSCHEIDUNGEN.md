@@ -34,3 +34,7 @@ Stand 10.12.2026 · Konzeptphase
 - Texte, Humor, Figurencharaktere, Gartenschnecke, konkrete Aufgaben und Videos.
 - Zielgruppe im Detail, Dauer, technische Plattform, Veröffentlichung und Vertrieb.
 - Keine Freigabe zur produktiven Implementierung oder App-Veröffentlichung aus diesem Dokument ableiten.
+
+## Bestätigter Zwischenstand vom 12.12.2026
+
+Die Auftraggeberin hat die [Spielprobe mit Skalierung](prototypen/2026-12-12/README.md) zur Sicherung freigegeben. Für den umgesetzten Weg und die Figuren gelten die [verbindlichen Regeln, Abschnitte 6 und 7](docs/GESTALTUNGSGRUNDLAGE.md). Die ältere Liste offener Punkte bezieht sich auf den Konzeptstand vom 10.12.2026. Keine Veröffentlichung beauftragt.
