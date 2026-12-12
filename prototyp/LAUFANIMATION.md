@@ -25,7 +25,13 @@ Die zehn Medien aus der ursprünglichen HTML-Spielprobe und die Spieltexte wurde
 
 Sobald Würstchen vor der Gabelung steht, lässt sich der Auftritt über „Derwisch ansehen“ starten. Die Probe verwendet das [vorhandene Originalvideo](../assets/animationen/derwisch-auftritt-freistellung-v3.webm), unverändert mit Transparenz und Originalton. Format WebM, VP9 mit Alpha und Opus, 640 × 800 Pixel, 8,028 Sekunden. Der Derwisch erscheint rechts neben Würstchen. Nach dem Auftritt, bei „Zum Hinweis“ oder falls der Clip nicht abgespielt werden kann, zeigt ein aus dem Video erzeugtes Standbild den Derwisch. Der Hinweis bleibt lesbar und die Animation lässt sich noch einmal abspielen. Sobald der Merksatz erscheint, verschwindet das Schlüsselbild und bleibt auch beim Wiederholen des Auftritts verborgen.
 
-Die Szene endet mit der Bitte, sich die Schlüsselfarbe zu merken. Der Entwurf für spätere Türfarben und die Wegwahl folgen erst in einer weiteren Spielprobe. Die GitHub-Fassung verwendet den relativen Pfad zum Original. Die separate Offline-Testdatei enthält dasselbe Video eingebettet.
+Nach dem Merksatz führt „Weiter“ zur freien Wegwahl. Die GitHub-Fassung verwendet den relativen Pfad zum Original. Die separate Offline-Testdatei enthält dasselbe Video eingebettet.
+
+## Freie Wegwahl
+
+Links geht es zum Brunnen, rechts zur Blumenwiese. Die beiden Wege sind gleichwertige Entscheidungen. Würstchen geht zunächst bis an die Gabelung und folgt dann im Seitenprofil dem ausgewählten Weg. Am Ziel erscheint entweder die [Brunnen-Szene](../assets/landschaften/brunnen.png) oder die [Blumenwiese](../assets/landschaften/wiese.png). Beim Rückweg kann das Kind den anderen Weg ausprobieren. Der Schlüssel bleibt nach dem Merksatz auch auf beiden Wegen, am Ziel und nach der Rückkehr zur Gabelung verborgen.
+
+Die Probe reicht bis zur Ankunft an den beiden Orten. Die Anlagen am Brunnen und die Aufgaben auf der Blumenwiese sind weitere Spielabschnitte. Die Offline-Fassung bindet die vorhandenen Landschaften als komprimierte WebP-Bilder ein.
 
 ## Prüfung
 
@@ -35,5 +41,6 @@ Die Szene endet mit der Bitte, sich die Schlüsselfarbe zu merken. Der Entwurf f
 | Spielablauf | Kistenwahl, variierende Schlüsselverteilung, alle drei Türfarben, jeweils beide falschen Türen, richtige Tür, Weggabelung, Neustart über beide Einstiege und Aa-Regler geprüft. |
 | Ansichten | Chromium mit 393 × 873, 873 × 393, 768 × 1024 und 1024 × 768 Pixeln. Alle Spielabläufe mit deaktiviertem Netzwerk ausgeführt. |
 | Derwisch | Start nach Ankunft, transparenter Auftritt, Übergang zum Hinweis beim Clipende, Überspringen, Wiederholen und Neustart während der Wiedergabe geprüft. Bei fehlender Datei erscheinen Standbild und Hinweis. |
+| Wegwahl | Beide Ziele mit jeder Schlüsselfarbe, Rückkehr zur Gabelung, Neustart während des Weges und ausgeblendeter Schlüssel geprüft. |
 | Browser | Keine JavaScript-Fehler und keine HTTP-Anfragen im Test. Reduzierte Bewegung zusätzlich geprüft. |
 | Geräte | Die Ansichten wurden im Browser simuliert. Physische Geräte und Safari waren nicht Teil der Prüfung. |
