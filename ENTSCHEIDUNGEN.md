@@ -56,3 +56,7 @@ Von Heike zur Sicherung beauftragt. [Spielprobe mit Drachenfeuer und Spielende](
 ## 13.12.2026 · Umsetzung zur Prüfung
 
 Heike beauftragte die Überarbeitung für Android mit der Memory-Sammlung als Vorbild. [Android-Teststand vom 13.12.2026](garden/README.md). Lokale Profile sind optional. Der Info-Button bündelt Kontakte, Datenschutz, Impressum und die Verweise auf weitere Spiele. Der Entwicklerlink bleibt erhalten und ist aus dem Schlussmenü in den Elternbereich gewandert. Neustart mit Rückfrage. Rechenaufgabe, Testkennung und genaue Menügestaltung sind Implementierungsentscheidungen zur Prüfung. Keine Freigabe für den Verkauf. 4,99 € ist ein Vorschlag, kein beschlossener Preis.
+
+## 13.12.2026 · Flitzi am Brunnen
+
+Heike bestätigt: „Kannst du schwimmen?“ mit „Ich kann hervorragend untergehen!“ bleibt unverändert. Unter „Mehr über Flitzi“ bereits bei der ersten Begegnung am Brunnen als zweite Frage „Kann ich dich nicht in die Hosentasche stecken?“ anbieten. Bestehende Antwortfolge beibehalten: Flitzi „In welche denn?“, Würstchen „Ach so …“, Flitzi „Genau.“ Die Frage „Warum hilfst du mir nicht selbst?“ samt Antwort entfällt am Brunnen. Keine doppelte Hosentaschenfrage bei späteren Begegnungen am Brunnen. Implementiert in `garden/index.html`, Commit `a4473430b5739d55713cba8d7b4edaee81aa1c70`; Browser-/Gerätetest und vollständiger Vorschau-Build noch offen. Keine Veröffentlichung.
