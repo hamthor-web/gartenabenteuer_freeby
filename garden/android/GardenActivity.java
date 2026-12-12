@@ -1,4 +1,4 @@
-package de.heikeamthor.gartenabenteuer.test;
+package de.heikeamthor.gartenabenteuer.testblick;
 
 import android.app.Activity;
 import android.content.Intent;

@@ -18,7 +18,7 @@ Für die Android-Testversion unter Linux werden Java 21, Android SDK Platform 36
 bash android/build.sh
 ```
 
-Ergebnis ist out/Gartenabenteuer-Test.apk mit der eigenen Kennung de.heikeamthor.gartenabenteuer.test, Mindest-API 26 und Ziel-API 36. Aktuelles Android System WebView verwenden. Der Build erzeugt bei Bedarf einen lokalen Testschlüssel außerhalb des Projekts. GARDEN_TEST_KEY kann einen bestehenden passenden Testschlüssel auswählen. Schlüssel nicht einchecken. Eine APK mit anderer Signatur kann keine vorhandene Testinstallation aktualisieren. Bei einer Deinstallation gehen lokale Spielstände verloren. Die vorliegende Testsignatur ist für den Store ungeeignet.
+Ergebnis ist out/Gartenabenteuer-Test.apk mit der eigenen Kennung de.heikeamthor.gartenabenteuer.testblick, Mindest-API 26 und Ziel-API 36. Aktuelles Android System WebView verwenden. Der Build erzeugt bei Bedarf einen lokalen Testschlüssel außerhalb des Projekts. GARDEN_TEST_KEY kann einen bestehenden passenden Testschlüssel auswählen. Schlüssel nicht einchecken. Eine APK mit anderer Signatur kann keine vorhandene Testinstallation aktualisieren. Bei einer Deinstallation gehen lokale Spielstände verloren. Die vorliegende Testsignatur ist für den Store ungeeignet.
 
 ## Verhalten
 
@@ -43,3 +43,12 @@ Für ein eigenes Chromium kann CHROMIUM gesetzt werden. Weitere Prüfungen umfas
 1. Auf Android zuerst im Flugmodus öffnen. Flitzis Auftritt, Klopfdauer, Ton, Drehen, Zurück, Wechsel in den Hintergrund und Fortsetzen nach App-Neustart testen. Dann online die externen Links und E-Mail-Übergabe prüfen.
 2. Ein Kind ohne Voraberklärung spielen lassen. Dauer, spontane Lesepausen, benötigte Hilfen und Missverständnisse festhalten. Nach dem Hilferuf fragen und beobachten, ob Interesse am anderen Weg besteht. Keine Klarnamen erfassen.
 3. Impressum, öffentliche Datenschutzerklärung, Play-Console-Angaben, Zielgruppe, externe Verweise, finale App-Kennung, Symbol, Signierung und Store-Bundle vor der Veröffentlichung prüfen. Preis noch offen.
+
+
+## Dialoge und feste Spielfläche
+
+„Zurück“ öffnet den Leseverlauf mit bis zu 80 Textseiten im jeweiligen Spielstand. „Weiter“ führt zur aktuellen Aufgabe zurück. Die Antworten bleiben erhalten.
+
+Die Bedienleiste bleibt oben. Im Hochformat misst reserveGame vor der Anzeige die Sprechblasen sowie die Kombinationen aus Erzähltexten und Bedienelementen. Neue lange Texte und Aufgaben auch in measurementLines und layoutCases aufnehmen. Bei wenig Höhe bleibt der Inhalt scrollbar.
+
+Nach dem Build prüft python test_dialogue.py beide Wege in Chromium mit Playwright, einschließlich Flitzis Blickrichtung, Nachlesen und konstanter Position des Spielfelds. Echte Android-Geräte gesondert testen. Die Test-App „Garten · Blicktest“ ist wegen des neuen Testschlüssels separat installierbar und übernimmt keine früheren Spielstände.

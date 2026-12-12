@@ -12,7 +12,7 @@ mkdir -p "$work/classes" "$work/dex"
 "$BT/aapt2" compile --dir android/res -o "$work/res.zip"
 "$BT/aapt2" link -I "$JAR" -A out/assets --manifest android/AndroidManifest.xml -o "$work/base.apk" "$work/res.zip"
 java -m jdk.compiler/com.sun.tools.javac.Main -source 8 -target 8 -classpath "$JAR" -d "$work/classes" android/GardenActivity.java
-"$BT/d8" --min-api 26 --lib "$JAR" --output "$work/dex" "$work"/classes/de/heikeamthor/gartenabenteuer/test/*.class
+"$BT/d8" --min-api 26 --lib "$JAR" --output "$work/dex" "$work"/classes/de/heikeamthor/gartenabenteuer/testblick/*.class
 (cd "$work/dex"; zip -q -0 ../base.apk classes.dex)
 "$BT/zipalign" -f -P 16 4 "$work/base.apk" "$work/aligned.apk"
 if [[ ! -f "$JKS" ]]; then

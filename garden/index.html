@@ -214,7 +214,7 @@ main{display:flex;flex-direction:column}
 .seedEyes{position:absolute;left:73%;top:40%;width:11%;height:7%;display:flex;justify-content:space-around}
 .seedEyes:before,.seedEyes:after{content:'';width:36%;border-radius:50%;background:radial-gradient(circle at 30% 31%,white 0 6%,transparent 7%),radial-gradient(ellipse at 38% 50%,#17121e 0 37%,#ffec93 40%)}
 @@start.css@@
-</style></head><body>@@start.html@@<main hidden><header><h1>Das kleine Würstchen und der geheimnisvolle Garten</h1><div><button id="goHome" aria-label="Zur Startseite">Start</button><details id="fieldSettings"><summary>Spielfeld</summary><section><label for="fieldRange">Spielfeldgröße</label><output id="fieldValue" for="fieldRange"></output><input type="range" min="55" max="100" step="1" id="fieldRange"><button id="fieldAuto">Automatisch</button><button id="fieldDone">Fertig</button></section></details><button id="size" aria-label="Schriftgröße ändern">Aa</button><button id="restart">Neu</button><button class="infoBtn" aria-label="Informationen und Kontakt" aria-haspopup="dialog">i</button></div></header><div class="game"><div class="scene" id="scene" aria-label="Gartenlandschaft"><div id="landscape"></div></div><section class="copy"><p class="story" id="story"></p><p class="bubble" id="bubble"></p><p class="feedback" id="feedback" role="status" aria-live="polite"></p><div id="actions"></div></section></div></main><script>
+</style></head><body>@@start.html@@<main hidden><header><h1>Das kleine Würstchen und der geheimnisvolle Garten</h1><div><button id="readBack" title="Vorige Seite nachlesen" disabled>Zurück</button><button id="goHome" aria-label="Zur Startseite">Start</button><details id="fieldSettings"><summary>Spielfeld</summary><section><label for="fieldRange">Spielfeldgröße</label><output id="fieldValue" for="fieldRange"></output><input type="range" min="55" max="100" step="1" id="fieldRange"><button id="fieldAuto">Automatisch</button><button id="fieldDone">Fertig</button></section></details><button id="size" aria-label="Schriftgröße ändern">Aa</button><button id="restart">Neu</button><button class="infoBtn" aria-label="Informationen und Kontakt" aria-haspopup="dialog">i</button></div></header><div class="game"><div class="scene" id="scene" aria-label="Gartenlandschaft"><div id="landscape"></div></div><section class="copy"><p class="story" id="story"></p><p class="bubble" id="bubble"></p><p class="feedback" id="feedback" role="status" aria-live="polite"></p><div id="actions"></div></section></div></main><script>
 const A={"wall":"@@00.webp@@","garden":"@@01.webp@@","rot":"@@02.webp@@","gelb":"@@03.webp@@","blau":"@@04.webp@@","closed":"@@05.webp@@","open":"@@06.webp@@","key":"@@07.webp@@","hero":"@@08.webp@@"}; const C=['rot','gelb','blau'];const pos={"rot": {"x": 356, "y": 322, "width": 266, "height": 371, "file": "filztuer-rot.png"}, "gelb": {"x": 716, "y": 322, "width": 269, "height": 371, "file": "filztuer-gelb.png"}, "blau": {"x": 1077, "y": 322, "width": 265, "height": 371, "file": "filztuer-blau.png"}};const $=s=>document.querySelector(s);let phase='intro',selected=-1,chosen='',order=[],font=0;const adj={rot:'rote',gelb:'gelbe',blau:'blaue'};const root=$('#scene');
 const landscape=$('#landscape');
 const walker = (() => {
@@ -252,6 +252,8 @@ const walker = (() => {
 
   async function move(canvas, from, to, {groundAt, onArrival, direction = to < from ? -1 : 1} = {}) {
     stop();
+    delete canvas.dataset.talking;
+    canvas.style.scale='1';
     active = canvas;
     const figure = canvas.parentElement;
     const scene = figure.parentElement;
@@ -274,6 +276,7 @@ const walker = (() => {
     };
     function finish() {
       drawAt(standing, to);
+      if(canvas.dataset.talking)face(canvas,Number(canvas.dataset.talking));
       canvas.dataset.motion = 'idle';
       onArrival?.();
     }
@@ -319,6 +322,8 @@ const walker = (() => {
 
   async function away(canvas, onArrival, {startBottom = 2, endBottom = 24, startHeight = 39, endHeight = 28, cycles = 2} = {}) {
     stop();
+    delete canvas.dataset.talking;
+    canvas.style.scale='1';
     active = canvas;
     const figure = canvas.parentElement;
     const frameCount = rearCycle.length * cycles;
@@ -378,7 +383,12 @@ const walker = (() => {
     animation = requestAnimationFrame(tick);
   }
 
-  return {move, away, stop};
+  function face(canvas,dir){
+    if(!canvas||!atlas.naturalWidth)return;
+    canvas.style.scale='1';canvas.classList.add('rig-ready');
+    draw(canvas,standing,dir);
+  }
+  return {move, away, stop, face};
 })();
 
 function placeHero(garden = false, onArrival) {
@@ -472,9 +482,36 @@ function confirmStory(){
 function wholeWords(text){
  return String(text??'').replace(/\u00ad/g,'').replace(/(\p{L})-(?=\p{L})/gu,'$1‑')
 }
+// Use the actors' stage positions, independent of their last walking direction.
+function lookAtPartner(speaker){
+ const shell=root.querySelector('.hero-shell'),canvas=shell?.querySelector('canvas');
+ if(!canvas)return;
+ const x=parseFloat(shell.style.left)||49;
+ const friend=root.querySelector('.friend:not([hidden]):not([data-leaving="yes"]),#derwisch-figure');
+ const talkToFriend=friend&&speaker!=='bat'&&speaker!=='eyes'&&speaker!=='voice';
+ let target;
+ if(talkToFriend){
+   target=parseFloat(friend.style.left)||(friend.classList.contains('friend')?60:66);
+   // The sprite looks left. Reflect around the stage anchor, before its translateX.
+   friend.style.transformOrigin='0% 50%';
+   friend.style.scale=target<x?'-1 1':'1';
+ }else if(speaker==='bat'||root.classList.contains('batroom')){
+   target=root.classList.contains('river')?Number(root.dataset.bx||42):81;
+ }else if(speaker==='eyes')target=79;
+ else if(canvas.dataset.talking){
+   delete canvas.dataset.talking;
+   if(phase==='destination'&&checkpoint?.place==='brunnen'&&x===34)walker.face(canvas,-1);
+   if(root.classList.contains('batroom'))walker.face(canvas,1);
+   return
+ }else return;
+ const dir=target<x?-1:1;
+ canvas.dataset.talking=String(dir);
+ walker.face(canvas,dir);
+}
 function say(story,bubble,feedback='',action='',speaker='hero'){
  story=wholeWords(story);bubble=wholeWords(bubble);feedback=wholeWords(feedback);
  const active=setupTalk();
+ if(phase==='destination'||phase==='derwisch-dialogue'||phase==='derwisch-arrived')lookAtPartner(speaker);
  if(active&&bubble&&speaker){speak(bubble==='Hilfe!'&&speaker!=='bat'?'voice':speaker,bubble);bubble=''}
  $('#story').textContent=story;$('#bubble').textContent=bubble;$('#feedback').textContent=feedback;$('#actions').innerHTML=action?`<button class="action" id="next">${action}</button>`:'';}
 
@@ -489,7 +526,7 @@ function revealDerwisch(video) {
   figure.className = 'derwisch-layer';
   figure.id = 'derwisch-figure';
   figure.alt = 'Flitzi';
-  figure.src = derwischPoster;
+  figure.src = derwischConversationPoses[1].src;
   video.cleanup?.();
   (video.closest(".derwisch-layer")||video).replaceWith(figure);
   phase = 'derwisch-arrived';
@@ -777,6 +814,7 @@ function rollFrame(film,p) {
 }
 
 function finishConversation() {
+  const c=root.querySelector('.hero-shell canvas');if(c)delete c.dataset.talking;
   clearDialogue();
   phase='derwisch-leaving';
   say('','','');
@@ -1185,7 +1223,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       button('Flitzi fragen',help,'action');back();
     }
     function help(){
-      ball.hidden=true;spirit.hidden=false;
+      ball.hidden=true;spirit.dataset.leaving='';spirit.hidden=false;
       say('','Was möchtest du wissen?','','','derwisch');
       for(const [q,a] of [['Was soll ich machen?','Setze die Wörter zusammen und prüfe, welches zum Rätsel passt.'],['Gibst du mir einen Tipp?',puzzles[progress.n][4]],['Hast du auch „Hilfe!“ gehört?','Ja, das kam von dort hinten!']]){
         button(q,()=>question(q,()=>{say('',a,'','','derwisch');button('Weiter zum Rätsel',clue,'action');button('Weitere Fragen',help)}),'choice question');
@@ -1370,8 +1408,10 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             }
             bird.clearRect(0,0,1672,941);
             const raised=Math.cos(t*(fly?21:10))>=0;
+            bird.save();
+            if(parseFloat(hero.style.left)<bx){bird.translate(2*bx*16.72,0);bird.scale(-1,1)}
             bird.drawImage(poses,raised?0:628,0,626,555,bx*16.72-(raised?189:175),by*9.41-146+(fly?0:8*Math.sin(t*4)),370,328);smile(bx*16.72+(raised?1.3:3.5),by*9.41+15+(fly?0:8*Math.sin(t*4)));
-            requestAnimationFrame(frame);
+            bird.restore();requestAnimationFrame(frame);
           }
           requestAnimationFrame(frame);
           const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1383,9 +1423,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             }requestAnimationFrame(step)});
           }
           function line(who,words){
-            if(who==='bat'||who==='eyes'||who==='derwisch'){
-              person.style.transformOrigin='50% 50%';person.style.scale=(who==='derwisch'||(who==='bat'&&bx<parseFloat(hero.style.left)))?'-1 1':'1';
-            }else if(!spirit.hidden)person.style.scale='-1 1';
+            person.style.transformOrigin='50% 50%';
             root.dataset.bx=bx;root.dataset.by=by;say('',words,'','',who)}
           function talk(lines,end){
             const [who,words]=lines[0];line(who,words);
@@ -1560,7 +1598,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
               seedQuest=true;
               talk([['hero','Moment mal!'],['hero','Den Leuchtsamen habe ich doch schon auf der Blumenwiese gefunden!'],['eyes','Hast du ihn dabei?'],['hero','Na klar!']],()=>{line('hero','Wo pflanze ich ihn am besten ein?');button('Flitzi fragen',()=>adventure(),'action')});return
             }
-            person.style.scale='-1 1';
+            walker.face(person,-1);
             ball.hidden=false;ball.disabled=false;ball.style.left='16%';ball.style.top='80%';
             const tried=new Set();
             function choices(){
@@ -1589,7 +1627,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             function summon(){
               if(ball.hidden)return;
               ball.hidden=true;ball.disabled=true;
-              person.style.scale='-1 1';person.style.transformOrigin='50% 50%';
+              person.style.transformOrigin='50% 50%';
               Object.assign(spirit.style,{left:'15%',bottom:'12%',height:'43%',scale:'-1 1',transformOrigin:'0% 95%'});
               spirit.src=derwischConversationPoses[1].src;spirit.hidden=false;
               if(!reduced)spirit.animate([{opacity:0,translate:'0 25%'},{opacity:1,translate:'0 0'}],{duration:420});
@@ -1621,7 +1659,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         }
         function hint(){
           lock();spirit.hidden=false;
-          spirit.style.scale='-1 1';spirit.style.transformOrigin='0% 95%';
+          
           say('',steps[n][2],'','','derwisch');button('Noch einmal lesen',()=>task(),'action');
         }
         function choose(i){
@@ -1739,7 +1777,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
           if(a!==article){
             state.attempts=(state.attempts||0)+1;
             if(state.attempts<2)return board(['Es ist nur ein Eimer. Welcher Artikel passt dazu?','An der Kurbel kannst du drehen. Wie heißt sie mit Artikel?','Am Seil hängt ein Eimer. Welcher Artikel passt zu Seil?','Die Pflanze hat eine lange Ranke. Welcher Artikel passt?'][state.step]);
-            ball.hidden=true;spirit.hidden=false;
+            ball.hidden=true;spirit.dataset.leaving='';spirit.hidden=false;
             const clues=[['Wie viele Eimer siehst du?','Nur einen.','Genau, der Eimer!'],['Was drehst du mit der Hand?','Eine Kurbel.','Genau, die Kurbel!'],['Woran hängt der Eimer?','An einem Seil.','Genau, das Seil!'],['Was hat sich um den Eimer gewickelt?','Eine Ranke.','Genau, die Ranke!']][state.step];
             const explain=j=>{say('',clues[j],'','',j===1?'hero':'derwisch');button('Weiter',()=>{if(j<2)return explain(j+1);spirit.hidden=true;ball.hidden=false;board('Jetzt bist du dran!')},'action')};
             return explain(0)
@@ -1783,6 +1821,8 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   }
   let lastMotion;
   function transformFriend(open){
+    spirit.dataset.leaving=open||reduced?'':'yes';
+    if(well)walker.face(hero.querySelector('canvas'),open?1:-1);
     for(const animation of [...spirit.getAnimations(),...wool.getAnimations()])animation.cancel();
     spirit.hidden=false;ball.hidden=false;
     const a=ball.getBoundingClientRect(),b=spirit.getBoundingClientRect();
@@ -1796,7 +1836,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     const motion=lastMotion=spirit.animate(frames,opts);
     wool.animate([{transform:'none',opacity:1},{offset:.4,transform:'rotate(280deg) scale(.15)',opacity:0},{opacity:0}],opts);
     ball.disabled=true;
-    motion.onfinish=()=>{if(motion!==lastMotion)return;spirit.hidden=!open;ball.hidden=open;ball.disabled=false};
+    motion.onfinish=()=>{if(motion!==lastMotion)return;spirit.dataset.leaving='';spirit.hidden=!open;ball.hidden=open;ball.disabled=false};
 
   }
   function leave(){
@@ -2033,7 +2073,7 @@ function adventure(early=false,resume={}){
    img.src=magic.places;
    add(img,'position:absolute;width:200%;height:355.5%;left:'+(-100*(key%2))+'%;top:'+(-177.75*Math.floor(key/2)-[58,29,25,61][key])+'%')
   }else{img.src=key==='river'?riverBackground:magic[key];landscape.append(img)}
-  actor.style.cssText='left:'+x+'%;height:36%;bottom:9%;z-index:5;opacity:1;visibility:visible';
+  delete person.dataset.talking;actor.style.cssText='left:'+x+'%;height:36%;bottom:9%;z-index:5;opacity:1;visibility:visible';
   person.style.transform='';person.style.scale='1';walker.move(person,x,x,{direction:1})
  }
  function piece(sheet,i,x,y,w,z=4){
@@ -2069,7 +2109,7 @@ function adventure(early=false,resume={}){
    b.className='thread';b.setAttribute('aria-label','Flitzi fragen');
    const c=document.createElement('canvas');c.width=c.height=216;windBall(c.getContext('2d'),108,108,100,.3);b.append(c);
    b.onclick=()=>{
-    b.hidden=true;const f=spirit(parseFloat(actor.style.left)>70?53:76);if(parseFloat(actor.style.left)>70)f.style.scale='-1 1';f.style.zIndex=16;
+    b.hidden=true;const f=spirit(parseFloat(actor.style.left)>70?53:76);f.style.zIndex=16;
     const actions=$('#actions'),old=[...actions.childNodes],story=$('#story').textContent,msg=$('#feedback').textContent;
     const thought=floating.isConnected?floating.textContent:'';
     lines([['derwisch',hint]],()=>{f.remove();b.hidden=false;say(story,thought,msg);actions.replaceChildren(...old)})
@@ -2200,7 +2240,7 @@ function adventure(early=false,resume={}){
   })
  }
  function brook(){mark('brook');
-  scene(2,89);person.style.scale='-1 1';help('Fülle zuerst die Kanne und hebe sie dann an.',14,72);const can=piece(items,0,76,80,16,7);can.style.scale='-1 1';
+  scene(2,89);walker.face(person,-1);help('Fülle zuerst die Kanne und hebe sie dann an.',14,72);const can=piece(items,0,76,80,16,7);can.style.scale='-1 1';
   const order=['Die Gießkanne ins Wasser halten.','Die volle Gießkanne anheben.',pot?'Die Gießkanne zum Blumentopf tragen.':'Mit der Gießkanne auf den Hügel gehen.'];
   function step(n){
    mark('brook',n);say(n?'Was kommt als Nächstes?':'Was muss das kleine Würstchen zuerst tun?','');
@@ -2347,7 +2387,7 @@ let checkpoint=null;
 function saveGame(){
  if(!checkpoint||!playing)return;
  try{
-  const data={checkpoint,chosen,order,selected,seedQuest,freed,meetings,places:Object.entries(destinations).map(([id,d])=>[id,visits.get(d)])};
+  const data={pages:pages.slice(-80),checkpoint,chosen,order,selected,seedQuest,freed,meetings,places:Object.entries(destinations).map(([id,d])=>[id,visits.get(d)])};
   writeLocal(saveKey,JSON.stringify(data,(k,v)=>v instanceof Node?undefined:v))
  }catch{}
 }
@@ -2356,6 +2396,7 @@ function begin(){
  reset(true);
  if(!data?.checkpoint)return;
    root.inert=false;$('#feedback').hidden=false;
+   pages=Array.isArray(data.pages)?data.pages.slice(-80):[];
    ({chosen,order,selected,seedQuest,freed,meetings,checkpoint}=data);
    for(const [id,d] of data.places)if(d)visits.set(destinations[id],d);
    if(checkpoint.step==='key'||checkpoint.step==='door'){phase=checkpoint.step;render();return}
@@ -2371,8 +2412,22 @@ function begin(){
 }
 window.addEventListener('pagehide',saveGame);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});
-new MutationObserver(saveGame).observe($('#actions'),{childList:true,subtree:true});
-function reset(initial=false){checkpoint=null;if(initial!==true)writeLocal(saveKey,null);freed=false;seedQuest=false;$('#feedback').hidden=false;root.inert=false;meetings=0;visits.clear();cancelAnimationFrame(departureFrame);clearDialogue();releaseDialogueSpace();$('#derwisch-video')?.pause();phase='intro';selected=-1;chosen='';order=shuffle();render()}
+let pages=[];
+function rememberPage(){
+ if(!playing||mainGame.hidden)return;
+ const bubble=root.querySelector(':scope > .dialogue-balloon:not(.measure)');
+ const page={n:$('#story').textContent,w:bubble?.dataset.speaker||'',q:bubble?.textContent||$('#bubble').textContent};
+ if(page.n||page.q){
+   const last=pages.at(-1);
+   if(!last||(page.n&&last.n!==page.n)||last.w!==page.w||last.q!==page.q){
+     pages.push(page);if(pages.length>80)pages.shift()
+   }
+ }
+ $('#readBack').disabled=pages.length<2;
+ saveGame()
+}
+new MutationObserver(rememberPage).observe($('#actions'),{childList:true,subtree:true});
+function reset(initial=false){pages=[];$('#readBack').disabled=true;checkpoint=null;if(initial!==true)writeLocal(saveKey,null);freed=false;seedQuest=false;$('#feedback').hidden=false;root.inert=false;meetings=0;visits.clear();cancelAnimationFrame(departureFrame);clearDialogue();releaseDialogueSpace();$('#derwisch-video')?.pause();phase='intro';selected=-1;chosen='';order=shuffle();render()}
 let audio;function chime(){try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();[660,880,1100].forEach((f,i)=>{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.07;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.26)})}catch(e){}}
 root.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(phase==='intro'&&b.dataset.chest!==undefined){selected=+b.dataset.chest;chosen=order[selected];phase='key';chime();render()}else if(phase==='door'&&b.dataset.door){if(b.dataset.door!==chosen){$('#feedback').textContent='Schau noch einmal auf das Schild am Schlüssel.';return}phase='opened';chime();b.classList.add('open');root.querySelectorAll('.door').forEach(x=>x.disabled=true);say('Die '+adj[chosen]+' Tür öffnet sich!','Was ist wohl dahinter?','Gut gemacht!','Weiter')}});
 $('#actions').onclick = event => {
@@ -2430,7 +2485,7 @@ function showScale(){
 }
 function setScale(value){
   customWidth=value;try{localStorage.setItem(scaleKey,String(value))}catch{}
-  showScale()
+  showScale();reserveGame()
 }
 range.oninput=()=>setScale(Number(range.value));
 $('#fieldAuto').onclick=()=>setScale(0);

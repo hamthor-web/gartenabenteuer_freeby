@@ -77,7 +77,7 @@ function showWelcome(){
 function launch(resume){
  playing=true;welcome.hidden=true;mainGame.hidden=false;window.scrollTo(0,0);
  font=[0,1,2].includes(readJson(saveKey+'.font'))?readJson(saveKey+'.font'):0;
- applyFont();showScale();if(resume)begin();else reset();
+ applyFont();showScale();reserveGame();if(resume)begin();else reset();
  requestAnimationFrame(()=>{showScale();alignTalk()})
 }
 function applyFont(){document.documentElement.style.setProperty('--fs',['1.14rem','1.35rem','1.55rem'][font])}
@@ -107,7 +107,7 @@ $('#newName').onsubmit=e=>{
 $('#guest').onclick=()=>choose('guest');
 $('#goHome').onclick=goHome;
 $('#restart').onclick=restartGame;
-$('#size').onclick=()=>{font=(font+1)%3;applyFont();writeLocal(saveKey+'.font',String(font));requestAnimationFrame(alignTalk)};
+$('#size').onclick=()=>{font=(font+1)%3;applyFont();writeLocal(saveKey+'.font',String(font));reserveGame();requestAnimationFrame(alignTalk)};
 document.querySelectorAll('.infoBtn').forEach(btn=>btn.onclick=info);
 $('.cover').style.backgroundImage='url("'+A.garden+'")';$('#king').src=A.hero;
 const loaded=readJson(profileKey);
@@ -115,3 +115,61 @@ profiles=Array.isArray(loaded?.profiles)?loaded.profiles.filter(k=>typeof k?.nam
 player=profiles.some(k=>k.id===loaded?.player)?loaded.player:loaded?.player==='guest'||readJson(guestKey)?.checkpoint?'guest':null;
 try{localStorage.setItem('garten.writecheck','1');localStorage.removeItem('garten.writecheck')}catch{warnStorage()}
 if(player)choose(player);else pickProfile();
+
+// Reading mode leaves the live puzzle and its buttons untouched.
+function readPrevious(){
+ const history=pages.slice();
+ let i=history.length-2;
+ if(i<0)return;
+ function renderPage(){
+   const p=history[i];
+   modal('Noch einmal lesen','');
+   if(p.n){const story=document.createElement('p');story.className='pastStory';story.textContent=p.n;bodyPanel.append(story)}
+   if(p.q){
+    const text=document.createElement('p');text.className='pastBubble';text.dataset.speaker=p.w;text.textContent=p.q;
+    const label={hero:'Das kleine Würstchen',derwisch:'Flitzi',bat:'Die Fledermaus',eyes:'Die Stimme in der Höhle',voice:'Eine Stimme'}[p.w];
+    if(label){const name=document.createElement('strong');name.textContent=label;bodyPanel.append(name)}
+    bodyPanel.append(text)
+   }
+   const nav=document.createElement('div');nav.className='readNav';bodyPanel.append(nav);
+   ui(nav,'Zurück',()=>{i--;renderPage()}).disabled=i===0;
+   ui(nav,'Weiter',()=>{if(++i===history.length-1)panel.close();else renderPage()},'primary');
+   ui(bodyPanel,'Zurück zum Spiel',()=>panel.close(),'cancel');
+   panel.scrollTop=0
+ }
+ renderPage()
+}
+$('#readBack').onclick=readPrevious;
+const measurementLines=["Aber wer hat dann vorher gerufen?", "Ach, ich habe das Wasser vergessen!", "Andere Geister kommen aus einer Flasche.", "Da hängen ja Zettel an den Türen!", "Danke, jetzt kann ich wieder fliegen!", "Dann kann ich endlich wieder suchen!", "Dann muss ich noch mal ins Gartenhäuschen.", "Dann versuch doch mal das Gegenteil!", "Daraus wächst eine Leuchtblume.", "Das macht der schon den ganzen Tag.", "Den Leuchtsamen habe ich doch schon auf der Blumenwiese gefunden!", "Deshalb habe ich doch um Hilfe gerufen!", "Die Schlinge ist eine Schlaufe aus Wolle. Schau links vom gelben Stein.", "Die wird noch mal wichtig sein!", "Du bist ein DRACHE und brauchst Licht?!", "Du hast doch bestimmt wieder eine Frage.", "Du trennst mir ja den ganzen Schal auf!", "Eine Ranke ist ein Teil einer Pflanze, der sich um etwas windet.", "Flitzi, hast du ein Feuerzeug?", "Geht das auch ohne Leuchtsamen?", "Hast du vielleicht ein bisschen Licht dabei?", "Hast du vorhin am Brunnen um Hilfe gerufen?", "Heute hatte ich wohl Glück, dass du vorbeigekommen bist.", "Huch, die Blumen kitzeln in der Nase!", "Ich bin Flitzi, der Geist aus der Häkelnadel.", "Ich bin doch aus Wolle, soll ich mich verbrennen?", "Ich bin hier, um dir zu helfen.", "Ich dachte, am anderen Ende hängt ein Schatz.", "Ich glaube, ich hätte heute Morgen auf das zweite Brötchen verzichten sollen.", "Ich hab nicht mal eine Hosentasche.", "Ich habe doch nur einen Samen eingepflanzt!", "Ich habe erst gerufen, als du über den Faden gestolpert bist.", "Ich hole den Leuchtsamen aus dem Garten!", "Ich komme aus einer Häkelnadel.", "Ich könnte ein Feuer anzünden.", "Ich schaue mal im Gartenhäuschen nach.", "Ich wollte eine Abkürzung nehmen.", "Je mehr ich ziehe, desto fester sitzen die Dinger!", "Kann ich dir irgendwie helfen?", "Kannst du meinen Schal befreien?", "Könntest du mich vielleicht befreien?", "Meine Oma nennt mich auch immer „Schatz“!", "Merk dir die Farbe, die auf deinem Schlüsselanhänger steht.", "Und ich habe mein Feuer verloren.", "Und mein Schlafanzug ist gerade erst trocken.", "Und seitdem suchst du es im Dunkeln?", "Und wer hilft hier eigentlich wem?", "Und wie du siehst, bin ich aus Wolle gemacht!", "Vergleiche die Farbe auf deinem Anhänger mit den Hinweisen auf den Zetteln.", "Vielleicht sollte ich mal antworten.", "Von hier sehen alle Türen gleich aus.", "Wo hast du es denn zuletzt gesehen?", "Zum Glück ist der Weg schon frei!"];
+let measuredFor='';
+function reserveGame(){
+ if(mainGame.hidden)return;
+ const game=mainGame.querySelector('.game'),copy=game.querySelector('.copy');
+ const sw=root.getBoundingClientRect().width,cw=copy.getBoundingClientRect().width;
+ const key=[sw,cw,innerWidth,innerHeight,font,customWidth].join('/');
+ if(!sw||!cw||key===measuredFor)return;
+ measuredFor=key;
+ const tray=document.createElement('div');
+ tray.className='game measuring';
+ tray.style.cssText='position:fixed;left:-20000px;top:0;visibility:hidden;pointer-events:none;display:block;width:'+cw+'px;contain:layout style;z-index:-1';
+ tray.inert=true;tray.append($('#layoutCases').content.cloneNode(true));
+ const sample=document.createElement('div');sample.className='scene chatting';
+ sample.style.cssText='width:'+sw+'px;overflow:visible';
+ for(const text of measurementLines){
+  const line=document.createElement('div');line.className='dialogue-balloon talk';
+  line.dataset.speaker='hero';line.textContent=text;sample.append(line)
+ }
+ tray.append(sample);document.body.append(tray);
+ const tallest=Math.max(...Array.from(tray.querySelectorAll('.copy'),el=>el.offsetHeight));
+ const speech=Math.max(...Array.from(sample.children,el=>el.offsetHeight));
+ tray.remove();
+ const top=Math.max(16,Math.ceil(speech+28-root.offsetHeight*.18));
+ const reserve=top+root.offsetHeight+tallest+Math.ceil(parseFloat(getComputedStyle(copy).marginTop)||0)+2;
+ game.style.setProperty('--reading-top',top+'px');
+ game.style.setProperty('--reading-total',reserve+'px');
+ game.dataset.measured='true';
+ alignTalk()
+}
+window.addEventListener('resize',reserveGame);
+document.fonts.ready.then(()=>{measuredFor='';reserveGame()});
+new ResizeObserver(reserveGame).observe(root);

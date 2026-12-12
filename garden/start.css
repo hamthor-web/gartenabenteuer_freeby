@@ -78,3 +78,31 @@ main>header h1{flex:1;min-width:min(100%,260px)}
  #actions .doorChoices button,#actions .doorChoices+.choice{padding:4px;font-size:min(var(--fs,1.14rem),6.4vw);line-height:1.12;margin:3px auto 0}
 }
 @media(max-width:380px){.toprow{font-size:16px}.cover h1{font-size:18px}}
+#readBack:disabled,.readNav button:disabled{opacity:.55;cursor:default}
+.readNav{display:flex;gap:12px}
+#panelBody .pastStory,#panelBody .pastBubble{font-size:var(--fs,1.14rem);line-height:1.4;margin:12px 0}
+.pastBubble{background:#fffaf0;border:2px solid #44634d;border-radius:20px;padding:14px;color:#172130;font-weight:600}
+.pastBubble[data-speaker=hero]{background:var(--heroBg)}
+.pastBubble[data-speaker=derwisch]{background:#c2edb4}
+.pastBubble[data-speaker=bat]{background:#ffc1df}
+.pastBubble:is([data-speaker=eyes],[data-speaker=voice]){background:#a9e3ff}
+@media(orientation:portrait){
+ main,main:has(.scene.stable){min-height:100svh;min-height:100dvh;height:auto;padding-block:8px}
+ main>.game,main>.game:has(.stable){margin-block:auto;flex:none;width:100%}
+ main>.game>.copy{width:100%;height:auto;max-height:none;overflow:visible}
+ main>header{flex:none}
+}
+@media(max-width:410px){
+ main>header>div{gap:3px}
+ main>header button,main>header #fieldSettings summary{min-width:36px;font-size:15px;padding-inline:5px}
+ main>header button.infoBtn{font-size:20px;min-width:36px}
+}
+@media(max-width:350px){
+ main>header>div{gap:2px}
+ main>header button,main>header #fieldSettings summary{min-width:32px;font-size:14px;padding-inline:3px}
+}
+.game.measuring .copy{width:100%!important;max-height:none!important;height:auto!important;overflow:visible!important}
+@media(orientation:portrait){
+ main .game[data-measured]{min-height:var(--reading-total);justify-content:flex-start}
+ main .game[data-measured] #scene{margin-top:var(--reading-top)!important}
+}
