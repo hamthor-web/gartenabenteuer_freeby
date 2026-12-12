@@ -1,0 +1,26 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gartenprobe öffnen</title>
+<style>body{margin:6vh auto;max-width:38em;padding:1em;font:18px/1.5 system-ui;color:#243b30;background:#f6f3e8}h1{font-size:1.55em}input,a{display:block;font:inherit;max-width:100%;margin:1em 0}a{color:#215035}a[hidden]{display:none}</style>
+<h1>Das kleine Würstchen und der geheimnisvolle Garten</h1>
+<label>Wähle die neun Teile <b>spiel-00</b> bis <b>spiel-08</b> und die beiden Dateien <b>voll</b> und <b>ende</b> zusammen aus. Du kannst auch alle Dateien im Ordner auswählen.<input type="file" multiple></label>
+<p role="status"></p><div></div>
+<script>
+const statusText=document.querySelector('p'),out=document.querySelector('div');
+document.querySelector('input').onchange=async function(){
+ this.disabled=true;out.querySelectorAll('a').forEach(a=>URL.revokeObjectURL(a.href));out.replaceChildren();
+ try{
+  const files=new Map(Array.from(this.files,f=>[f.name,f]));
+  const get=n=>{if(!files.has(n))throw Error('Diese Datei fehlt noch – '+n);return files.get(n)};
+  const common=Array.from({length:9},(_,i)=>get('spiel-0'+i));
+  statusText.textContent='Beide Spielproben werden geprüft …';
+  for(const [suffix,filename,label,expected] of [
+   ['voll','Spielende','Ganzes Spiel','e275b4a1f77005c6903801235aa389ff7d897980c98501fcab9883daff1b9588'],
+   ['ende','Nur-Ende','Direkt zum Ende','21e0e54f912bd950305fe1f8eb1f18d8ca8e7965e94a2c265d631d2cab708b3b']]){
+   const file=new Blob([...common,get(suffix)],{type:'text/html;charset=utf-8'});
+   const hash=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+   if(Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')!==expected)throw Error('Die Prüfsumme stimmt nicht. Bitte lade die Dateien erneut herunter.');
+   const a=document.createElement('a');a.download='Gartenprobe-'+filename+'.html';a.href=URL.createObjectURL(file);a.textContent=label+' speichern';out.append(a)
+  }
+  statusText.textContent='Beide Dateien stimmen mit den Originalen überein. Speichere die gewünschte Datei und öffne sie im Browser.';
+ }catch(e){statusText.textContent=e.message}finally{this.disabled=false}
+};
+</script></html>

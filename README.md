@@ -17,7 +17,9 @@ Dieses Repository ist die zentrale, verbindliche Ablage für alles, was dieses S
 
 ## Status
 
-[Bestätigte Spielprobe und Anleitung](prototypen/2026-12-12/README.md) bis zur Entscheidung für den Leuchtsamen. Die ältere Konzeptfassung ist in PROTOTYP.md beschrieben. Geräteabnahme und Veröffentlichung sind offen.
+[Spielprobe mit Drachenfeuer und Spielende](prototypen/2026-12-12-spielende/README.md) mit vollständigem Spiel, Endvorschau und Anleitung zur Wiederherstellung. Beide Wege führen zu Flämmchen. Stand der Browsertests und offene Geräteprüfungen stehen in der Anleitung.
+
+[Frühere Spielprobe und Anleitung](prototypen/2026-12-12/README.md) bis zur Entscheidung für den Leuchtsamen. Die ältere Konzeptfassung ist in PROTOTYP.md beschrieben. Geräteabnahme und Veröffentlichung sind offen.
 
 ## Arbeitsweise
 

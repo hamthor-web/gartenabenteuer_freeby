@@ -1,3 +1,7 @@
+## Aktueller Stand vom 12.12.2026
+
+[Spielprobe mit Drachenfeuer und Spielende](prototypen/2026-12-12-spielende/README.md). Die Anleitung enthält Spielverlauf, Testumfang und offene Punkte. Die folgenden älteren Angaben bleiben zur Nachverfolgung erhalten.
+
 # Prototypstand vom 12.12.2026
 
 [Spielprobe wiederherstellen, Teststand und offene Arbeiten](prototypen/2026-12-12/README.md) · [Gestaltungsregeln](docs/GESTALTUNGSGRUNDLAGE.md)

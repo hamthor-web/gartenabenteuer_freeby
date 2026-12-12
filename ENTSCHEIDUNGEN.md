@@ -43,3 +43,12 @@ Stand 12.12.2026 · Konzept und Spielprobe
 ## Bestätigter Zwischenstand vom 12.12.2026
 
 Die Auftraggeberin hat die [Spielprobe mit Skalierung](prototypen/2026-12-12/README.md) zur Sicherung freigegeben. Für den umgesetzten Weg und die Figuren gelten die [verbindlichen Regeln, Abschnitte 6 und 7](docs/GESTALTUNGSGRUNDLAGE.md). Die ältere Liste offener Punkte bezieht sich auf den Konzeptstand vom 10.12.2026. Keine Veröffentlichung beauftragt.
+
+## Ergänzung vom 12.12.2026 zum Spielende
+
+Von Heike zur Sicherung beauftragt. [Spielprobe mit Drachenfeuer und Spielende](prototypen/2026-12-12-spielende/README.md). Die bisherige Gestaltungsgrundlage gilt weiter.
+
+- Durchgehend „das kleine Würstchen“ verwenden. Gesprächspartner schauen sich an. Ein Satz je Sprechblase, feste Figurenfarben, dunkle Schrift, keine Sprechernamen. Wörter bleiben ganz. Die Spielfläche bleibt beim Wechsel zwischen Text und Fragen stabil.
+- Begleittexte bleiben bis „Weiter“ stehen. Keine vorab grün markierte Antwort. Maximal drei Gesprächsfragen auf einmal. Flitzi bietet Hilfe als anklickbares Wollknäuel an. Die Befreiung im Rankengarten ist eine eigene Begegnung.
+- Wasser, Licht und Erde vor der Ortswahl besprechen. Im Garten den Topf samt Erde bis in die Höhle mitnehmen, auf dem Hügel den Strauß pflücken. Gemeinsames Ende mit Flämmchen und sichtbarem Drachenfeuer.
+- „Spiel beenden“ steht unter „Zur Weggabelung“. Die Verweise führen zur [Entwicklerseite mit allen Apps](https://play.google.com/store/apps/developer?id=Heike+Amthor) und zur [Lesespiele-Webseite](https://lesespiele.heike-amthor.de/).

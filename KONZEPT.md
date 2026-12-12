@@ -1,7 +1,7 @@
 # Handlungs- und Spielkonzept
 ## Verbindlicher Rahmen vom 12.12.2026
 
-Das kostenpflichtig geplante Gartenabenteuer hat ein gemeinsames Ende für alle Wege. Die älteren Varianten mit vier oder sechs Ausgängen bleiben als Ideensammlung für unterwegs erhalten. Die konkrete Schlussszene ist offen.
+Das kostenpflichtig geplante Gartenabenteuer hat ein gemeinsames Ende für alle Wege. Die älteren Varianten mit vier oder sechs Ausgängen bleiben als Ideensammlung für unterwegs erhalten. Die [Spielprobe mit Drachenfeuer und Spielende](prototypen/2026-12-12-spielende/README.md) setzt beide Pflanzwege und den gemeinsamen Schluss um. Das kleine Würstchen bringt Flämmchen entweder den bepflanzten Topf oder einen Strauß. Die Blumen kitzeln Flämmchen in der Nase. Nach dem Niesen und den Funken kann der kleine Drache wieder Feuer speien.
 
 ## Frühere Entwürfe ab 09.12.2026
 
