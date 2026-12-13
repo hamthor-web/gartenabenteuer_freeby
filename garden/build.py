@@ -19,6 +19,9 @@ assert len(data)==29
 source=(here/'index.html').read_text(encoding='utf8')
 for file in ['start.css','start.html','start.js']:
  source=source.replace('@@'+file+'@@',(here/file).read_text(encoding='utf8'))
+for weight in ['Regular','Bold']:
+ font=(here/'fonts'/f'Andika-{weight}.ttf').read_bytes()
+ source=source.replace(f'@@font-{weight}@@','data:font/ttf;base64,'+base64.b64encode(font).decode('ascii'))
 for mode in ['android','html']:
  text=re.sub(r'@@([0-9]+[.][a-z0-9]+)@@',lambda m:m[1] if mode=='android' and not m[1].endswith(('.mp4','.webm')) else data[m[1]],source)
  assert '@@' not in text
