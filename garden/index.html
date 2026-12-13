@@ -2419,11 +2419,11 @@ function rememberPage(){
  const page={n:$('#story').textContent,w:bubble?.dataset.speaker||'',q:bubble?.textContent||$('#bubble').textContent};
  if(page.n||page.q){
    const last=pages.at(-1);
-   if(!last||(page.n&&last.n!==page.n)||last.w!==page.w||last.q!==page.q){
+   if(!last||last.n!==page.n||last.w!==page.w||last.q!==page.q){
      pages.push(page);if(pages.length>80)pages.shift()
    }
  }
- $('#readBack').disabled=pages.length<2;
+ $('#readBack').disabled=readView?readIndex===0:pages.length<2;
  saveGame()
 }
 new MutationObserver(rememberPage).observe($('#actions'),{childList:true,subtree:true});
