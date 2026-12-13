@@ -111,6 +111,17 @@ def run(browser, url, portrait):
             hit('Weiter')
             page.wait_for_function("checkpoint.step==='brook' && document.querySelector('.hero-shell canvas').dataset.direction==='links'")
             assert not errors,errors
+        page.evaluate("adventure(false,{step:'tea'})")
+        def table_state():
+            return page.evaluate("""document.querySelector('canvas[aria-label^="Drei Filztassen"]').getContext('2d').getImageData(760,680,20,20).data.join(',')""")
+        before=table_state()
+        for _ in range(5):hit('Weiter')
+        assert table_state()!=before
+        assert 'röstet' in page.locator('#story').text_content()
+        hit('Weiter')
+        assert not errors,errors
+        assert table_state()!=before
+        print("PASS Filz-Teerunde",portrait,flush=True)
         print("PASS drei Flusstüren",portrait,flush=True)
         print("PASS interaktive Rücknavigation", "Hochformat" if portrait else "Querformat", flush=True)
     finally:
