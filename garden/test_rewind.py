@@ -97,6 +97,21 @@ def run(browser, url, portrait):
         hit("Weiter")
         expect(page.locator("#scene .dialogue-balloon:not(.measure)")).to_contain_text("In welche denn?")
         assert not errors, errors
+        for i,col in enumerate(('rot','gelb','blau')):
+            page.evaluate("""([i,col])=>{
+              chosen=col; font=i; applyFont();setScale([100,75,90][i]);
+              adventure(false,{step:'wall'})
+            }""",[i,col])
+            for _ in range(3):hit('Weiter')
+            page.locator('.doorChoices button').nth(i).click()
+            assert page.locator('.brook-opening').count()==1
+            assert page.locator('.brook-leaf .noteDoor').count()==1
+            assert abs(page.evaluate("parseFloat(document.querySelector('.brook-opening').style.left)")-[3.7,41.55,79.8][i])<.1
+            hit('Weiter')
+            hit('Weiter')
+            page.wait_for_function("checkpoint.step==='brook' && document.querySelector('.hero-shell canvas').dataset.direction==='links'")
+            assert not errors,errors
+        print("PASS drei Flusstüren",portrait,flush=True)
         print("PASS interaktive Rücknavigation", "Hochformat" if portrait else "Querformat", flush=True)
     finally:
         page.close()

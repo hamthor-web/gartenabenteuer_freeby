@@ -2504,7 +2504,7 @@ function adventure(early=false,resume={}){
      const opened='perspective(500px) rotateY(-80deg)';
      leaf.style.transform=opened;
      const swing=motionReduced()?null:leaf.animate([{transform:'perspective(500px) rotateY(0deg)'},{transform:opened}],{duration:1150,easing:'ease-in-out'});
-     const can=landscape.querySelector('canvas'),goal=x+w*.56;
+     const can=landscape.querySelector('canvas'),goal=x+w*.51;
      lines([['n','Der Schlüssel passt!'],['n','Hinter der Tür plätschert der Fluss.']],async()=>{
        $('#actions').replaceChildren();
        if(swing)await swing.finished.catch(()=>{});
@@ -2513,7 +2513,8 @@ function adventure(early=false,resume={}){
        const follow=()=>{
          if(!opening.isConnected)return;
          const scale=parseFloat(actor.style.height)/31;
-         can.style.left=(parseFloat(actor.style.left)+(person.dataset.direction==='hinten'?5:10)*scale)+'%';
+         const hand=parseFloat(actor.style.left)+(person.dataset.direction==='hinten'?5:10)*scale;
+         can.style.left=Math.min(hand,99.5-5.5*scale)+'%';
          can.style.top=(100-parseFloat(actor.style.bottom)-11*scale)+'%';
          can.style.width=11*scale+'%';
          requestAnimationFrame(follow)
