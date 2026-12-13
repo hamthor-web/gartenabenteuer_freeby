@@ -79,7 +79,15 @@ def run(browser,route,bonus=False):
    assert word in t.evaluate('floating.textContent')
    hit('Weiter')
   advance('Erstes Rätsel lesen')
-  hit('Fall');hit('Nächstes Rätsel');hit('Stein');hit('Nächstes Rätsel');hit('Truhe');hit('Truhe öffnen');advance('Genauer hinsehen');advance('Dem rosa Faden folgen')
+  for correct,wrong in [('Fall',[('Rad','Wasserrad'),('Glas','Wasserglas')]),('Stein',[('Mut','Edelmut'),('Mann','Edelmann')]),('Truhe',[('Karte','Schatzkarte'),('Suche','Schatzsuche')])]:
+   for part,word in wrong:
+    hit(part)
+    feedback=t.locator('#feedback')
+    assert feedback.is_visible() and word in feedback.inner_text() and 'Passt das zum Rätsel?' in feedback.inner_text()
+   hit(correct)
+   if correct!='Truhe':hit('Nächstes Rätsel')
+  print('PASS sechs Worthilfen',flush=True)
+  hit('Truhe öffnen');advance('Genauer hinsehen');advance('Dem rosa Faden folgen')
   for i in range(12):
    if t.evaluate("floating.textContent==='Sag mal, bist du JEMAND?'"):break
    hit('Weiter')

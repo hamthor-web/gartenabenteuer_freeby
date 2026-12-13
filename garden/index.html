@@ -1241,6 +1241,14 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       hero.style.height='35%';walker.move(person,16.3,16.3,{direction:1});decide();
     }
     function back(){button('Zurück zum Brunnenrand',exitCave)}
+    const wordHints={
+      "Wasserrad": "Fließendes Wasser dreht das Wasserrad.",
+      "Wasserglas": "Aus einem Wasserglas kannst du Wasser trinken.",
+      "Edelmut": "Du hilfst jemandem, obwohl er dich geärgert hat. Das ist Edelmut.",
+      "Edelmann": "Ein Edelmann war ein Mann aus dem Adel, zum Beispiel ein Graf.",
+      "Schatzkarte": "Eine Schatzkarte zeigt dir, wo ein Schatz versteckt ist.",
+      "Schatzsuche": "Bei einer Schatzsuche suchst du einen versteckten Schatz."
+};
     function clue(){
       spirit.hidden=true;ball.hidden=false;ball.disabled=false;
       const [riddle,first,last,choices]=puzzles[progress.n];
@@ -1253,7 +1261,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       for(const part of progress.order)button(part,()=>{
         const joined=first+part.toLowerCase();
         if(part!==last){
-          $('#feedback').textContent='„'+joined+'“? Lies das Rätsel noch einmal.';
+          $('#feedback').textContent=wordHints[joined]+' Passt das zum Rätsel?';
           return;
         }
         ball.hidden=true;
