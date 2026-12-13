@@ -82,6 +82,7 @@ def run(browser,route,bonus=False):
   t.evaluate("window.echoCount=0;caveEcho.addEventListener('playing',()=>window.echoCount++)")
   hit('Weiter')
   t.wait_for_function("caveEcho.currentTime>0.1 && echoCount===1")
+  assert t.locator('.felt-cascade').is_visible()
   assert 'Ist hier unten jemand?' in t.locator('body').inner_text()
   hit('Weiter')
   assert t.evaluate("caveEcho.paused && caveEcho.currentTime===0")
@@ -196,7 +197,16 @@ def run(browser,route,bonus=False):
   print('PASS Flusstür, Weg und Blickrichtung',color,flush=True)
   t.locator('#actions button').first.click()
   advance('Einen Strauß pflücken' if route else 'Den Blumentopf mitnehmen')
+  t.evaluate("""()=>{
+    window.sawFire=false;
+    const watch=new MutationObserver(()=>{
+      const f=document.querySelector('canvas[aria-label="Tüdelinos große Filzflamme"]')
+      if(f){window.sawFire=f.getContext('2d').getImageData(730,350,1,1).data[3]>0;watch.disconnect()}
+    });watch.observe(landscape,{childList:true})
+  }""")
   advance('Weil er Angst vor der Fledermaus hatte.')
+  assert t.evaluate('window.sawFire')
+  print('PASS Filzwasserfall und Flamme',flush=True)
   assert 'Warum hat er wirklich' in t.locator('#feedback').inner_text()
   hit('Weil er einen Blumenstrauß wollte.')
   assert 'Warum hat er im Dunkeln' in t.locator('#feedback').inner_text()
