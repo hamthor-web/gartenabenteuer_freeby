@@ -215,7 +215,9 @@ main{display:flex;flex-direction:column}
 .seedEyes:before,.seedEyes:after{content:'';width:36%;border-radius:50%;background:radial-gradient(circle at 30% 31%,white 0 6%,transparent 7%),radial-gradient(ellipse at 38% 50%,#17121e 0 37%,#ffec93 40%)}
 @@start.css@@
 </style></head><body>@@start.html@@<main hidden><header><h1>Das kleine Würstchen und der geheimnisvolle Garten</h1><div><button id="readBack" title="Vorige Seite nachlesen" disabled>Zurück</button><button id="goHome" aria-label="Zur Startseite">Start</button><details id="fieldSettings"><summary>Spielfeld</summary><section><label for="fieldRange">Spielfeldgröße</label><output id="fieldValue" for="fieldRange"></output><input type="range" min="55" max="100" step="1" id="fieldRange"><button id="fieldAuto">Automatisch</button><button id="fieldDone">Fertig</button></section></details><button id="size" aria-label="Schriftgröße ändern">Aa</button><button id="restart">Neu</button><button class="infoBtn" aria-label="Informationen und Kontakt" aria-haspopup="dialog">i</button></div></header><div class="game"><div class="scene" id="scene" aria-label="Gartenlandschaft"><div id="landscape"></div></div><section class="copy"><p class="story" id="story"></p><p class="bubble" id="bubble"></p><p class="feedback" id="feedback" role="status" aria-live="polite"></p><div id="actions"></div></section></div></main><script>
-const A={"wall":"@@00.webp@@","garden":"@@01.webp@@","rot":"@@02.webp@@","gelb":"@@03.webp@@","blau":"@@04.webp@@","closed":"@@05.webp@@","open":"@@06.webp@@","key":"@@07.webp@@","hero":"@@08.webp@@"}; const C=['rot','gelb','blau'];const pos={"rot": {"x": 356, "y": 322, "width": 266, "height": 371, "file": "filztuer-rot.png"}, "gelb": {"x": 716, "y": 322, "width": 269, "height": 371, "file": "filztuer-gelb.png"}, "blau": {"x": 1077, "y": 322, "width": 265, "height": 371, "file": "filztuer-blau.png"}};const $=s=>document.querySelector(s);let phase='intro',selected=-1,chosen='',order=[],font=0;const adj={rot:'rote',gelb:'gelbe',blau:'blaue'};const root=$('#scene');
+const A={"wall":"@@00.webp@@","garden":"@@01.webp@@","rot":"@@02.webp@@","gelb":"@@03.webp@@","blau":"@@04.webp@@","closed":"@@05.webp@@","open":"@@06.webp@@","key":"@@07.webp@@","hero":"@@08.webp@@"}; const C=['rot','gelb','blau'];const pos={"rot": {"x": 356, "y": 322, "width": 266, "height": 371, "file": "filztuer-rot.png"}, "gelb": {"x": 716, "y": 322, "width": 269, "height": 371, "file": "filztuer-gelb.png"}, "blau": {"x": 1077, "y": 322, "width": 265, "height": 371, "file": "filztuer-blau.png"}};const $=s=>document.querySelector(s);let phase='intro',selected=-1,chosen='',order=[],font=0;
+let gameRandomState=1;function gameRandom(){gameRandomState=(Math.imul(gameRandomState,1664525)+1013904223)>>>0;return gameRandomState/4294967296}
+const adj={rot:'rote',gelb:'gelbe',blau:'blaue'};const root=$('#scene');
 const landscape=$('#landscape');
 const walker = (() => {
   const width = 232;
@@ -231,7 +233,7 @@ const walker = (() => {
   const cycleDistance = 195;
   const atlas = new Image();
   atlas.src = '@@09.webp@@';
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduceMotion = {get matches(){return rewindRunning||matchMedia('(prefers-reduced-motion: reduce)').matches}};
   let animation = 0;
   let active;
 
@@ -404,7 +406,7 @@ function placeHero(garden = false, onArrival) {
   else walker.move(canvas, -4, 14);
 }
 
-function shuffle(){let a=[...C];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function shuffle(){let a=[...C];for(let i=a.length-1;i>0;i--){let j=Math.floor(gameRandom()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function img(k,cls='',alt=''){return `<img src="${A[k]}" class="${cls}" alt="${alt}" draggable="false">`}
 function keyBadge(big=false){return `<div class="key ${big?'big':''}" aria-label="Schlüssel: ${chosen.toUpperCase()}">${img('key')}<span>${chosen.toUpperCase()}</span></div>`}
 function doors(){return C.map((c)=>{let p=pos[c];return `<button class="door ${phase==='opened'&&chosen===c?'open':''}" style="left:${p.x/1672*100}%;top:${p.y/941*100}%;width:${p.width/1672*100}%;height:${p.height/941*100}%" data-door="${c}" aria-label="${adj[c]} Tür" ${phase!=='door'?'disabled':''}>${img(c)}</button>`}).join('')}
@@ -597,6 +599,7 @@ function prepareIPadDerwisch(video) {
 
 function playDerwisch() {
   phase = 'derwisch-playing';
+  if(rewindRunning){playBackup();return}
   $('#derwisch-figure')?.remove();
   const video = document.createElement('video');
   video.id = 'derwisch-video';
@@ -622,7 +625,7 @@ function playBackup() {
   const film=yarnCanvas(), ctx=film.getContext('2d'), avatar=new Image();
   avatar.src=derwischPoster;
   say('','');
-  const start=performance.now(), quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start=performance.now(), quiet=rewindRunning||matchMedia('(prefers-reduced-motion: reduce)').matches;
   function frame(now){
     if(!film.isConnected||phase!=='derwisch-playing')return;
     const t=quiet?1:Math.min(1,Math.max(0,(now-start-750)/2050)),u=t*t*(3-2*t);
@@ -819,7 +822,7 @@ function finishConversation() {
   phase='derwisch-leaving';
   say('','','');
   const figure=$('#derwisch-figure'), film=yarnCanvas();
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced=rewindRunning||matchMedia('(prefers-reduced-motion: reduce)').matches;
   const start=performance.now();
   function frame(now){
     if (!film.isConnected || phase!=='derwisch-leaving') return;
@@ -957,7 +960,7 @@ const visits = new Map();
 const shaft=new Image();shaft.src='@@22.png@@';
 function encounter(place) {checkpoint={step:'visit',place:place===destinations.brunnen?'brunnen':'wiese'};
   const well = place === destinations.brunnen;
-  if (!visits.has(place)) visits.set(place,{step:0,pairs:[],open:[],deck:['Blume','🌼','Blatt','🍃','Stein','🪨'].map((v,i)=>({v,p:i>>1})).sort(()=>Math.random()-.5)});
+  if (!visits.has(place)) visits.set(place,{step:0,pairs:[],open:[],deck:['Blume','🌼','Blatt','🍃','Stein','🪨'].map((v,i)=>({v,p:i>>1})).sort(()=>gameRandom()-.5)});
   const state=visits.get(place);
   const words=[['der','Eimer'],['die','Kurbel'],['das','Seil'],['die','Ranke']];
   const done=()=>well?state.step===words.length:state.pairs.length===3;
@@ -978,7 +981,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   spirit.alt='Flitzi';
   spirit.hidden=true;
   landscape.append(ball,spirit);
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced=rewindRunning||matchMedia('(prefers-reduced-motion: reduce)').matches;
   function button(label,fn,style='choice',parent=actions){
     const b=document.createElement('button');
     b.className=style;b.textContent=wholeWords(label);b.onclick=fn;parent.append(b);return b;
@@ -1182,7 +1185,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       const grid=document.createElement('div');grid.className='wordgrid';actions.append(grid);
       if(!progress.order){
         progress.order=choices.slice();
-        for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[progress.order[i],progress.order[j]]=[progress.order[j],progress.order[i]]}
+        for(let i=2;i>0;i--){const j=Math.floor(gameRandom()*(i+1));[progress.order[i],progress.order[j]]=[progress.order[j],progress.order[i]]}
       }
       for(const part of progress.order)button(part,()=>{
         const joined=first+part.toLowerCase();
@@ -1289,7 +1292,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
           ['Löse die Schlinge um den Stein ganz rechts.','Schau nach dem grünen Stein.']];
         if(!progress.orderRocks){
           const a=[0,1,2];
-          for(let i=2;i;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+          for(let i=2;i;i--){const j=Math.floor(gameRandom()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
           progress.orderRocks=a;saveGame()
         }
         const steps=progress.orderRocks.map(i=>[i,...clues[i]]);
@@ -1414,7 +1417,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             bird.restore();requestAnimationFrame(frame);
           }
           requestAnimationFrame(frame);
-          const wait=ms=>new Promise(r=>setTimeout(r,ms));
+          const wait=ms=>new Promise(r=>setTimeout(r,rewindRunning?Math.min(20,ms):ms));
           const live=()=>stage.isConnected&&root.classList.contains('river');
           async function tween(ms,fn){
             await new Promise(done=>{let start;function step(now){
@@ -1773,9 +1776,9 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
           const options=['der','die','das'];
           const correct=words[state.step][0];
           const positions=[0,1,2].filter(i=>i!==state.lastPosition);
-          const slot=positions[Math.floor(Math.random()*positions.length)];
+          const slot=positions[Math.floor(gameRandom()*positions.length)];
           const others=options.filter(a=>a!==correct);
-          if(Math.random()<.5)others.reverse();
+          if(gameRandom()<.5)others.reverse();
           others.splice(slot,0,correct);
           state.lastPosition=slot;state.options=others;state.question=state.step;
         }
@@ -2069,7 +2072,7 @@ const magic={bat:'@@23.png@@',cast:'@@24.png@@',items:'@@25.png@@',garden:'@@26.
 let freed=false;
 function adventure(early=false,resume={}){
  phase='destination';root.classList.remove('river','batroom');root.inert=false;
- const actor=root.querySelector('.hero-shell'),person=actor.querySelector('canvas'),slow=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const actor=root.querySelector('.hero-shell'),person=actor.querySelector('canvas'),slow=rewindRunning||matchMedia('(prefers-reduced-motion: reduce)').matches;
  const cast=new Image(),items=new Image(),places=new Image(),kernel=new Image();
  cast.src=magic.cast;items.src=magic.items;places.src=magic.places;kernel.src=seedArt;
  function add(el,style){el.style.cssText=style;landscape.append(el);return el}
@@ -2392,14 +2395,13 @@ let meetings=0;
 
 let checkpoint=null;
 function saveGame(){
- if(!checkpoint||!playing)return;
+ if(!checkpoint||!playing||rewindRunning)return;
  try{
   const data={pages:pages.slice(-80),checkpoint,chosen,order,selected,seedQuest,freed,meetings,places:Object.entries(destinations).map(([id,d])=>[id,visits.get(d)])};
   writeLocal(saveKey,JSON.stringify(data,(k,v)=>v instanceof Node?undefined:v))
  }catch{}
 }
-function begin(){
- const data=readJson(saveKey);
+function begin(data=readJson(saveKey)){
  reset(true);
  if(!data?.checkpoint)return;
    root.inert=false;$('#feedback').hidden=false;
@@ -2430,11 +2432,11 @@ function rememberPage(){
      pages.push(page);if(pages.length>80)pages.shift()
    }
  }
- $('#readBack').disabled=readView?readIndex===0:pages.length<2;
+ updateRewindButton();
  saveGame()
 }
 new MutationObserver(rememberPage).observe($('#actions'),{childList:true,subtree:true});
-function reset(initial=false){pages=[];$('#readBack').disabled=true;checkpoint=null;if(initial!==true)writeLocal(saveKey,null);freed=false;seedQuest=false;$('#feedback').hidden=false;root.inert=false;meetings=0;visits.clear();cancelAnimationFrame(departureFrame);clearDialogue();releaseDialogueSpace();$('#derwisch-video')?.pause();phase='intro';selected=-1;chosen='';order=shuffle();render()}
+function reset(initial=false){pages=[];$('#readBack').disabled=true;checkpoint=null;if(initial!==true&&!rewindRunning)writeLocal(saveKey,null);freed=false;seedQuest=false;$('#feedback').hidden=false;root.inert=false;meetings=0;visits.clear();cancelAnimationFrame(departureFrame);clearDialogue();releaseDialogueSpace();$('#derwisch-video')?.pause();phase='intro';selected=-1;chosen='';order=shuffle();render()}
 let audio;function chime(){try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();[660,880,1100].forEach((f,i)=>{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.07;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.26)})}catch(e){}}
 root.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(phase==='intro'&&b.dataset.chest!==undefined){selected=+b.dataset.chest;chosen=order[selected];phase='key';chime();render()}else if(phase==='door'&&b.dataset.door){if(b.dataset.door!==chosen){$('#feedback').textContent='Schau noch einmal auf das Schild am Schlüssel.';return}phase='opened';chime();b.classList.add('open');root.querySelectorAll('.door').forEach(x=>x.disabled=true);say('Die '+adj[chosen]+' Tür öffnet sich!','Was ist wohl dahinter?','Gut gemacht!','Weiter')}});
 $('#actions').onclick = event => {
