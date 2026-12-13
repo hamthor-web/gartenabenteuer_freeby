@@ -237,6 +237,7 @@ async function replayRewind(packet,inPlace=false){
   await waitForRewindPage(packet.target);
   rewindJournal=packet.entries;
   rewindRunning=false;rewindOverlay?.remove();rewindOverlay=null;
+  if(echoPage)playCaveEcho();
   updateRewindButton();if(checkpoint)saveGame();else writeLocal(saveKey,null);showScale();reserveGame();alignTalk()
  }catch(error){
   rewindOverlay?.remove();rewindOverlay=null;

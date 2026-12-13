@@ -113,3 +113,7 @@ if __name__=="__main__":
             browser.close()
     finally:
         server.shutdown()
+
+    import subprocess, sys
+    for route in ('0','1'):
+        subprocess.run([sys.executable,str(Path(__file__).with_name('test_game.py')),route],check=True)

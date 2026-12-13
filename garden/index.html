@@ -515,7 +515,7 @@ function lookAtPartner(speaker){
  canvas.dataset.talking=String(dir);
  walker.face(canvas,dir);
 }
-let caveEcho=null;
+let caveEcho=null,echoPage=false;
 function prepareCaveEcho(){
  if(!caveEcho){caveEcho=new Audio('@@cave-echo@@');caveEcho.preload='auto'}
  return caveEcho;
@@ -555,7 +555,7 @@ function askForHelp(hint,fun,answer,back){
  menu()
 }
 function say(story,bubble,feedback='',action='',speaker='hero'){
- stopCaveEcho();
+ echoPage=false;stopCaveEcho();
  const feedbackEl=$('#feedback');
  if(feedback.startsWith('Richtig'))$('#story').before(feedbackEl);
  else $('#bubble').after(feedbackEl);
@@ -1841,7 +1841,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       spirit.src=derwischConversationPoses[1].src;spirit.style.left='51%';
       if(progress.orderRocks)return followYarn(yarnCanvas());if(progress.n===3)return openBox();
       if(progress.n)return clue();
-      say('','Ist hier unten jemand?');playCaveEcho();button('Weiter',()=>{say('','Da steht ja eine Truhe!');button('Weiter',()=>{say('Auf der Truhe steht etwas geschrieben.','Drei Wörter öffnen meinen Deckel.','','',null);
+      say('','Ist hier unten jemand?');echoPage=true;playCaveEcho();button('Weiter',()=>{say('','Da steht ja eine Truhe!');button('Weiter',()=>{say('Auf der Truhe steht etwas geschrieben.','Drei Wörter öffnen meinen Deckel.','','',null);
       button('Erstes Rätsel lesen',clue,'action');back();confirmStory()},'action')},'action');
     }
     function land(){

@@ -68,6 +68,13 @@ def run(browser,route,bonus=False):
   assert 'Ist hier unten jemand?' in t.locator('body').inner_text()
   hit('Weiter')
   assert t.evaluate("caveEcho.paused && caveEcho.currentTime===0")
+  t.locator('#readBack').click()
+  t.wait_for_function("!rewindRunning && echoCount===2 && caveEcho.currentTime>0.1",timeout=60000)
+  assert 'Ist hier unten jemand?' in t.locator('body').inner_text()
+  t.wait_for_function("caveEcho.ended")
+  assert t.evaluate("echoCount===2")
+  print("PASS Echo, Stopp, Rücksprung und vollständige Wiedergabe",route,flush=True)
+  hit('Weiter')
   advance('Erstes Rätsel lesen')
   hit('Fall');hit('Nächstes Rätsel');hit('Stein');hit('Nächstes Rätsel');hit('Truhe');hit('Truhe öffnen');advance('Genauer hinsehen');advance('Dem rosa Faden folgen')
   for i in range(8):
@@ -112,7 +119,7 @@ def run(browser,route,bonus=False):
    t.wait_for_function("typeof rewindRunning!=='undefined'&&!rewindRunning",timeout=90000)
    assert t.evaluate("playing && rewindSnapshot().key")==expected
    assert t.evaluate("performance.timeOrigin")==origin
-   assert t.evaluate("echoCount===1 && caveEcho.paused")
+   assert t.evaluate("echoCount===2 && caveEcho.paused")
    print("Zurück zur Abschlussfrage (ms)",round(t.evaluate("performance.now()")-start))
    hit('Weil er sein Feuer verloren hatte.')
   hit('Ende')
