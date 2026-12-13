@@ -75,6 +75,7 @@ function showWelcome(){
  window.scrollTo(0,0)
 }
 function launch(resume){
+ endReading();
  playing=true;welcome.hidden=true;mainGame.hidden=false;window.scrollTo(0,0);
  font=[0,1,2].includes(readJson(saveKey+'.font'))?readJson(saveKey+'.font'):0;
  applyFont();showScale();reserveGame();if(resume)begin();else reset();
@@ -87,6 +88,7 @@ function restartGame(){
 }
 function home(){
  if(!playing)return;
+ endReading();
  saveGame();playing=false;checkpoint=null;
  if(persistent){location.reload();return}
  reset(true);showWelcome()
@@ -116,29 +118,48 @@ player=profiles.some(k=>k.id===loaded?.player)?loaded.player:loaded?.player==='g
 try{localStorage.setItem('garten.writecheck','1');localStorage.removeItem('garten.writecheck')}catch{warnStorage()}
 if(player)choose(player);else pickProfile();
 
-// Reading mode leaves the live puzzle and its buttons untouched.
-function readPrevious(){
- const history=pages.slice();
- let i=history.length-2;
- if(i<0)return;
- function renderPage(){
-   const p=history[i];
-   modal('Noch einmal lesen','');
-   if(p.n){const story=document.createElement('p');story.className='pastStory';story.textContent=p.n;bodyPanel.append(story)}
-   if(p.q){
-    const text=document.createElement('p');text.className='pastBubble';text.dataset.speaker=p.w;text.textContent=p.q;
-    const label={hero:'Das kleine Würstchen',derwisch:'Flitzi',bat:'Die Fledermaus',eyes:'Die Stimme in der Höhle',voice:'Eine Stimme'}[p.w];
-    if(label){const name=document.createElement('strong');name.textContent=label;bodyPanel.append(name)}
-    bodyPanel.append(text)
-   }
-   const nav=document.createElement('div');nav.className='readNav';bodyPanel.append(nav);
-   ui(nav,'Zurück',()=>{i--;renderPage()}).disabled=i===0;
-   ui(nav,'Weiter',()=>{if(++i===history.length-1)panel.close();else renderPage()},'primary');
-   ui(bodyPanel,'Zurück zum Spiel',()=>panel.close(),'cancel');
-   panel.scrollTop=0
- }
- renderPage()
+// Page-by-page reading directly on the game screen; live game state is not rewound.
+let readHistory=null,readIndex=0,readView=null,readInert=false;
+function endReading(){
+ if(!readView)return;
+ readView.remove();readView=null;readHistory=null;
+ mainGame.classList.remove('readingPast');root.inert=readInert;
+ const copy=mainGame.querySelector('.copy');
+ for(const el of copy.children)el.inert=false;
+ $('#readBack').disabled=pages.length<2;
 }
+function renderReadPage(){
+ const p=readHistory[readIndex];
+ readView.replaceChildren();
+ if(p.n){const story=document.createElement('p');story.className='story';story.textContent=p.n;readView.append(story)}
+ if(p.q){const bubble=document.createElement('p');bubble.className='pastBubble';bubble.dataset.speaker=p.w;bubble.textContent=p.q;readView.append(bubble)}
+ const next=ui(readView,'Weiter',()=>{
+   if(++readIndex>=readHistory.length-1){endReading();return}
+   renderReadPage()
+ },'action');
+ $('#readBack').disabled=readIndex===0;
+ next.focus({preventScroll:true});
+}
+function readPrevious(){
+ if(!readView){
+  if(pages.length<2)return;
+  readHistory=pages.slice();readIndex=readHistory.length-1;
+  readInert=root.inert;root.inert=true;
+  const copy=mainGame.querySelector('.copy');
+  for(const el of copy.children)el.inert=true;
+  readView=document.createElement('div');readView.className='inlineRead';readView.setAttribute('aria-live','polite');copy.append(readView);
+  mainGame.classList.add('readingPast');
+ }
+ if(readIndex>0){readIndex--;renderReadPage()}
+}
+const readStyle=document.createElement('style');
+readStyle.textContent=`
+ main.readingPast .copy > :not(.inlineRead){display:none!important}
+ main.readingPast #scene > .dialogue-balloon:not(.measure){visibility:hidden!important}
+ .inlineRead .pastBubble{font-size:var(--fs,1.14rem);line-height:1.4;margin:8px 0;overflow-wrap:break-word}
+ .inlineRead .action{display:block;margin:8px auto;padding:10px 24px}
+`;
+document.head.append(readStyle);
 $('#readBack').onclick=readPrevious;
 const measurementLines=["Aber wer hat dann vorher gerufen?", "Ach, ich habe das Wasser vergessen!", "Andere Geister kommen aus einer Flasche.", "Da hängen ja Zettel an den Türen!", "Danke, jetzt kann ich wieder fliegen!", "Dann kann ich endlich wieder suchen!", "Dann muss ich noch mal ins Gartenhäuschen.", "Dann versuch doch mal das Gegenteil!", "Daraus wächst eine Leuchtblume.", "Das macht der schon den ganzen Tag.", "Den Leuchtsamen habe ich doch schon auf der Blumenwiese gefunden!", "Deshalb habe ich doch um Hilfe gerufen!", "Die Schlinge ist eine Schlaufe aus Wolle. Schau links vom gelben Stein.", "Die wird noch mal wichtig sein!", "Du bist ein DRACHE und brauchst Licht?!", "Du hast doch bestimmt wieder eine Frage.", "Du trennst mir ja den ganzen Schal auf!", "Eine Ranke ist ein Teil einer Pflanze, der sich um etwas windet.", "Flitzi, hast du ein Feuerzeug?", "Geht das auch ohne Leuchtsamen?", "Hast du vielleicht ein bisschen Licht dabei?", "Hast du vorhin am Brunnen um Hilfe gerufen?", "Heute hatte ich wohl Glück, dass du vorbeigekommen bist.", "Huch, die Blumen kitzeln in der Nase!", "Ich bin Flitzi, der Geist aus der Häkelnadel.", "Ich bin doch aus Wolle, soll ich mich verbrennen?", "Ich bin hier, um dir zu helfen.", "Ich dachte, am anderen Ende hängt ein Schatz.", "Ich glaube, ich hätte heute Morgen auf das zweite Brötchen verzichten sollen.", "Ich hab nicht mal eine Hosentasche.", "Ich habe doch nur einen Samen eingepflanzt!", "Ich habe erst gerufen, als du über den Faden gestolpert bist.", "Ich hole den Leuchtsamen aus dem Garten!", "Ich komme aus einer Häkelnadel.", "Ich könnte ein Feuer anzünden.", "Ich schaue mal im Gartenhäuschen nach.", "Ich wollte eine Abkürzung nehmen.", "Je mehr ich ziehe, desto fester sitzen die Dinger!", "Kann ich dir irgendwie helfen?", "Kannst du meinen Schal befreien?", "Könntest du mich vielleicht befreien?", "Meine Oma nennt mich auch immer „Schatz“!", "Merk dir die Farbe, die auf deinem Schlüsselanhänger steht.", "Und ich habe mein Feuer verloren.", "Und mein Schlafanzug ist gerade erst trocken.", "Und seitdem suchst du es im Dunkeln?", "Und wer hilft hier eigentlich wem?", "Und wie du siehst, bin ich aus Wolle gemacht!", "Vergleiche die Farbe auf deinem Anhänger mit den Hinweisen auf den Zetteln.", "Vielleicht sollte ich mal antworten.", "Von hier sehen alle Türen gleich aus.", "Wo hast du es denn zuletzt gesehen?", "Zum Glück ist der Weg schon frei!"];
 let measuredFor='';
