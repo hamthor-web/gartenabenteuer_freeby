@@ -72,3 +72,7 @@ Heike verwirft den separaten Leseverlaufsdialog. „Zurück“ soll bei jedem Dr
 ## 13.12.2026 · Öffentliche Testvorschau
 
 Heike hat das Repository auf Public gestellt und die Einrichtung eines separaten `gh-pages`-Branches für die Spielvorschau beauftragt. Branch aus aktuellem `main` erstellt; Startdatei lädt und prüft die archivierten Originalmedien und setzt die aktuelle HTML-Vorlage im Browser zusammen. `.nojekyll` ergänzt. Commits `e12fb71224c6da00bd6bf1cd35f4e3f97b4d08bd`, `1c4818e301ef97d603014a663545a38c762cb2fb`. Pages-Quellbranch muss in den Repository-Einstellungen ausgewählt werden. Live-Browserprüfung ausstehend; keine Freigabe für den Verkauf. Spätere Änderungen in main werden nicht automatisch in die Vorschau übernommen.
+
+## 13.12.2026 · Flitzi fliegt aus der Höhle voraus
+
+Heike bestätigt die Überleitung auf dem Rückweg zum Leuchtsamen: Würstchen „Auf in den Garten!“, Flitzi „Ich fliege schon mal vor!“. Danach führt „Zurück in den Garten“ über Flitzis sichtbaren Abflug zur Rückkehr mit der Fledermaus. Bei reduzierter Bewegung ohne Abfluganimation. Implementiert in `main` (`2ca77f5bebe68a81a3d28834c6cc304976551deb`) und der Testvorschau `gh-pages` (`670f53a336b7999f84fde0a5677119fed7877f35`). Browser-/Geräteprüfung und Pages-Auslieferung nicht verifiziert.
