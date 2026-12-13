@@ -2479,7 +2479,55 @@ function adventure(early=false,resume={}){
     labels.forEach((label,i)=>rows.append(btn(label,()=>{
      if(code[i]!==chosen){$('#feedback').textContent='Der Schlüssel lässt sich nicht drehen. Lies die Zettel noch einmal.';return}
      landscape.querySelectorAll('.terrain,.thread').forEach(el=>el.remove());
-     lines([['n','Der Schlüssel passt!'],['n','Hinter der Tür plätschert der Fluss.']],brook)
+     // The wall and all three doors share one atlas. Cut the moving leaf
+     // from the actual zoomed wall, with the stream visible behind it.
+     bg.style.transition='none';
+     const frame=landscape.getBoundingClientRect(), atlas=bg.getBoundingClientRect();
+     const x=[3.7,41.55,79.8][i],w=22.05,y=16.25,h=59.9;
+     const arch='position:absolute;overflow:hidden;pointer-events:none;border-radius:50% 50% 1% 1% / 34% 34% 1% 1%;left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%;';
+     const opening=add(document.createElement('div'),arch+'z-index:2;background:#214348');
+     opening.className='brook-opening';
+     const view=bg.cloneNode();
+     view.style.cssText='position:absolute;width:420%;height:420%;left:-46%;top:-222%;object-fit:fill;filter:brightness(.82)';
+     opening.append(view);
+     opening.style.boxShadow='0 0 0 2px #583922';
+     const shade=document.createElement('div');
+     shade.style.cssText='position:absolute;inset:0;box-shadow:inset 4px 5px 16px #211308cc';
+     opening.append(shade);
+     const leaf=add(document.createElement('div'),arch+'z-index:4;transform-origin:left center');
+     leaf.className='brook-leaf';
+     const wood=bg.cloneNode();
+     wood.style.cssText='position:absolute;object-fit:fill;left:'+((atlas.left-frame.left)*100/frame.width-x)*100/w+'%;top:'+((atlas.top-frame.top)*100/frame.height-y)*100/h+'%;width:'+atlas.width/frame.width*10000/w+'%;height:'+atlas.height/frame.height*10000/h+'%';
+     const note=landscape.querySelectorAll('.noteDoor')[i];
+     Object.assign(note.style,{left:'53%',top:'58%',width:'59%',height:'22%'});
+     leaf.append(wood,note);
+     const opened='perspective(500px) rotateY(-80deg)';
+     leaf.style.transform=opened;
+     const swing=motionReduced()?null:leaf.animate([{transform:'perspective(500px) rotateY(0deg)'},{transform:opened}],{duration:1150,easing:'ease-in-out'});
+     const can=landscape.querySelector('canvas'),goal=x+w*.56;
+     lines([['n','Der Schlüssel passt!'],['n','Hinter der Tür plätschert der Fluss.']],async()=>{
+       $('#actions').replaceChildren();
+       if(swing)await swing.finished.catch(()=>{});
+       if(!opening.isConnected)return;
+       if(motionReduced())return brook();
+       const follow=()=>{
+         if(!opening.isConnected)return;
+         const scale=parseFloat(actor.style.height)/31;
+         can.style.left=(parseFloat(actor.style.left)+(person.dataset.direction==='hinten'?5:10)*scale)+'%';
+         can.style.top=(100-parseFloat(actor.style.bottom)-11*scale)+'%';
+         can.style.width=11*scale+'%';
+         requestAnimationFrame(follow)
+       };
+       follow();
+       walker.move(person,10,goal,{onArrival:()=>{
+         if(!opening.isConnected)return;
+         walker.away(person,async()=>{
+           if(!opening.isConnected)return;
+           await Promise.all([actor,can].map(el=>el.animate([{opacity:1},{opacity:0}],{duration:250}).finished.catch(()=>{})));
+           if(opening.isConnected)brook()
+         },{startBottom:9,endBottom:31,startHeight:31,endHeight:21,cycles:2})
+       }})
+     })
     })));
     ;[15,52,90].forEach((x,i)=>terrain(['Linke Tür','Mittlere Tür','Rechte Tür'][i],x-11,16,22,60,rows.children[i]));
     btn('Anhänger ansehen',()=>{$('#feedback').textContent='Auf dem Anhänger steht „'+chosen.toUpperCase()+'“.'},'choice')
@@ -2487,7 +2535,7 @@ function adventure(early=false,resume={}){
   })
  }
  function brook(){mark('brook');
-  scene(2,89);walker.face(person,-1);help('Fülle zuerst die Kanne und hebe sie dann an.',14,72);const can=piece(items,0,76,80,16,7);can.style.scale='-1 1';
+  scene(2,89,-1);help('Fülle zuerst die Kanne und hebe sie dann an.',14,72);const can=piece(items,0,76,80,16,7);can.style.scale='-1 1';
   const order=['Die Gießkanne ins Wasser halten.','Die volle Gießkanne anheben.',pot?'Die Gießkanne zum Blumentopf tragen.':'Mit der Gießkanne auf den Hügel gehen.'];
   function step(n){
    mark('brook',n);say(n?'Was kommt als Nächstes?':'Was muss das kleine Würstchen zuerst tun?','');
