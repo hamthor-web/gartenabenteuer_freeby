@@ -75,10 +75,19 @@ def run(browser,route,bonus=False):
   assert t.evaluate("echoCount===2")
   print("PASS Echo, Stopp, Rücksprung und vollständige Wiedergabe",route,flush=True)
   hit('Weiter')
+  for word in ['JEMAND','Mal sehen','Truhe']:
+   assert word in t.evaluate('floating.textContent')
+   hit('Weiter')
   advance('Erstes Rätsel lesen')
   hit('Fall');hit('Nächstes Rätsel');hit('Stein');hit('Nächstes Rätsel');hit('Truhe');hit('Truhe öffnen');advance('Genauer hinsehen');advance('Dem rosa Faden folgen')
-  for i in range(8):
+  for i in range(12):
+   if t.evaluate("floating.textContent==='Sag mal, bist du JEMAND?'"):break
    hit('Weiter')
+  for expected in ["Sag mal, bist du JEMAND?","Wenn ich NIEMAND wäre, würdest du mich ja nicht sehen.","Stimmt eigentlich.","Und wie heißt du?","Lotte.","Ein schöner Name!","Bis eben jedenfalls.","Wieso?","So, wie du meinen Schal zerfleddert hast, kannst du mich jetzt auch Fledderlotte nennen!","Oh."]:
+   assert t.evaluate('floating.textContent')==expected, t.evaluate('floating.textContent')
+   hit('Weiter')
+  hit('Weiter')
+  print('PASS Fledderlotte',flush=True)
   t.locator('.stone:visible').first.wait_for()
   hit('Den Häkelgeist fragen');hit('Kannst du den Stein anheben?');hit('Weiter')
   assert 'zu schwer' in t.evaluate('floating.textContent')
@@ -86,6 +95,21 @@ def run(browser,route,bonus=False):
   for i in t.evaluate('visits.get(destinations.brunnen).cave.orderRocks'):t.locator('.stone').nth(i).click()
   advance('Lauschen');advance('Hohler Baumstamm');hit('Trommelschlägel')
   for l in ['Kurz']*3+['Lang']*2:hit(l)
+  t.evaluate("window.puffs=0;snort.addEventListener('playing',()=>puffs++);snort.addEventListener('ended',()=>window.puffEnd=performance.now())")
+  for i in range(15):
+   if t.evaluate("floating?.textContent==='Bist du vielleicht JEMAND?'"):break
+   hit('Weiter')
+  hit('Weiter')
+  t.wait_for_function("snorting && snort.currentTime>0.1")
+  t.wait_for_function("floating.textContent==='Hast du vielleicht ein bisschen Licht dabei?'")
+  assert t.evaluate("puffs===1 && performance.now()-puffEnd>=480")
+  t.locator('#readBack').click()
+  t.wait_for_function("!rewindRunning && floating.textContent==='Bist du vielleicht JEMAND?'",timeout=60000)
+  assert t.evaluate('puffs===1')
+  hit('Weiter')
+  t.wait_for_function("puffs===2 && snort.currentTime>0.1")
+  t.wait_for_function("floating.textContent==='Hast du vielleicht ein bisschen Licht dabei?'")
+  print('PASS Pfft und Licht mit Rücksprung',flush=True)
   advance('Ins Wasser hüpfen' if route else 'Vom Ufer aus nachsehen')
   t.wait_for_function("floating.textContent==='Ganz schön tief.'")
   hit('Weiter')

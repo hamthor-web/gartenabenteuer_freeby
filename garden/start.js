@@ -75,6 +75,7 @@ function showWelcome(){
  window.scrollTo(0,0)
 }
 function launch(resume,rewindPacket=null){
+ stopSnort();
  startRewindJournal(resume,rewindPacket);
  playing=true;welcome.hidden=true;mainGame.hidden=false;window.scrollTo(0,0);
  font=[0,1,2].includes(readJson(saveKey+'.font'))?readJson(saveKey+'.font'):0;
@@ -93,6 +94,7 @@ function home(){
  reset(true);showWelcome()
 }
 function goHome(){
+ stopSnort();
  modal('Zur Startseite?',persistent?'Du kannst später an der letzten Aufgabe weiterspielen.':'Bleibe in diesem Fenster, damit dein Spielstand erhalten bleibt.');
  ui(bodyPanel,'Weiterspielen',()=>panel.close(),'cancel').focus();
  ui(bodyPanel,'Zur Startseite',()=>{panel.close();home()})
@@ -186,6 +188,7 @@ function previousStep(){
    target:rewindJournal.at(-1),entries:rewindJournal.slice(0,-1)}
 }
 function readPrevious(){
+ stopSnort();
  if(rewindRunning||!rewindAvailable||(!rewindJournal.length&&!priorRewind))return;
  const request=previousStep();
  saveGame();
