@@ -1613,13 +1613,20 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
                 button(label,()=>{
                   tried.add(i);
                   talk(lines,i===1?()=>{
-                    seedQuest=true;line('hero','Auf in den Garten!');
-                    button('Zurück in den Garten',async()=>{
+                    seedQuest=true;
+                    talk([['hero','Auf in den Garten!'],['derwisch','Ich fliege schon mal vor!']],()=>{
+                      button('Zurück in den Garten',async()=>{
+                      const departureButton=actions.querySelector('button');if(departureButton)departureButton.disabled=true;
+                      if(!reduced&&!spirit.hidden){
+                        const motion=spirit.animate([{translate:'0 0',opacity:1},{translate:'-45% -85%',opacity:1,offset:.55},{translate:'-70% -230%',opacity:0}],{duration:1000,easing:'ease-in',fill:'forwards'});
+                        try{await motion.finished}catch{}if(!live())return;spirit.hidden=true;motion.cancel()
+                      }
                       spirit.hidden=true;person.style.scale='';await readFirst('Die Fledermaus trägt das kleine Würstchen zurück ans andere Ufer.');if(!live())return;
                       hero.style.left='22%';hero.style.bottom='15%';bx=38;by=43;
                       await readFirst('Das kleine Würstchen läuft zur Leiter und klettert hinauf.');if(!live())return;
                       root.classList.remove('river');showFork()
-                    },'action');
+                      },'action');
+                    })
                   }:choices)
                 },'choice question')
               });
