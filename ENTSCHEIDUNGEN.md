@@ -80,3 +80,7 @@ Heike bestätigt die Überleitung auf dem Rückweg zum Leuchtsamen: Würstchen �
 ## 13.12.2026 · Separate Vorschau der vollständigen Rücknavigation
 
 Die Auftraggeberin genehmigt die separate öffentliche Testseite unter https://hamthor-web.github.io/gartenabenteuer_freeby/ruecknavigation/. Experimenteller Stand aus `ruecknavigation-test`, automatisierter Chromium-Test erfolgreich (Run 49046502444); Testseite in `gh-pages` unter `ruecknavigation/`, getrennte lokale Speicher- und Sitzungsschlüssel. Hauptvorschau unverändert. Commit der Startdatei `29f3aa0fee9953922f58d542b7d84bf3a9be1ebd`. Online-Auslieferung und Gerätetest der separaten Seite noch offen. Keine Freigabe zur Übernahme in die Hauptversion oder zum Verkauf.
+
+## 13.12.2026 · Einheitliche Leseschrift
+
+Auftraggeberin bestätigt erneut die Originalschrift Andika aus Lese-Domino (Regular/Bold, einstöckiges g). Originaldateien samt SIL OFL unverändert übernommen, Git-Blob-Prüfsummen identisch mit Lese-Domino. Lokal eingebunden, einschließlich Überschriften und Bedienelementen; Schrift- und Spielfeldzoom unverändert. Offline-Build und beide Pages-Loader angepasst. Commits main `fb1e202ebaeed0a37578b9dc9b47b926cbd6e312`, ruecknavigation-test `8a31cf751451d6331d42da300ddbc4bea3ec06f8`, gh-pages `0a0bc00aad41a2b8a8cab0989c0d2460ffadfdc8`. Online-Auslieferung und Sichtprüfung auf Geräten noch offen.
