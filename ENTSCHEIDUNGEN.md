@@ -92,3 +92,9 @@ Heike bestätigt: Der bisher Flitzi genannte Geist aus der Häkelnadel heißt k�
 **Offener Arbeitsauftrag:** Alle aktuellen Spieltexte, Dialoge (einschließlich Artikel und grammatischer Anpassungen), Hilfemenüs, sichtbaren Bezeichnungen, Dokumentationen und Tests auf den neuen Namen abstimmen; aktive Vorschauvarianten konsistent halten, historische Stände unverändert bewahren. Interne IDs und Speicherkompatibilität berücksichtigen. Umsetzung, Build, Browser- und Gerätetests noch offen. Keine Veröffentlichung beauftragt.
 
 Der bisherige Drachenname Flämmchen soll wegen einer auffälligen Übereinstimmung mit einem bestehenden Kinderbuch überprüft und gegebenenfalls ersetzt werden. Neuer Name noch nicht beschlossen; vor Vorschlägen öffentliche Namens- und Markenrecherche, amtliche Registerprüfung soweit möglich.
+
+## 13.12.2026 · Neuer Drachenname – verbindliche Entscheidung von Heike
+
+Heike bestätigt **Tüdelino** als neuen Namen des kleinen Drachen (bisher Flämmchen). Der Name verweist liebevoll auf seine Schusseligkeit: Er hat sogar sein eigenes Feuer verloren. Aussehen, Charakter und bestehende Handlung bleiben unverändert. Die bisherige öffentliche Vorrecherche zu Tüdelino, Tuedelino und Tudelino ergab laut Gespräch keine offensichtlichen Konflikte; eine vollständige amtliche Markenregister- und Ähnlichkeitsprüfung steht noch aus.
+
+**Offener Arbeitsauftrag:** Zusammen mit der Umbenennung Flitzi → Häkelgeist alle aktuellen sichtbaren Spieltexte, Dialoge, Menüs, Dokumentationen und Tests auf Flämmchen → Tüdelino abstimmen. Aktive Vorschauvarianten konsistent halten, historische Stände unverändert bewahren; interne IDs, Assetpfade und Speicherkompatibilität berücksichtigen. Umsetzung, Build und Tests noch offen. Keine Veröffentlichung beauftragt.
