@@ -64,3 +64,7 @@ Heike bestätigt: „Kannst du schwimmen?“ mit „Ich kann hervorragend unterg
 ## 13.12.2026 · Rückkehr nach Flitzis Hilfe
 
 Heike bestätigt den Buttontext „Danke, ich versuche es noch mal.“ statt „Ich versuche es erst einmal allein.“ in Flitzis Hilfemenüs. Weitere Tipps bleiben erreichbar; erneutes Ausprobieren wird positiv angeregt. An vier Stellen im aktuellen Quelltext umgesetzt, Commit `1e0d30205e28e3715fb8703c18d05e6947b389f4`. Browser- und Geräteprüfung offen; keine Veröffentlichung.
+
+## 13.12.2026 · Direkte Rücknavigation
+
+Heike verwirft den separaten Leseverlaufsdialog. „Zurück“ soll bei jedem Druck genau eine Leseseite zurückgehen; „Weiter“ blättert zur aktuellen Aufgabe vor. Spielstand und gelöste Aufgaben bleiben erhalten. Umgesetzt als eingebettete Leseansicht auf der Spielseite, ohne separates Dialogfenster. Historische Texte und Sprecherfarben werden angezeigt; die Landschaft bleibt die der aktuellen Aufgabe (keine Wiederherstellung historischer Bildzustände). Rücknavigation und Rückkehr in die Aufgabe im Testskript ergänzt. Commits `248e06834bcef4a2445ffe99ec87e25ab39e25b9`, `e9417fa8eabb8b3ea33f8937e6330a217a653ed3`, `b319f7e3b8d0a5ca199ade1ef4f81b896397a3a0`. Browser-/Gerätetest noch nicht ausgeführt; keine Veröffentlichung.
