@@ -1,0 +1,100 @@
+"""Exercise real page restoration over HTTP, including a different earlier choice."""
+import functools
+import http.server
+import os
+import threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+out = Path(__file__).resolve().parent / "out"
+
+def run(browser, url, portrait):
+    page = browser.new_page(viewport={"width":412,"height":915} if portrait else {"width":960,"height":720}, reduced_motion="reduce")
+    page.set_default_timeout(20000)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(url, timeout=60000)
+
+    def hit(label):
+        page.get_by_role("button", name=label, exact=True).click()
+
+    def advance(label):
+        for _ in range(60):
+            page.wait_for_function("""label=>Array.from(document.querySelectorAll('#scene button,#actions button')).some(b=>!b.disabled&&!b.closest('[hidden],[inert]')&&b.getClientRects().length&&[label,'Weiter'].some(s=>s===b.textContent.trim()||s===b.getAttribute('aria-label')))""", arg=label)
+            target=page.get_by_role("button",name=label,exact=True)
+            if target.count() and target.first.is_enabled() and target.first.is_visible():
+                target.first.click()
+                return
+            hit("Weiter")
+        raise AssertionError(label)
+
+    def signature():
+        return page.evaluate("rewindSnapshot().key")
+
+    def back(expected):
+        expect(page.locator("#readBack")).to_be_enabled()
+        with page.expect_navigation(timeout=90000):
+            page.locator("#readBack").click()
+        page.wait_for_function("typeof rewindRunning!=='undefined' && !rewindRunning && playing && !rewindOverlay",timeout=120000)
+        assert not page.locator("dialog[open]").count()
+        assert signature()==expected
+        assert not errors, errors
+
+    try:
+        hit("Ohne Namen spielen")
+        hit("Spiel beginnen")
+        hit("Weiter")
+        chest_page=signature()
+        order=page.evaluate("order.slice()")
+        page.locator(".chest").first.click()
+        back(chest_page)
+        assert page.evaluate("selected===-1 && chosen==='';")
+        assert page.evaluate("order.slice()")==order
+        page.locator(".chest").nth(1).click()
+        assert page.evaluate("selected===1 && chosen===order[1]")
+        hit("Weiter")
+        hit("Weiter")
+        door_page=signature()
+        color=page.evaluate("chosen")
+        page.locator('[data-door="'+color+'"]').click()
+        back(door_page)
+        page.locator('[data-door="'+color+'"]').click()
+        advance("Sprich mit Flitzi")
+        line1=signature()
+        hit("Weiter")
+        line2=signature()
+        hit("Weiter")
+        back(line2)
+        back(line1)
+        advance("Zum Brunnen")
+        advance("Flitzi fragen")
+        question_menu=signature()
+        hit("Was bedeutet „Eimer“?")
+        question=signature()
+        hit("Weiter")
+        back(question)
+        back(question_menu)
+        hit("Mehr über Flitzi")
+        menu=signature()
+        hit("Kannst du schwimmen?")
+        back(menu)
+        hit("Kann ich dich nicht in die Hosentasche stecken?")
+        hit("Weiter")
+        expect(page.locator("#scene .dialogue-balloon:not(.measure)")).to_contain_text("In welche denn?")
+        assert not errors, errors
+        print("PASS interaktive Rücknavigation", "Hochformat" if portrait else "Querformat", flush=True)
+    finally:
+        page.close()
+
+if __name__=="__main__":
+    handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(out))
+    server=http.server.ThreadingHTTPServer(("127.0.0.1",0),handler)
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    try:
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM"),args=["--no-sandbox"])
+            for portrait in (False,True):
+                run(browser,f"http://127.0.0.1:{server.server_port}/Gartenabenteuer.html",portrait)
+            browser.close()
+    finally:
+        server.shutdown()
