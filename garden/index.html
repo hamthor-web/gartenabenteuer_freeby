@@ -1729,7 +1729,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       spirit.src=derwischConversationPoses[1].src;spirit.style.left='51%';
       if(progress.orderRocks)return followYarn(yarnCanvas());if(progress.n===3)return openBox();
       if(progress.n)return clue();
-      say('','Ist da unten jemand?');button('Weiter',()=>{say('','Da steht ja eine Truhe!');button('Weiter',()=>{say('Auf der Truhe steht etwas geschrieben.','Drei Wörter öffnen meinen Deckel.','','',null);
+      say('','Ist hier unten jemand?');button('Weiter',()=>{say('','Da steht ja eine Truhe!');button('Weiter',()=>{say('Auf der Truhe steht etwas geschrieben.','Drei Wörter öffnen meinen Deckel.','','',null);
       button('Erstes Rätsel lesen',clue,'action');back();confirmStory()},'action')},'action');
     }
     function land(){
@@ -1737,7 +1737,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       film.getContext('2d').clearRect(0,0,1672,941);film.style.zIndex='4';
       landscape.insertBefore(bg,film);bg.style.zIndex='2';landscape.append(box);
       hero.style.opacity='1';hero.style.left='13.5%';
-      say('Knapp über dem Wasser entdeckt das kleine Würstchen einen Eingang in der Brunnenwand.','');
+      say('Kurz über dem Wasser entdeckt das kleine Würstchen einen Eingang in der Brunnenwand.','');
       walker.away(person,()=>{if(film.isConnected)walker.move(person,13.5,35,{groundAt:(el,x)=>el.style.bottom=(25-(x-13.5)*.51)+'%',onArrival:()=>weiter().then(arrive)})},{startBottom:96,endBottom:25,startHeight:38,endHeight:38,cycles:3});
     }
     say('Das kleine Würstchen klettert die Leiter hinunter.','');
