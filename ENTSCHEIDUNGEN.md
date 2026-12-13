@@ -76,3 +76,7 @@ Heike hat das Repository auf Public gestellt und die Einrichtung eines separaten
 ## 13.12.2026 · Flitzi fliegt aus der Höhle voraus
 
 Heike bestätigt die Überleitung auf dem Rückweg zum Leuchtsamen: Würstchen „Auf in den Garten!“, Flitzi „Ich fliege schon mal vor!“. Danach führt „Zurück in den Garten“ über Flitzis sichtbaren Abflug zur Rückkehr mit der Fledermaus. Bei reduzierter Bewegung ohne Abfluganimation. Implementiert in `main` (`2ca77f5bebe68a81a3d28834c6cc304976551deb`) und der Testvorschau `gh-pages` (`670f53a336b7999f84fde0a5677119fed7877f35`). Browser-/Geräteprüfung und Pages-Auslieferung nicht verifiziert.
+
+## 13.12.2026 · Separate Vorschau der vollständigen Rücknavigation
+
+Die Auftraggeberin genehmigt die separate öffentliche Testseite unter https://hamthor-web.github.io/gartenabenteuer_freeby/ruecknavigation/. Experimenteller Stand aus `ruecknavigation-test`, automatisierter Chromium-Test erfolgreich (Run 49046502444); Testseite in `gh-pages` unter `ruecknavigation/`, getrennte lokale Speicher- und Sitzungsschlüssel. Hauptvorschau unverändert. Commit der Startdatei `29f3aa0fee9953922f58d542b7d84bf3a9be1ebd`. Online-Auslieferung und Gerätetest der separaten Seite noch offen. Keine Freigabe zur Übernahme in die Hauptversion oder zum Verkauf.
