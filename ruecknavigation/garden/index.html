@@ -931,7 +931,12 @@ const destinations = {
   }
 };
 
-function showFork() {checkpoint={step:'fork'};anchorRewind();
+function showFork() {
+  // The descent is local to the current visit. Keep the cave puzzles and
+  // river position intact, including when restoring an older fork save.
+  const well=visits.get(destinations.brunnen);
+  if(well?.route==='down' && well.discovered)well.route='';
+  checkpoint={step:'fork'};anchorRewind();
   const returning = phase === 'destination';
   phase = 'fork';
   if (returning) {
