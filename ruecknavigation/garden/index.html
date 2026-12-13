@@ -1021,6 +1021,7 @@ if(phase==='opened')say('Die '+adj[chosen]+' Tür öffnet sich!','Was ist wohl d
 const caveImage='@@18.png@@';
 // Gestaltung: handelnde Figuren aus gehäkelter Wolle, Landschaft aus Filz.
 const batScene='@@19.png@@';
+const repeatFlightRequest='Kannst du mich bitte wieder hinübertragen?';
 const riverBackground='@@20.png@@';let seedQuest=false;
 const seedArt='@@21.png@@';
 const visits = new Map();
@@ -1752,7 +1753,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
                 asked[k].add(i);
                 const lines=[['hero',q],...answers.map(a=>[who,a])];
                 if(i===2&&!k)lines.push(['hero','Bin ich nicht zu schwer?'],['bat','Das finden wir gleich heraus.']);
-                talk(lines,i!==2?()=>ask(k):k?endRiver:cross)
+                talk(lines,i!==2?()=>ask(k):k?endRiver:()=>cross())
               })
             })
           }
@@ -1762,9 +1763,15 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
               button('Weiter',()=>{say('','');resolve()},'action')
             })
           }
-          async function cross(){
+          function seedReturn(){
+            if(!visits.get(destinations.wiese)?.hasSeed)return false;
+            seedQuest=true;
+            talk([['hero','Bist du noch da?'],['eyes','Nein, ich bin schon längst zu Hause.'],['hero','Wer hat denn dann gerade geantwortet?'],['eyes','Na gut, du hast mich erwischt!'],['hero','Ich habe den Leuchtsamen dabei!']],()=>adventure());
+            return true
+          }
+          async function cross(repeat=false){
             faceTravel(hero,1);
-            await readFirst('Die Fledermaus packt das kleine Würstchen am Schlafanzug.');if(!live())return;
+            if(repeat)say('','');else await readFirst('Die Fledermaus packt das kleine Würstchen am Schlafanzug.');if(!live())return;
             await tween(850,p=>{bx=42-16*p;by=46+8*p});if(!live())return;
             fly=true;
             const still=document.createElement('canvas');still.width=person.width;still.height=person.height;still.getContext('2d').drawImage(person,0,0);
@@ -1775,15 +1782,17 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
               g.save();g.resetTransform();g.clearRect(0,0,232,480);g.drawImage(still,0,68,232,412,0,68,232,412);
               g.translate(112,68);g.rotate(tilt);g.drawImage(still,0,0,232,68,-112,-68,232,68);g.restore()
             }
-            await tween(1080,p=>pose(29,9*Math.sin(p*Math.PI),-12*Math.sin(p*Math.PI),0));
-            if(!live())return;
-            await tween(450,p=>{bx=26+16*p;by=54-10*p});
-            if(!live())return;
-            await new Promise(done=>talk([['hero','Ich glaube, ich hätte heute Morgen auf das zweite Brötchen verzichten sollen.'],['bat','Hol lieber tief Luft!']],done));
-            if(!live())return;
-            await readFirst('Die Fledermaus nimmt noch einmal Anlauf.');
-            if(!live())return;
-            await tween(450,p=>{bx=42-16*p;by=44+10*p});if(!live())return;
+            if(!repeat){
+              await tween(1080,p=>pose(29,9*Math.sin(p*Math.PI),-12*Math.sin(p*Math.PI),0));
+              if(!live())return;
+              await tween(450,p=>{bx=26+16*p;by=54-10*p});
+              if(!live())return;
+              await new Promise(done=>talk([['hero','Ich glaube, ich hätte heute Morgen auf das zweite Brötchen verzichten sollen.'],['bat','Hol lieber tief Luft!']],done));
+              if(!live())return;
+              await readFirst('Die Fledermaus nimmt noch einmal Anlauf.');
+              if(!live())return;
+              await tween(450,p=>{bx=42-16*p;by=44+10*p});if(!live())return;
+            }
             await tween(3500,p=>{
               const a=p*p*(3-2*p),h=Math.sin(Math.PI*p);
               pose(29+44*a,26*h,-18*h+6*Math.sin(p*6*Math.PI),-.3*Math.min(1,p*3))
@@ -1794,7 +1803,8 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             
             await tween(650,p=>{bx=70-32*p;by=50+18*p});if(!live())return;
             progress.river='across';saveGame();
-            await readFirst('Beim zweiten Anlauf hat es geklappt.');if(!live())return;
+            if(!repeat)await readFirst('Beim zweiten Anlauf hat es geklappt.');if(!live())return;
+            if(repeat&&seedReturn())return;
             talk([['eyes','Psst!'],['eyes','Und was ist mit dem Licht?']],()=>ask(1))
           }
           function endRiver(){
@@ -1856,7 +1866,8 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
           if(progress.river){
             open=1;log=false;const over=progress.river==='across';
             hero.style.left=over?'73%':'29%';hero.style.bottom=over?'19%':'15%';
-            if(over){faceTravel(hero,1);bx=38;by=68;return ask(1)}
+            if(over){faceTravel(hero,1);bx=38;by=68;if(seedReturn())return;return ask(1)}
+            if(seedQuest||visits.get(destinations.wiese)?.hasSeed)return talk([['hero',repeatFlightRequest]],()=>cross(true));
             return ask(0)
           }
           say('Hinter dem Wasserfall hört das kleine Würstchen ein Klopfen.','');
@@ -2261,7 +2272,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         Object.assign(root.querySelector('.hero-shell').style,{left:'22%',bottom:'15%',height:'32%'});
         faceTravel(root.querySelector('.hero-shell'),1);
         const passenger=prop(2,'Goldener Leuchtsamen',26,75,6,9);passenger.classList.add('seedGlow');
-        story('Die Fledermaus bringt das kleine Würstchen mit dem Samen ans andere Ufer.',()=>carryAcross(root.querySelector('.hero-shell'),passenger,true,()=>{
+        next(repeatFlightRequest,()=>carryAcross(root.querySelector('.hero-shell'),passenger,true,()=>{
         landscape.replaceChildren();root.classList.add('river');root.dataset.by='46';
         const bg=new Image();bg.className='layer';bg.src=riverBackground;bg.alt='Der Fluss vor der dunklen Höhle';landscape.append(bg);
         const actor=root.querySelector('.hero-shell');actor.style.left='68%';actor.style.bottom='19%';actor.style.height='32%';faceTravel(actor,1);
@@ -2652,7 +2663,7 @@ function adventure(early=false,resume={}){
  function flight(){mark('flight');
    scene('river',21);root.classList.add('river');
    const flowers=carry(28,74,16);
-   lines([['n','Die Fledermaus trägt das kleine Würstchen und '+(pot?'den Blumentopf':'den Strauß')+' über den Fluss.']],()=>{
+   lines([['hero',repeatFlightRequest]],()=>{
      carryAcross(actor,flowers,true,()=>lines([['n','Das kleine Würstchen trägt die Blumen in die dunkle Höhle.']],finale))
    })
  }
