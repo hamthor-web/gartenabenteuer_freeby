@@ -173,7 +173,9 @@ def run(browser,route,bonus=False,return_test=False):
     t.evaluate("window.forkCopy=serializeState(gameState())")
     advance('Linker Weg zum Brunnen')
     advance('Ich steige in den Brunnen.')
-    advance('Kannst du mich hinüberfliegen?')
+    t.wait_for_function("floating.textContent==='Kannst du mich bitte wieder hinübertragen?'")
+    hit('Weiter')
+    t.wait_for_function("floating.textContent==='Psst!'")
     assert t.evaluate("visits.get(destinations.brunnen).cave.n===3")
     t.evaluate("""()=>{
      const legacy=JSON.parse(window.forkCopy);

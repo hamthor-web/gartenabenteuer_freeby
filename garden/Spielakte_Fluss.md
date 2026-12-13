@@ -22,3 +22,9 @@ Nach der Abschlussfrage bei beiden Wegen „Ende“, „Zur Weggabelung“ und �
 ### Prüfungen und Grenzen
 
 Chromium unter Linux mit emulierten Bildschirmgrößen. Die Prüfungen umfassen beide Flussvarianten, die drei Blattpositionen, die Blickrichtungen auf den beladenen Flügen, die Abflugschaltflächen, beide Pflanzwege sowie die spätere Befreiung. Die Spritzbewegung wurde auch mit normaler Animation betrachtet. Die Prüfung sichtbarer Figuren kombiniert Positionsvergleiche in Dialogen und gezielte Bildschirmaufnahmen. Gewollter Kontakt beim Tragen und beim gemeinsamen Gehen bleibt erhalten. Keine Einzelbildprüfung aller Animationen und Kombinationen. Keine Prüfung auf echten Android-Geräten oder iPads. Keine neue APK und keine Veröffentlichung.
+
+## 14. Dezember 2026 · Spielakte und Masterübersicht
+
+Im Testzweig ruecknavigation-test bleibt die erste Überquerung vollständig erhalten. Auf dem Weg zum Drachen fragt das Würstchen ab der zweiten Fahrt nur „Kannst du mich bitte wieder hinübertragen?“ Nach „Weiter“ gelingt der Flug sofort. Das gilt auch mit Leuchtsamen, Blumentopf oder Strauß. Die Rückflüge in den Garten bleiben unverändert.
+
+Der gespeicherte Auftrag zur Samensuche kennzeichnet am Ufer die Rückkehr. Offline-Fassung gebaut und Flugfunktion für drei Überquerungen isoliert geprüft. Bildschirmprüfung mit beiden Zoomfunktionen noch offen.
