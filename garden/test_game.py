@@ -167,6 +167,7 @@ def run(browser,route,bonus=False,return_test=False):
   else:
    advance('Den Häkelgeist rufen');advance('Den Häkelgeist fragen, ob er ein Feuerzeug hat');advance('Was heißt „versengen“?');advance('Den Leuchtsamen aus dem Garten holen');advance('Zurück in den Garten')
    if return_test:
+    hit("Weiter");hit("Weiter")  # Rückflug und Leiter
     t.wait_for_function("phase==='fork' && !freed && seedQuest")
     assert t.evaluate("visits.get(destinations.brunnen).route===''")
     t.evaluate("window.forkCopy=serializeState(gameState())")
