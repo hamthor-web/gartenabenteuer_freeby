@@ -175,6 +175,7 @@ def run(browser,route,bonus=False,return_test=False):
     advance('Ich steige in den Brunnen.')
     hit('Weiter')  # Leiter
     hit('Weiter')  # Höhleneingang
+    hit("Weiter")  # Dem rosa Faden folgen
     t.wait_for_function("floating.textContent==='Kannst du mich bitte wieder hinübertragen?'")
     hit('Weiter')
     t.wait_for_function("floating.textContent==='Psst!'")
