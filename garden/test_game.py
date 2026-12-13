@@ -94,8 +94,11 @@ def run(browser,route,bonus=False):
        font=f;applyFont();setScale(size);reserveGame();
        await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));alignTalk();
        const rect=floating.getBoundingClientRect();
-       return [rect.left,rect.right,rect.top+scrollY,floating.scrollWidth-floating.clientWidth,
-               floating.scrollHeight-floating.clientHeight,root.clientWidth,getComputedStyle(floating).fontSize]
+       // The decorative ::after tail intentionally extends outside the bubble.
+       const text=document.createRange();text.selectNodeContents(floating);
+       const bounds=text.getBoundingClientRect();
+       return [rect.left,rect.right,rect.top+scrollY,Math.max(rect.left-bounds.left,bounds.right-rect.right),
+               Math.max(rect.top-bounds.top,bounds.bottom-rect.bottom),root.clientWidth,getComputedStyle(floating).fontSize]
       }""",[f,size])
       assert dims[0]>=-1 and dims[1]<=w+1 and dims[2]>=-1 and max(dims[3:5])<=2,(w,h,f,size,dims)
       if f==0 and size==100:normal=dims
