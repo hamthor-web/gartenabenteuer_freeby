@@ -1,0 +1,2510 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Das kleine Würstchen und der geheimnisvolle Garten</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f0e5;color:#26382d;font:18px/1.45 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:12px 16px 18px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}h1{font-size:clamp(17px,2.4vw,25px);line-height:1.2;margin:0;font-weight:720}header div{display:flex;gap:6px;flex-shrink:0}button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px}button:focus-visible{outline:4px solid #6c3e9b;outline-offset:3px}button:disabled{cursor:default}header button{background:#fffaf0;color:#34513b;padding:6px 12px;border:1px solid #b1baa6}.scene{position:relative;aspect-ratio:1672/941;background:#b8d49a;border-radius:18px;overflow:hidden;isolation:isolate;box-shadow:0 3px 12px #33462d22}.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}.door{position:absolute;padding:0;min-height:0;border-radius:45% 45% 0 0;background:none;transform-origin:left center;transition:transform 1.15s ease;z-index:3;perspective:500px}.door img{display:block;width:100%;height:100%;object-fit:fill}.door.open{transform:perspective(500px) rotateY(-78deg);pointer-events:none}.door:focus-visible,.chest:focus-visible{outline:4px dashed #fff;outline-offset:3px}.chest{position:absolute;width:18%;bottom:1%;min-height:0;padding:0;background:none;z-index:4;transition:opacity .25s,transform .25s}.chest img{width:100%;display:block}.chest:not(:disabled):hover{transform:scale(1.05)}.chest.muted{opacity:.45}
+.hero-shell {
+  position:absolute; bottom:0; width:auto; height:40%; aspect-ratio:232 / 480;
+  transform:translateX(-50%); z-index:5; pointer-events:none;
+  filter:drop-shadow(3px 4px 3px #0003);
+}
+.hero-shell.gardenhero {left:49%; height:39%; bottom:2%}
+.hero-shell canvas,.hero-shell img {position:absolute; height:100%}
+.hero-shell canvas {width:100%; visibility:hidden}
+.hero-shell img {left:50%; transform:translateX(-50%)}
+.hero-shell canvas.rig-ready {visibility:visible}
+.hero-shell canvas.rig-ready + img {visibility:hidden}
+.key{position:absolute;right:2%;top:3%;width:21%;aspect-ratio:1;background:#fffdf1f5;border:2px solid #d5c9a6;border-radius:13px;z-index:8;box-shadow:0 3px 12px #0002}.key img{position:absolute;inset:2%;width:96%;height:96%;object-fit:contain}.key span{position:absolute;left:13%;top:59%;width:27%;text-align:center;transform:rotate(12deg);font-size:clamp(10px,2.2vw,23px);font-weight:850;letter-spacing:-.03em;color:#202421}.key.big{right:7%;top:4%;width:28%;animation:appear .35s ease-out both}@keyframes appear{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}.copy{padding:14px 18px 12px;background:#fffdf6;border:1px solid #dedecf;border-radius:16px;margin-top:10px}.story{font-size:var(--fs,1.14rem);margin:0 0 10px}.bubble{font-size:var(--fs,1.14rem);font-weight:650;text-align:center;padding:10px 15px;border:1px solid #b7c8ac;border-radius:18px;background:#f4f9ef;margin:0}.feedback{text-align:center;min-height:1.5em;margin:8px 0 0;font-weight:600}.action{background:#386746;color:#fff;padding:10px 20px;display:block;margin:10px auto 0;font-weight:650}.sub{color:#5c6e60;font-size:12px;text-align:center;margin:8px 0 0}@media(max-width:600px){main{padding:8px}header button{padding:6px 9px}header h1{max-width:63%}.copy{padding:12px}.story{font-size:var(--fs,1.08rem)}.bubble{font-size:var(--fs,1.08rem)}.scene{border-radius:12px}.key.big{width:37%;right:3%}.chest{width:20%;bottom:0}}@media(orientation:landscape) and (max-height:550px){main{max-width:none;padding:6px 12px}header{margin-bottom:5px}header h1{font-size:18px}.game{display:grid;grid-template-columns: minmax(0,1.75fr) minmax(0,1fr);gap:10px;align-items:start}.copy{margin:0;padding:10px}.scene{max-height:calc(100dvh - 78px);width:100%;height:auto}.sub{margin-top:4px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.derwisch-layer {
+  position:absolute; left:66%; bottom:23.5%; height:55%; width:auto;
+  aspect-ratio:4 / 5; transform:translateX(-50%); z-index:6;
+  display:block; object-fit:contain; pointer-events:none;
+}
+
+.branch-actions {display:flex; gap:8px; margin-top:10px}
+.branch-actions .action {flex:1; margin:0; padding:8px 10px}
+.bubble:empty {display:none}
+
+.story:empty {display:none}
+.scene.with-dialogue {overflow:visible}
+.dialogue-measures {position:absolute; inset:0; visibility:hidden; pointer-events:none; overflow:hidden}
+.game {overflow-anchor:none}
+html {scrollbar-gutter:stable}
+.scene.with-dialogue #landscape {position:absolute; inset:0; border-radius:inherit; overflow:hidden}
+.scene.with-dialogue + .copy .feedback:empty {display:none}
+.dialogue-balloon {
+  position:absolute; z-index:9; width:min(74%,32rem); box-sizing:border-box;
+  padding:.55em .75em; border:2px solid #44634d; background:#fffdf6;
+  color:#243b2b; font-size:var(--fs,1.14rem); line-height:1.28;
+  font-weight:650; text-align:center; overflow-wrap:normal;
+  box-shadow:0 2px 6px #243b2b26;
+}
+.dialogue-balloon[data-speaker="hero"] {
+  right:48%; bottom:calc(52% + 24px); width:min(51%,24rem); border-radius:1.5em;
+}
+.dialogue-balloon[data-speaker="hero"]::before,
+.dialogue-balloon[data-speaker="hero"]::after {
+  content:""; position:absolute; right:9%; transform:translateX(50%);
+  border:1.5px solid #44634d; border-radius:50%; background:#fffdf6;
+}
+.dialogue-balloon[data-speaker="hero"]::before {width:8px; height:8px; top:calc(100% + 2px)}
+.dialogue-balloon[data-speaker="hero"]::after {width:4px; height:4px; top:calc(100% + 13px)}
+.dialogue-balloon[data-speaker="derwisch"] {
+  right:25%; bottom:calc(78.5% + 13px); border-radius:1.1em;
+}
+.dialogue-balloon[data-speaker="derwisch"]::after {
+  content:""; position:absolute; right:14%; bottom:-7px; transform:rotate(45deg);
+  width:12px; height:12px; background:#fffdf6;
+  border-right:2px solid #44634d; border-bottom:2px solid #44634d;
+}
+
+@media(orientation:landscape) and (max-height:550px){
+  .branch-actions {flex-direction:column}
+  .copy {min-width:0;overflow-wrap:normal}
+  .branch-actions .action {flex:auto;width:100%}
+}
+.thread{position:absolute;z-index:7;transform:translate(-50%,-50%);width:max(44px,7%);aspect-ratio:1;background:transparent;padding:0;display:grid;place-items:center}
+.thread canvas{width:clamp(24px,5vw,53px);filter:drop-shadow(1px 3px 2px #33243166)}
+.thread[hidden],.friend[hidden]{display:none}
+.friend{left:60%;bottom:12%;height:52%;transform-origin:50% 95%}
+.choice{background:#f6f1e3;color:#303d30;border:1px solid #c9c4af;display:block;padding:7px 12px;margin:7px auto 0;max-width:100%;overflow-wrap:normal}
+.question{background:#f4ecfc;border-color:#c5abd3;border-radius:22px;width:100%}
+.choice:active:enabled{box-shadow:inset 0 0 0 2px #786487}.noteDoor{position:absolute;z-index:3;top:51%;transform:translate(-50%,-50%) rotate(-4deg);width:13%;height:13%;background:repeating-linear-gradient(#fff4d1 0 24%,#94653b 25% 27%);box-shadow:1px 2px 4px #442512;border:3px solid #fff4d1}.noteDoor:before{content:"";position:absolute;left:45%;top:-12%;width:10%;aspect-ratio:1;border-radius:50%;background:#812919}.moreGames{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:8px}.moreGames a{color:#214b38;font-weight:700;padding:10px;background:#f4ecfc;border-radius:12px}
+.wordgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wordgrid button{width:100%;padding:6px 0}
+.found{background:#deefc8}
+#actions:has(.choice){font-size:var(--fs,1.14rem)}
+.copy .feedback:empty{display:none}
+.wordgrid.memory{width:min(100%,17em);margin:10px auto;gap:clamp(6px,1vw,12px)}
+.memory button.choice{margin:0;box-sizing:border-box;aspect-ratio:1/1;height:auto;min-width:0;min-height:0;padding:0;display:grid;place-items:center;line-height:1;font-size:min(1em,5.2vw);font-weight:700;border:3px solid #fff9e8;border-radius:12%;box-shadow:0 2px 0 #897450,0 3px 6px #39252238;opacity:1;background:#fff9e8;outline:1px solid #ae996e;outline-offset:-6px}
+.memory button.choice:enabled{color:#fffce3;background:repeating-linear-gradient(45deg,#64538d 0 3px,#705e97 3px 6px);outline:2px dashed #e6d7f0;outline-offset:-8px;font-size:1.55em}
+.memory button.choice:focus-visible{box-shadow:0 0 0 4px #164c4a}
+.memory button.choice.found{background:#e5f4ce}
+.memory button.choice.picture{font-size:min(2em,11vw)}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.paths button{width:100%;margin:8px 0;padding:10px 5px}
+@media(max-width:520px){.paths{grid-template-columns:1fr;gap:0}}
+.scene.chatting{overflow:visible}
+.scene.chatting #landscape{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.scene .talk.dialogue-balloon{bottom:calc(68% + 24px);width:max-content;max-width:min(94%,29em);left:var(--left,3%);right:auto;pointer-events:none}
+.scene .talk.dialogue-balloon::before,.scene .talk.dialogue-balloon::after{right:auto;left:var(--tip,50%);transform:translateX(-50%)}
+.scene .talk[data-speaker=derwisch]::after{transform:translateX(-50%) rotate(45deg)}
+.scene .talk[data-speaker=voice]{border-radius:1em;border-style:dashed}
+.scene .talk.measure{visibility:hidden}
+.scene .talk[data-speaker=bat]{border-radius:1.2em;left:2%;max-width:57%;bottom:65%}
+.scene .talk[data-speaker=bat]::after{content:'';position:absolute;right:-8px;top:66%;width:13px;height:13px;background:#fffdf6;border-top:2px solid #44634d;border-right:2px solid #44634d;transform:rotate(45deg)}
+.scene.batroom .talk.measure{max-width:57%}
+.stone:focus-visible{outline:3px dashed white}
+.scene.batroom .talk[data-speaker=bat]{left:auto;right:40%;bottom:58%;background:#fff3fa;border-color:#87395d}
+.scene.batroom .talk[data-speaker=bat]::before{display:none}
+.scene.batroom .talk[data-speaker=bat]::after{left:auto;right:-9px;top:auto;bottom:12px;background:#fff3fa;border-color:#87395d;transform:rotate(45deg)}
+.scene.batroom .talk[data-speaker=hero]{bottom:61%}
+.river .drum{position:absolute;left:16%;top:65%;width:24%;height:30%;padding:0;background:transparent!important;box-shadow:none;touch-action:none;user-select:none;-webkit-touch-callout:none}
+.scene.river .talk[data-speaker=bat],.scene.river .talk[data-speaker=eyes]{left:auto;right:32%;bottom:69%;max-width:65%;border-radius:1em;background:#fff3fa;border-color:#87395d}
+.scene.river .talk[data-speaker=eyes]{right:4%;background:#e3fcff;border-color:#135f79}
+.scene.river .talk[data-speaker=bat]::after,.scene.river .talk[data-speaker=eyes]::after{content:'';position:absolute;left:60%;top:auto;bottom:-9px;width:14px;height:14px;transform:rotate(45deg);background:inherit;border:0;border-bottom:2px solid;border-right:2px solid;border-color:inherit}
+.scene.river .talk[data-speaker=eyes]::after{left:auto;right:16%}
+.scene.chatting .talk.dialogue-balloon[data-speaker]{left:var(--left)!important;right:auto!important;bottom:var(--anchor)!important;max-width:min(93%,28em)}
+.scene.chatting .talk.dialogue-balloon:is([data-speaker=bat],[data-speaker=eyes],[data-speaker=derwisch])::after{content:'';position:absolute;top:auto;bottom:-8px;left:var(--tip)!important;right:auto;width:13px;height:13px;background:inherit;border:0;border-right:2px solid;border-bottom:2px solid;border-color:inherit;transform:translateX(-50%) rotate(45deg)}
+.scene.chatting .talk[data-speaker=bat]{background:#fff3fa;border-color:#87395d}
+.scene.river .talk[data-speaker=hero]{background:#fffdf6}
+.scene.river .talk[data-speaker=hero]::after,.scene.batroom .talk[data-speaker=hero]::after{box-shadow:0 calc(var(--trail)*.33px) 0 0 var(--heroBg),0 calc(var(--trail)*.33px) 0 1px #44634d,0 calc(var(--trail)*.67px) 0 0 var(--heroBg),0 calc(var(--trail)*.67px) 0 1px #44634d,0 calc(var(--trail)*1px) 0 0 var(--heroBg),0 calc(var(--trail)*1px) 0 1px #44634d}
+.river .findItem{position:absolute;background:transparent!important;box-shadow:none!important;border:none;padding:0;min-height:0;min-width:0;touch-action:manipulation}
+.river .findItem:focus-visible{outline:3px dashed ivory}
+html{--heroBg:#fff0a6;--heroInk:#714300}
+.scene .dialogue-balloon[data-speaker]{color:#172130!important;background:var(--tone)!important;border-color:var(--edge)!important}
+.scene .dialogue-balloon[data-speaker=hero]{--tone:var(--heroBg);--edge:var(--heroInk)}
+.scene .dialogue-balloon[data-speaker=derwisch]{--tone:#c2edb4;--edge:#26592d}
+.scene .dialogue-balloon[data-speaker=bat]{--tone:#ffc1df;--edge:#8c2454}
+.scene .dialogue-balloon[data-speaker=eyes],.scene .dialogue-balloon[data-speaker=voice]{--tone:#a9e3ff;--edge:#19577e}
+.scene .dialogue-balloon[data-speaker]::after,.scene .dialogue-balloon[data-speaker]::before{background:var(--tone)!important;border-color:var(--edge)!important}
+.scene.chatting .talk.measure{max-width:min(93%,28em)}
+main:has(.scene.stable){height:100svh;display:flex;flex-direction:column;padding-bottom:8px}
+.game:has(.stable){min-height:0;flex:1;display:flex;flex-direction:column;align-items:center}
+.scene.stable{flex:none;width:min(100%,91svh);height:auto;max-height:none;aspect-ratio:1672/941}
+.stable+.copy{width:100%;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;flex:0 1 auto}
+.stable+.copy .story{text-align:center}
+main:has(.stable) .sub{display:none}
+@media(orientation:landscape) and (max-height:650px){
+.game:has(.stable){display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);align-items:start;gap:10px;grid-template-rows:minmax(0,1fr)}
+.scene.stable{width:min(100%,119svh);justify-self:center}
+.stable+.copy{height:100%;margin:0}
+}
+/* Wörter bleiben ganz. Leseflächen wachsen mit dem Text. */
+h1{line-height:1.45}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,body *{word-break:normal;overflow-wrap:normal;-webkit-hyphens:none;hyphens:none}
+.copy,.game,.game>*{min-width:0}
+.copy{container-type:inline-size}
+.copy button{font-size:var(--fs,1.14rem);white-space:normal;line-height:1.32;height:auto;max-width:100%}
+.copy .action,.copy .choice{padding-inline:clamp(5px,2cqw,14px)}
+.copy .wordgrid:not(.memory){grid-template-columns:repeat(auto-fit,minmax(min(100%,4.45em),1fr))}
+.copy .wordgrid:not(.memory) button{padding-inline:2px}
+.copy .wordgrid.memory button{font-size:min(1.7em,14cqw)}
+.branch-actions{flex-wrap:wrap}
+.branch-actions .action{flex:1 1 9em}
+.paths{grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr))}
+@container(max-width:300px){.branch-actions{flex-direction:column}.branch-actions .action{flex:auto;width:100%}}
+main:has(.scene.stable){height:auto;min-height:100svh}
+.game:has(.stable){flex:none}
+.stable+.copy{overflow:visible;height:auto;flex:none;scrollbar-gutter:auto}
+.game:has(.stable){grid-template-rows:auto}
+.scene.with-dialogue>.dialogue-balloon:not(.talk),.dialogue-measures .dialogue-balloon{max-width:96%;width:max-content}
+.scene.with-dialogue .dialogue-balloon[data-speaker=hero]:not(.talk),.dialogue-measures [data-speaker=hero]{right:3%;max-width:94%;width:max-content}
+.scene.with-dialogue .dialogue-balloon[data-speaker=derwisch]:not(.talk),.dialogue-measures [data-speaker=derwisch]{right:3%;max-width:94%;width:max-content}
+.scene.with-dialogue .dialogue-balloon:not(.talk)::before,.scene.with-dialogue .dialogue-balloon:not(.talk)::after{right:var(--pointer,30%)}
+@media(max-width:680px){
+  header{flex-wrap:wrap;gap:4px}header h1{max-width:none;flex:1 1 180px}
+  .copy{padding-inline:7px}.dialogue-balloon{padding:.4em .38em}
+  .scene.chatting .talk.dialogue-balloon[data-speaker],.scene.chatting .talk.measure{max-width:94%}
+  .scene .key span{font-size:clamp(8px,2.25vw,12px)}
+}
+@media(orientation:landscape) and (max-height:650px){
+  .game,.game:has(.stable){display:grid;grid-template-columns:minmax(0,1.4fr) minmax(295px,1fr);grid-template-rows:auto;gap:10px;align-items:start}
+  .game .scene,.game .scene.stable{height:auto;max-height:none;width:min(100%,119svh);justify-self:center}
+  .copy{padding:9px 6px;margin:0}
+  .dialogue-balloon{padding:.4em .38em}
+}
+@media(max-width:635px){
+ .game,.game:has(.stable){display:flex;flex-direction:column;align-items:center;gap:0}
+ .game .scene,.game .scene.stable{max-height:none;width:100%}
+ .copy{width:100%;margin-top:10px}
+}
+.scene .key{container-type:inline-size}
+.scene .key span{width:30%;left:11.5%;font-size:10cqi;line-height:1.35;white-space:nowrap;letter-spacing:0}
+.scene.chatting .talk.measure{max-width:min(93%,28em)!important}
+@media(max-width:680px){.scene.chatting .talk.measure{max-width:94%!important}}
+#fieldSettings{position:relative;font-size:16px;z-index:20}
+#fieldSettings summary{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #b1baa6;border-radius:12px;background:#fffaf0;color:#34513b;cursor:pointer;padding:6px 10px}
+#fieldSettings summary::-webkit-details-marker{display:none}
+#fieldSettings[open] summary{color:white;background:#386746}
+#fieldSettings section{position:absolute;top:calc(100% + 6px);right:-92px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;padding:14px;width:min(295px,92vw);border:1px solid #afbea8;border-radius:16px;background:#fffdf6;box-shadow:0 6px 23px #182b2644}
+#fieldRange{grid-column:1/-1;width:100%;margin:0;min-height:44px;accent-color:#386746;touch-action:pan-y}
+#fieldValue{font-weight:bold;text-align:right}
+#fieldDone{background:#386746;color:white}
+@media(max-width:720px){header{flex-wrap:wrap;gap:4px}header h1{max-width:100%;flex:1 0 100%;font-size:17px;line-height:1.2}header div{margin-left:auto}}
+.game,.game:has(.stable){--auto-field:min(100%,86svh)}
+.game #scene.scene{width:var(--field-width,var(--auto-field));aspect-ratio:1672/941;max-height:none;height:auto;margin-inline:auto;flex:none;min-width:0;align-self:start;justify-self:center}
+.game .copy{margin-inline:auto;text-align:center}
+@media(orientation:landscape) and (min-width:636px) and (max-height:650px){
+ .game,.game:has(.stable){--auto-field:min(100%,115svh)}
+ .game .copy{width:100%}
+}
+@media(orientation:portrait){.game,.game:has(.stable){--auto-field:100%}}
+@media(min-height:651px) and (orientation:landscape){
+ .game .copy{width:min(100%,920px);padding:10px 14px}
+ .game .story{margin-bottom:5px}
+ .game .action{margin-top:5px}
+}
+.scene .talk.measure{width:max-content!important;max-width:min(93%,28em)!important}
+@media(max-width:680px){.scene .talk.measure{max-width:94%!important}}
+main{display:flex;flex-direction:column}
+@media(min-height:651px) and (max-height:740px) and (orientation:landscape){.scene .dialogue-balloon{padding:.35em .4em}.game .copy{width:100%}header{margin-bottom:4px}main{padding-top:6px}}
+@media(min-height:651px) and (max-height:740px) and (orientation:landscape){
+ .game,.game:has(.stable){--auto-field:min(100%,78svh)}
+}
+.meadowProp,.leafTarget{position:absolute;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(1px 3px 2px #45242155)}
+.leafTarget{pointer-events:auto;background:none!important;border:none;z-index:5;width:15%;min-height:44px;padding:0;display:grid;place-items:center;transition:rotate .85s;translate:-50% -50%;transform:none}
+.leafTarget canvas{width:100%;display:block}
+.leafTarget:disabled{opacity:1;pointer-events:none}
+.collectSeed{z-index:10}
+.seedGlow{filter:drop-shadow(0 0 5px white) drop-shadow(0 0 10px #ffe31c)}
+.copy .wordgrid.meadowCards{width:min(100%,14em);grid-template-columns:repeat(3,minmax(0,1fr))}
+.copy .wordgrid.meadowCards .choice{padding:1px;display:grid;place-items:center;font-size:min(1em,5.9cqw);font-weight:650;opacity:1}
+.copy .wordgrid.meadowCards .choice:enabled{font-size:min(1.65em,10cqw)}
+.meadowCards canvas{width:86%;height:auto;border-radius:20%}
+@media(prefers-reduced-motion:reduce){.leafTarget{transition:none}}
+.seedEyes{position:absolute;left:73%;top:40%;width:11%;height:7%;display:flex;justify-content:space-around}
+.seedEyes:before,.seedEyes:after{content:'';width:36%;border-radius:50%;background:radial-gradient(circle at 30% 31%,white 0 6%,transparent 7%),radial-gradient(ellipse at 38% 50%,#17121e 0 37%,#ffec93 40%)}
+@@start.css@@
+</style></head><body>@@start.html@@<main hidden><header><h1>Das kleine Würstchen und der geheimnisvolle Garten</h1><div><button id="readBack" title="Vorige Seite nachlesen" disabled>Zurück</button><button id="goHome" aria-label="Zur Startseite">Start</button><details id="fieldSettings"><summary>Spielfeld</summary><section><label for="fieldRange">Spielfeldgröße</label><output id="fieldValue" for="fieldRange"></output><input type="range" min="55" max="100" step="1" id="fieldRange"><button id="fieldAuto">Automatisch</button><button id="fieldDone">Fertig</button></section></details><button id="size" aria-label="Schriftgröße ändern">Aa</button><button id="restart">Neu</button><button class="infoBtn" aria-label="Informationen und Kontakt" aria-haspopup="dialog">i</button></div></header><div class="game"><div class="scene" id="scene" aria-label="Gartenlandschaft"><div id="landscape"></div></div><section class="copy"><p class="story" id="story"></p><p class="bubble" id="bubble"></p><p class="feedback" id="feedback" role="status" aria-live="polite"></p><div id="actions"></div></section></div></main><script>
+const A={"wall":"@@00.webp@@","garden":"@@01.webp@@","rot":"@@02.webp@@","gelb":"@@03.webp@@","blau":"@@04.webp@@","closed":"@@05.webp@@","open":"@@06.webp@@","key":"@@07.webp@@","hero":"@@08.webp@@"}; const C=['rot','gelb','blau'];const pos={"rot": {"x": 356, "y": 322, "width": 266, "height": 371, "file": "filztuer-rot.png"}, "gelb": {"x": 716, "y": 322, "width": 269, "height": 371, "file": "filztuer-gelb.png"}, "blau": {"x": 1077, "y": 322, "width": 265, "height": 371, "file": "filztuer-blau.png"}};const $=s=>document.querySelector(s);let phase='intro',selected=-1,chosen='',order=[],font=0;
+let rewindRunning=false;
+function motionReduced(){return rewindRunning||matchMedia('(prefers-reduced-motion: reduce)').matches}
+let gameRandomState=1;function gameRandom(){gameRandomState=(Math.imul(gameRandomState,1664525)+1013904223)>>>0;return gameRandomState/4294967296}
+const adj={rot:'rote',gelb:'gelbe',blau:'blaue'};const root=$('#scene');
+const landscape=$('#landscape');
+const walker = (() => {
+  const width = 232;
+  const height = 480;
+  const standing = 8;
+  const frameTime = 108;
+  const step = [
+    {pose: 2, position: 0}, {pose: 3, position: 33},
+    {pose: 4, position: 53}, {pose: 5, position: 81},
+    {pose: 6, position: 102}, {pose: 7, position: 131},
+    {pose: 0, position: 152}, {pose: 1, position: 176}
+  ];
+  const cycleDistance = 195;
+  const atlas = new Image();
+  atlas.src = '@@09.webp@@';
+  const reduceMotion = {get matches(){return motionReduced()}};
+  let animation = 0;
+  let active;
+
+  function stop() {
+    cancelAnimationFrame(animation);
+    active = undefined;
+  }
+
+  function draw(canvas, pose, direction, sheet = atlas) {
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(direction, 0, 0, 1, direction < 0 ? width : 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    ctx.drawImage(sheet, (pose % 3) * width, Math.floor(pose / 3) * height,
+      width, height, 0, 0, width, height);
+    canvas.dataset.pose = pose;
+    canvas.dataset.direction = direction < 0 ? 'links' : 'rechts';
+  }
+
+  async function move(canvas, from, to, {groundAt, onArrival, direction = to < from ? -1 : 1} = {}) {
+    stop();
+    delete canvas.dataset.talking;
+    canvas.style.scale='1';
+    active = canvas;
+    const figure = canvas.parentElement;
+    const scene = figure.parentElement;
+    try {
+      await atlas.decode();
+    } catch {
+      if (active === canvas) {
+        figure.style.left = to + '%';
+        groundAt?.(figure, to);
+        canvas.dataset.motion = 'idle';
+        onArrival?.();
+      }
+      return;
+    }
+    if (active !== canvas || !canvas.isConnected) return;
+    const drawAt = (pose, position) => {
+      draw(canvas, pose, direction);
+      figure.style.left = position + '%';
+      groundAt?.(figure, position);
+    };
+    function finish() {
+      drawAt(standing, to);
+      if(canvas.dataset.talking)face(canvas,Number(canvas.dataset.talking));
+      canvas.dataset.motion = 'idle';
+      onArrival?.();
+    }
+    canvas.classList.add('rig-ready');
+    if (from === to || reduceMotion.matches) {
+      finish();
+      return;
+    }
+    const distance = Math.abs(to - from) / 100 * scene.clientWidth * height / canvas.clientHeight;
+    const cycles = Math.max(1, Math.round(distance / cycleDistance));
+    const totalFrames = cycles * step.length;
+    let start;
+    let previousFrame = -1;
+    canvas.dataset.motion = 'walking';
+
+    function tick(time) {
+      if (active !== canvas || !canvas.isConnected) return;
+      start ??= time;
+      const frame = Math.floor((time - start) / frameTime);
+      if (frame >= totalFrames) {
+        finish();
+        return;
+      }
+      if (frame !== previousFrame) {
+        const sample = step[frame % step.length];
+        const travelled = Math.floor(frame / step.length) * cycleDistance + sample.position;
+        // Update the pose and its position together. During the support phase
+        // the pivot moves by the amount that the planted foot shifts in the image.
+        drawAt(sample.pose, from + (to - from) * travelled / (cycles * cycleDistance));
+        previousFrame = frame;
+      }
+      animation = requestAnimationFrame(tick);
+    }
+
+    drawAt(step[0].pose, from);
+    animation = requestAnimationFrame(tick);
+  }
+
+  const rearAtlas = new Image();
+  rearAtlas.src = '@@10.webp@@';
+  const rearCycle = [0, 1, 2, 3, 4, 5, 6, 7];
+  const rearFrameTime = 108;
+
+  async function away(canvas, onArrival, {startBottom = 2, endBottom = 24, startHeight = 39, endHeight = 28, cycles = 2} = {}) {
+    stop();
+    delete canvas.dataset.talking;
+    canvas.style.scale='1';
+    active = canvas;
+    const figure = canvas.parentElement;
+    const frameCount = rearCycle.length * cycles;
+
+    function placeAt(progress) {
+      figure.style.bottom = startBottom + (endBottom - startBottom) * progress + '%';
+      figure.style.height = startHeight + (endHeight - startHeight) * progress + '%';
+    }
+
+    try {
+      await rearAtlas.decode();
+    } catch {
+      if (active === canvas) {
+        placeAt(1);
+        canvas.dataset.motion = 'idle';
+        onArrival?.();
+      }
+      return;
+    }
+    if (active !== canvas || !canvas.isConnected) return;
+
+    canvas.classList.add('rig-ready');
+    function show(pose, progress) {
+      draw(canvas, pose, 1, rearAtlas);
+      canvas.dataset.direction = 'hinten';
+      placeAt(progress);
+    }
+    function finish() {
+      show(standing, 1);
+      canvas.dataset.motion = 'idle';
+      onArrival?.();
+    }
+    if (!cycles || reduceMotion.matches) {
+      finish();
+      return;
+    }
+
+    let start;
+    let previousPose = -1;
+    canvas.dataset.motion = 'walking';
+    show(standing, 0);
+    function tick(time) {
+      if (active !== canvas || !canvas.isConnected) return;
+      start ??= time;
+      const elapsed = (time - start) / rearFrameTime;
+      const frame = Math.floor(elapsed);
+      if (frame >= frameCount) {
+        finish();
+        return;
+      }
+      if (frame !== previousPose) {
+        show(rearCycle[frame % rearCycle.length], frame / frameCount);
+        previousPose = frame;
+      }
+      animation = requestAnimationFrame(tick);
+    }
+    animation = requestAnimationFrame(tick);
+  }
+
+  function face(canvas,dir){
+    if(!canvas||!atlas.naturalWidth)return;
+    canvas.style.scale='1';canvas.classList.add('rig-ready');
+    draw(canvas,standing,dir);
+  }
+  return {move, away, stop, face};
+})();
+
+function placeHero(garden = false, onArrival) {
+  walker.stop();
+  root.querySelector('.hero-shell')?.remove();
+  const figure = document.createElement('div');
+  figure.className = 'hero-shell' + (garden ? ' gardenhero' : '');
+  if (!garden) figure.style.left = '-4%';
+  figure.innerHTML = '<canvas width="232" height="480" role="img" aria-label="Das kleine Würstchen" data-motion="idle"></canvas>' + img('hero');
+  root.append(figure);
+  const canvas = figure.querySelector('canvas');
+  if (garden) walker.away(canvas, onArrival);
+  else walker.move(canvas, -4, 14);
+}
+
+function shuffle(){let a=[...C];for(let i=a.length-1;i>0;i--){let j=Math.floor(gameRandom()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function img(k,cls='',alt=''){return `<img src="${A[k]}" class="${cls}" alt="${alt}" draggable="false">`}
+function keyBadge(big=false){return `<div class="key ${big?'big':''}" aria-label="Schlüssel: ${chosen.toUpperCase()}">${img('key')}<span>${chosen.toUpperCase()}</span></div>`}
+function doors(){return C.map((c)=>{let p=pos[c];return `<button class="door ${phase==='opened'&&chosen===c?'open':''}" style="left:${p.x/1672*100}%;top:${p.y/941*100}%;width:${p.width/1672*100}%;height:${p.height/941*100}%" data-door="${c}" aria-label="${adj[c]} Tür" ${phase!=='door'?'disabled':''}>${img(c)}</button>`}).join('')}
+function chests(){return [0,1,2].map((i)=>`<button class="chest ${selected!==-1&&selected!==i?'muted':''}" style="left:${[20,42,64][i]}%" data-chest="${i}" aria-label="Kiste ${i+1} ${selected===i?'geöffnet':''}" ${phase!=='intro'?'disabled':''}>${img(selected===i?'open':'closed')}</button>`).join('')}
+const floating=document.createElement('div'), ruler=document.createElement('div');
+floating.className='dialogue-balloon talk';floating.setAttribute('role','status');
+ruler.className='dialogue-balloon talk measure';ruler.setAttribute('aria-hidden','true');
+root.append(ruler);
+function sceneSpace(){
+  return Math.min(Math.max(0,ruler.offsetHeight+28-root.clientHeight*.18),Math.max(52,innerHeight*.135))
+}
+function alignTalk(){
+  if(!root.classList.contains('chatting')){if(!measures)root.style.marginTop=sceneSpace()+'px';return;}
+  const w=root.clientWidth;
+  const stable=root.classList.contains('stable');
+  root.style.marginTop=sceneSpace()+'px';
+  if(!floating.isConnected)return;
+  const who=floating.dataset.speaker;
+  let x=w*.5,top=.32*root.clientHeight;
+  const h=root.clientHeight;
+  const actor=root.querySelector(who==='derwisch'?'.friend':'.hero-shell');
+  if(who==='bat'){
+    x=w*(root.classList.contains('river')?Number(root.dataset.bx||42)/100:.7);
+    top=h*(root.classList.contains('river')?Number(root.dataset.by||46)/100-.14:.18);
+  }else if(who==='eyes'){x=w*.784;top=.35*h}
+  else if(who!=='voice'&&actor){
+    x=actor.offsetLeft;top=actor.offsetTop;
+    if(who==='hero'&&root.classList.contains('river'))top=Math.min(top,h*(Number(root.dataset.by)>60?.35:.28));
+    if(who==='hero'&&root.classList.contains('batroom'))top=h*.22;
+  }
+  if(landscape.querySelector('.potBloom'))top=Math.min(top,h*.36);
+  if(who==='eyes'&&Number(root.dataset.by)<60)top=h*.27;
+  floating.style.setProperty('--trail',who==='hero'&&actor?Math.max(0,actor.offsetTop-top):0);
+  floating.style.setProperty('--anchor',Math.max(0,h-top)+(who==='hero'?24:13)+'px');
+  root.style.marginTop=Math.max(sceneSpace(),floating.offsetHeight+27-top)+'px';
+  const left=Math.max(w*.03,Math.min(x-floating.offsetWidth*.45,w*.97-floating.offsetWidth));
+  floating.style.setProperty('--left',left+'px');
+  floating.style.setProperty('--tip',Math.max(20,Math.min(x-left,floating.offsetWidth-20))+'px');
+}
+const chatSize=new ResizeObserver(alignTalk);
+for(const el of [root,ruler,floating])chatSize.observe(el);
+function speak(who,text){
+  floating.dataset.speaker=who;floating.textContent=text;root.append(floating);alignTalk();
+  if((root.getBoundingClientRect().top<0||floating.getBoundingClientRect().top<0))
+    window.scrollBy(0,Math.min(root.getBoundingClientRect().top,floating.getBoundingClientRect().top)-8);
+}
+function setupTalk(){
+  root.classList.toggle('stable',phase==='destination');
+  if(phase==='destination')document.querySelector('.copy').scrollTop=0;
+  if(phase!=="destination")root.classList.remove("batroom","river");floating.remove();if(!ruler.isConnected)root.append(ruler);
+  const active=phase==='destination'||['intro','key','door','opened'].includes(phase);
+  if(!active&&!measures)root.style.marginTop=sceneSpace()+'px';
+  root.classList.toggle('chatting',active);
+  if(active){
+    ruler.textContent='Ich glaube, ich hätte heute Morgen auf das zweite Brötchen verzichten sollen!';
+    alignTalk();
+  }
+  return active;
+}
+// Lesepause: Nur die bewusste Bestätigung gibt den Folgeschritt frei.
+function weiter(){
+  const target=$('#actions');
+  return new Promise(resolve=>{
+    const b=document.createElement('button');b.textContent='Weiter';b.className='action';
+    target.replaceChildren(b);
+    b.onclick=e=>{e.stopPropagation();b.remove();resolve()};
+  })
+}
+function confirmStory(){
+  const target=$('#actions'), nodes=[...target.childNodes];
+  const feedback=$('#feedback');feedback.hidden=true;
+  root.inert=true;
+  weiter().then(()=>{feedback.hidden=false;root.inert=false;$('#story').textContent='';target.replaceChildren(...nodes)})
+}
+function wholeWords(text){
+ return String(text??'').replace(/\u00ad/g,'').replace(/(\p{L})-(?=\p{L})/gu,'$1‑')
+}
+// Use the actors' stage positions, independent of their last walking direction.
+function lookAtPartner(speaker){
+ const shell=root.querySelector('.hero-shell'),canvas=shell?.querySelector('canvas');
+ if(!canvas)return;
+ const x=parseFloat(shell.style.left)||49;
+ const friend=root.querySelector('.friend:not([hidden]):not([data-leaving="yes"]),#derwisch-figure');
+ const talkToFriend=friend&&speaker!=='bat'&&speaker!=='eyes'&&speaker!=='voice';
+ let target;
+ if(talkToFriend){
+   target=parseFloat(friend.style.left)||(friend.classList.contains('friend')?60:66);
+   // The sprite looks left. Reflect around the stage anchor, before its translateX.
+   friend.style.transformOrigin='0% 50%';
+   friend.style.scale=target<x?'-1 1':'1';
+ }else if(speaker==='bat'||root.classList.contains('batroom')){
+   target=root.classList.contains('river')?Number(root.dataset.bx||42):81;
+ }else if(speaker==='eyes')target=79;
+ else if(canvas.dataset.talking){
+   delete canvas.dataset.talking;
+   if(phase==='destination'&&checkpoint?.place==='brunnen'&&x===34)walker.face(canvas,-1);
+   if(root.classList.contains('batroom'))walker.face(canvas,1);
+   return
+ }else return;
+ const dir=target<x?-1:1;
+ canvas.dataset.talking=String(dir);
+ walker.face(canvas,dir);
+}
+function say(story,bubble,feedback='',action='',speaker='hero'){
+ story=wholeWords(story);bubble=wholeWords(bubble);feedback=wholeWords(feedback);
+ const active=setupTalk();
+ if(phase==='destination'||phase==='derwisch-dialogue'||phase==='derwisch-arrived')lookAtPartner(speaker);
+ if(active&&bubble&&speaker){speak(bubble==='Hilfe!'&&speaker!=='bat'?'voice':speaker,bubble);bubble=''}
+ $('#story').textContent=story;$('#bubble').textContent=bubble;$('#feedback').textContent=feedback;$('#actions').innerHTML=action?`<button class="action" id="next">${action}</button>`:'';}
+
+const wonderText = 'An der Kreuzung geschieht auf einmal ein Wunder:';
+
+const derwischPoster = '@@11.webp@@';
+
+function revealDerwisch(video) {
+  if (phase !== 'derwisch-playing' || !video.isConnected) return;
+
+  const figure = new Image();
+  figure.className = 'derwisch-layer';
+  figure.id = 'derwisch-figure';
+  figure.alt = 'Flitzi';
+  figure.src = derwischConversationPoses[1].src;
+  video.cleanup?.();
+  (video.closest(".derwisch-layer")||video).replaceWith(figure);
+  phase = 'derwisch-arrived';
+  say('','','','Sprich mit Flitzi');
+  const replay = document.createElement('button');
+  replay.type = 'button';
+  replay.className = 'action';
+  replay.dataset.replay = '';
+  replay.textContent = 'Auftritt noch einmal ansehen';
+  $('#actions').append(replay);
+  $('#next').focus({preventScroll:true});
+}
+
+function prepareIPadDerwisch(video) {
+  // Both halves of the movie share one timeline and the original soundtrack.
+  const layer = document.createElement('div');
+  layer.className = 'derwisch-layer';
+  layer.style.width = 'auto';
+  const picture = document.createElement('canvas');
+  picture.width = 640;
+  picture.height = 800;
+  picture.style.cssText = 'height:100%;width:100%;display:block';
+  const out = picture.getContext('2d');
+  const buffer = document.createElement('canvas');
+  buffer.width = 1280;
+  buffer.height = 800;
+  const ctx = buffer.getContext('2d',{willReadFrequently:true});
+  video.className = '';
+  video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none';
+  layer.append(video,picture);
+  let last = -1;
+  function paint() {
+    if (!layer.isConnected || video.ended) return;
+    if (video.readyState >= 2 && video.currentTime !== last) {
+      last = video.currentTime;
+      ctx.drawImage(video,0,0,1280,800);
+      unravel(last);
+      const frame = ctx.getImageData(0,0,640,800);
+      const mask = ctx.getImageData(640,0,640,800).data;
+      const pixels = frame.data;
+      for(let i=0;i<mask.length;i+=4) {
+        const a = mask[i];
+        pixels[i+3] = a < 6 ? 0 : a > 249 ? 255 : a;
+      }
+      out.putImageData(frame,0,0);
+    }
+    if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(paint);
+    else requestAnimationFrame(paint);
+  }
+  video.addEventListener('loadeddata',paint,{once:true});
+  const ball=yarnCanvas(), ink=ball.getContext('2d');
+  function unravel(time){
+    ink.clearRect(0,0,1672,941);
+    if(time>=6.3){ball.remove();return}
+    const t=Math.max(0,(time-.18)/6.12),u=t*t*(3-2*t);
+    const r=72*(1-u), x=1104;
+    // The lower curl settles at y=652 in landscape coordinates.
+    const tip=649+Math.max(0,1-Math.abs(time-1.91)/.94)*43;
+    const y=tip+r*.90;
+    windBall(ink,x,y,r,15*u,1,Math.max(0,1-time/2));
+  }
+  unravel(0);
+  video.cleanup=()=>ball.remove();
+  video.src=video.canPlayType('video/mp4; codecs="avc1.42E01E"')?movieMP4:movieWeb;
+
+  return layer;
+}
+
+function playDerwisch() {
+  phase = 'derwisch-playing';
+  if(rewindRunning){playBackup();return}
+  $('#derwisch-figure')?.remove();
+  const video = document.createElement('video');
+  video.id = 'derwisch-video';
+  video.className = 'derwisch-layer';
+  video.playsInline = true;
+  video.setAttribute('aria-label','Wunder an der Kreuzung');
+  video.addEventListener('ended',() => revealDerwisch(video),{once:true});
+  video.addEventListener('error',() => fallback(video),{once:true});
+  landscape.append(prepareIPadDerwisch(video));
+  say('','');
+  video.play().catch(()=>fallback(video));
+}
+function fallback(video){
+  if(!video.isConnected)return;
+  video.cleanup();video.closest('.derwisch-layer').remove();video.pause();
+  playBackup();
+}
+const movieMP4='@@12.mp4@@';
+const movieWeb='@@13.webm@@';
+function playBackup() {
+  phase = 'derwisch-playing';
+  $('#derwisch-figure')?.remove();
+  const film=yarnCanvas(), ctx=film.getContext('2d'), avatar=new Image();
+  avatar.src=derwischPoster;
+  say('','');
+  const start=performance.now(), quiet=rewindRunning||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(now){
+    if(!film.isConnected||phase!=='derwisch-playing')return;
+    const t=quiet?1:Math.min(1,Math.max(0,(now-start-750)/2050)),u=t*t*(3-2*t);
+    ctx.clearRect(0,0,1672,941);
+    const x=1103.52,base=720;
+    if(u>0&&avatar.naturalWidth){
+      ctx.save();ctx.translate(x,base);ctx.rotate(.09*Math.sin(u*4*Math.PI));
+      ctx.beginPath();ctx.rect(-230,-520*u,460,540*u);ctx.clip();
+      ctx.drawImage(avatar,-207,-518,414,518);ctx.restore();
+    }
+    if(u<1){
+      const r=96*(1-u),bx=x+135*Math.sin(u*Math.PI);
+      ctx.beginPath();ctx.moveTo(bx,base-r);ctx.quadraticCurveTo(x-180,base+50,x,base-510*u);
+      ctx.strokeStyle='#bd3584';ctx.lineWidth=7*(1-u);ctx.stroke();
+      windBall(ctx,bx,base-r,r,12*u,1,1-u);
+      requestAnimationFrame(frame);
+    }else revealDerwisch(film);
+  }
+  requestAnimationFrame(frame);
+}
+
+const derwischConversationPoses = [
+  '@@14.webp@@',
+  '@@15.webp@@'
+].map(source => {
+  const avatar = new Image();
+  avatar.src = source;
+  return avatar;
+});
+
+async function turnDerwisch() {
+  const figure = $('#derwisch-figure');
+  if (!(figure instanceof HTMLImageElement)) return;
+  const [settled, turned] = derwischConversationPoses;
+  try {
+    await Promise.all(derwischConversationPoses.map(pose => pose.decode()));
+  } catch {
+    return;
+  }
+  if (phase !== 'derwisch-dialogue' || !figure.isConnected) return;
+
+  function faceWuerstchen() {
+    figure.src = turned.src;
+    figure.dataset.look = 'toward-hero';
+  }
+  faceWuerstchen();
+}
+
+const conversation = [
+  {speaker:'hero', text:'Ja, wer bist du denn?'},
+  {speaker:'derwisch', text:'Hallo!'},
+  {speaker:'derwisch', text:'Ich bin Flitzi, der Geist aus der Häkelnadel.'},
+  {speaker:'derwisch', text:'Andere Geister kommen aus einer Flasche.'},
+  {speaker:'derwisch', text:'Ich komme aus einer Häkelnadel.'},
+  {speaker:'derwisch', text:'Und wie du siehst, bin ich aus Wolle gemacht!'},
+  {speaker:'derwisch', text:'Ich bin hier, um dir zu helfen.'},
+  {speaker:'derwisch', text:'Merk dir die Farbe, die auf deinem Schlüsselanhänger steht.', hideKeyAfter:true},
+  {speaker:'derwisch', text:'Die wird noch mal wichtig sein!'},
+  {speaker:'hero', text:'Danke für den Tipp.'},
+  {speaker:'hero', text:'Auf Wiedersehen!'}
+];
+let conversationStep = 0;
+let departureFrame;
+
+// Measure every line with the same CSS as its visible counterpart.
+// Speaker changes never change the garden's position.
+let measures;
+function reserveDialogueSpace() {
+  if (!measures?.isConnected) return;
+  const top = root.getBoundingClientRect().top;
+  const highest = Math.min(...Array.from(measures.children,
+    item => item.getBoundingClientRect().top));
+  const active=root.querySelector(':scope > .dialogue-balloon:not(.talk)');
+  if(active){
+    const x=root.clientWidth*(active.dataset.speaker==='hero'?.49:.66);
+    const left=Math.max(.03*root.clientWidth,Math.min(x-active.offsetWidth/2,.97*root.clientWidth-active.offsetWidth));
+    active.style.left=left+'px';active.style.right='auto';
+    active.style.setProperty('--pointer',Math.max(14,active.offsetWidth-(x-left)-7)+'px');
+  }
+  const margin = Math.max(sceneSpace(), Math.ceil(top - highest + 6)) + 'px';
+  if (root.style.marginTop !== margin) root.style.marginTop = margin;
+}
+const dialogueLayout = new ResizeObserver(reserveDialogueSpace);
+
+function prepareDialogueSpace() {
+  if (measures) return;
+  measures = document.createElement('div');
+  measures.className = 'dialogue-measures';
+  measures.setAttribute('aria-hidden','true');
+  root.append(measures);
+  for (const line of conversation) {
+    const sample = document.createElement('div');
+    sample.className = 'dialogue-balloon';
+    sample.dataset.speaker = line.speaker;
+    sample.textContent = line.text;
+    measures.append(sample);
+    dialogueLayout.observe(sample);
+  }
+  dialogueLayout.observe(root);
+  reserveDialogueSpace();
+}
+
+function releaseDialogueSpace() {
+  dialogueLayout.disconnect();
+  measures?.remove();
+  measures = null;
+  root.style.marginTop = '';
+}
+
+function showDialogueLine() {
+  const line = conversation[conversationStep];
+  let balloon = root.querySelector(':scope > .dialogue-balloon:not(.talk)');
+  if (!balloon) {
+    balloon = document.createElement('div');
+    balloon.className = 'dialogue-balloon';
+    balloon.setAttribute('role','status');
+    root.classList.add('with-dialogue');
+    root.append(balloon);
+
+  }
+  balloon.dataset.speaker = line.speaker;
+  balloon.textContent = wholeWords(line.text);
+  say('','','','Weiter');reserveDialogueSpace();
+  $('#next').focus({preventScroll:true});
+}
+
+function clearDialogue() {
+  root.querySelector(':scope > .dialogue-balloon:not(.talk)')?.remove();
+  root.classList.remove('with-dialogue');
+}
+
+// Coordinates are in the original landscape, independent of text size.
+function yarnCanvas() {
+  const film = document.createElement('canvas');
+  film.width=1672; film.height=941;
+  film.className='layer';
+  film.style.zIndex='6';
+  film.setAttribute('aria-hidden','true');
+  landscape.append(film);
+  return film;
+}
+
+function windBall(ctx,x,y,r,angle,fill=1,blink=0) {
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(r/100,r/100);
+  ctx.beginPath(); ctx.arc(0,0,100,0,2*Math.PI); ctx.clip();
+  ctx.beginPath(); ctx.rect(-101,101-202*fill,202,203); ctx.clip();
+  ctx.fillStyle='#622056'; ctx.fillRect(-101,-101,202,202);
+  const yarn=['#c62a83','#fbaf35','#823db4','#159990','#ef548d'];
+  // Parallel windings lie on the curved surface, crossing in three bundles.
+  ctx.save(); ctx.rotate(angle);
+  for (const [tilt,n,base] of [[-.48,12,0],[.86,5,2],[-1.07,3,1]]) {
+    ctx.save(); ctx.rotate(tilt);
+    for(let i=-n;i<=n;i++) {
+      const h=i*8.6;
+      ctx.beginPath(); ctx.moveTo(-108,h*.69);
+      ctx.quadraticCurveTo(0,h*1.31+19,108,h*.69);
+      for(const [w,color] of [[10,'#421738'],[8.7,yarn[(base+Math.floor((i+n)/4))%5]],[4,'#ffffff33']]){
+        ctx.lineWidth=w; ctx.strokeStyle=color; ctx.stroke();
+      }
+      ctx.setLineDash([1.7,3]); ctx.lineWidth=6;
+      ctx.strokeStyle='#fff5ce66'; ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+  const light=ctx.createRadialGradient(-32,-42,6,-14,-19,118);
+  light.addColorStop(0,'#fffada42'); light.addColorStop(.56,'#fff0');
+  light.addColorStop(1,'#270727aa');
+  ctx.fillStyle=light; ctx.fillRect(-101,-101,202,202);
+  if(blink>0){
+    for(const a of [-23,17]){
+      ctx.fillStyle='#2c1226'; ctx.beginPath(); ctx.ellipse(a,-8,8,12*blink,0,0,7); ctx.fill();
+      ctx.fillStyle='white'; ctx.beginPath(); ctx.arc(a-2,-8-4*blink,3*blink,0,7); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+function rollFrame(film,p) {
+  const ctx=film.getContext('2d');
+  ctx.clearRect(0,0,1672,941);
+  const u=1-(1-p)**2, x=943-68*u-24*Math.sin(Math.PI*u), y=517-103*u;
+  const r=67*(1-u)+8*u;
+  ctx.fillStyle='rgba(56,58,14,.32)';
+  ctx.beginPath();ctx.ellipse(x,y,r*.92,r*.17,0,0,7);ctx.fill();
+  windBall(ctx,x,y-r,r,-2.8*u-2.2*u*u);
+}
+
+function finishConversation() {
+  const c=root.querySelector('.hero-shell canvas');if(c)delete c.dataset.talking;
+  clearDialogue();
+  phase='derwisch-leaving';
+  say('','','');
+  const figure=$('#derwisch-figure'), film=yarnCanvas();
+  
+  const start=performance.now();
+  function frame(now){
+    if (!film.isConnected || phase!=='derwisch-leaving') return;
+    const ms=motionReduced() || !figure ? 3800 : now-start;
+    if(ms<1300){
+      const t=ms/1300, u=t*t*(3-2*t);
+      const x=1103-160*u, y=476-26*u-76*Math.sin(Math.PI*u);
+      const r=98-31*u;
+      const ctx=film.getContext('2d');
+      ctx.clearRect(0,0,1672,941);
+      // The coils rise from the hem, enclosing the face last.
+      figure.style.left=(100*x/1672)+'%';
+      figure.style.bottom=(100*(1-y/941)-27.5)+'%';
+      const scale=1-.57*u, spin=Math.cos(4*Math.PI*u);
+      figure.style.transform='translateX(-50%) scale('+(scale*(.78+.22*spin))+','+scale+') rotate('+(12*Math.sin(4*Math.PI*u))+'deg)';
+      const edge=(1-u)*72+r*(1-2*Math.min(1,u*1.25));
+      figure.style.clipPath='inset(0 0 '+(u>.82?100:Math.max(0,48-(edge+22)*100/(518*scale)))+'% 0)';
+      windBall(ctx,x,y+(1-u)*72,r,Math.PI*4*u,Math.min(1,u*1.25),t<.68?0:Math.max(0,Math.sin((t-.68)*Math.PI/.28)));
+    } else {
+      figure?.remove();
+      rollFrame(film,Math.min(1,(ms-1300)/2000));
+    }
+    if(ms<3800) departureFrame=requestAnimationFrame(frame);
+    else showFork();
+  }
+  frame(start);
+}
+
+const destinations = {
+  brunnen: {
+    image: '@@16.webp@@',
+    name: 'Zum Brunnen',
+    walking: 'Das kleine Würstchen folgt dem linken Weg.',
+    story: 'Das kleine Würstchen steht vor einem alten Brunnen. An einem Seil hängt ein Eimer.',
+    bubble: 'Was ist wohl im Brunnen?',
+    route: [[49, 29], [39, 34], [30, 41], [23, 45]],
+    arrival: [34, 7],
+    direction: -1
+  },
+  wiese: {
+    image: '@@17.webp@@',
+    name: 'Zur Blumenwiese',
+    walking: 'Das kleine Würstchen folgt dem rechten Weg.',
+    story: 'Das kleine Würstchen kommt auf eine Wiese. Dort wachsen viele bunte Blumen.',
+    bubble: 'Was entdecke ich hier wohl?',
+    route: [[49, 29], [60, 34], [72, 41], [82, 46.4]],
+    arrival: [21, 7],
+    direction: 1
+  }
+};
+
+function showFork() {checkpoint={step:'fork'};
+  const returning = phase === 'destination';
+  phase = 'fork';
+  if (returning) {
+    const returningHero=root.querySelector('.hero-shell');
+    returningHero.style.visibility='';returningHero.style.opacity='';
+    returningHero.getAnimations().forEach(x=>x.cancel());
+    landscape.innerHTML = img('garden','layer');
+    rollFrame(yarnCanvas(),1);
+    const canvas = root.querySelector('.hero-shell canvas');
+    canvas.parentElement.style.left = '49%';
+    walker.away(canvas, undefined, {cycles: 0});
+  } else {
+    $('#derwisch-figure')?.remove();
+  }
+  say(seedQuest&&!visits.get(destinations.wiese)?.hasSeed?'Das kleine Würstchen sucht den Leuchtsamen im Park.':'Links ist ein Brunnen. Rechts liegt die Blumenwiese.','Wohin soll das kleine Würstchen gehen?');
+  $('#actions').innerHTML = '<div class="branch-actions">'+
+    Object.entries(destinations).map(([id, path]) =>
+      `<button class="action" data-path="${id}">${path.name}</button>`
+    ).join('')+'</div>';
+  confirmStory();
+}
+
+function takePath(destination) {
+  phase = 'walking-path';
+  say(destination.walking,'Wohin führt der Weg?');
+  const canvas = root.querySelector('.hero-shell canvas');
+  const route = destination.route;
+  const from = route[0][0];
+  const to = route.at(-1)[0];
+
+  walker.away(canvas, () => {
+    if (phase !== 'walking-path') return;
+    walker.move(canvas, from, to, {
+      groundAt(figure, position) {
+        const segment = route.findIndex(([x], index) =>
+          index > 0 && (destination.direction < 0 ? position >= x : position <= x));
+        const end = segment > 0 ? segment : route.length - 1;
+        const [x0, bottom0] = route[end - 1];
+        const [x1, bottom1] = route[end];
+        const blend = (position - x0) / (x1 - x0);
+        figure.style.bottom = bottom0 + (bottom1 - bottom0) * blend + '%';
+      },
+      async onArrival() {
+        await weiter();if (phase !== 'walking-path') return;
+        phase = 'destination';
+        releaseDialogueSpace();
+        landscape.innerHTML = `<img src="${destination.image}" class="layer" alt="" draggable="false">`;
+        const [x, bottom] = destination.arrival;
+        canvas.parentElement.style.bottom = bottom + '%';
+        canvas.parentElement.style.height = '35%';
+        walker.move(canvas, x, x, {direction: destination.direction});
+        encounter(destination);
+      }
+    });
+  }, {startBottom: 24, endBottom: route[0][1], startHeight: 28, endHeight: 24, cycles: 1});
+}
+
+function render(){if(phase==='key'||phase==='door')checkpoint={step:phase};
+if(phase === 'garden'){
+  setupTalk();prepareDialogueSpace();
+  landscape.innerHTML = img('garden','layer') + keyBadge();
+  say('Das kleine Würstchen geht durch die Tür. Dahinter liegt ein großer Park. Der Weg teilt sich.','Was gibt es hier wohl zu entdecken?');
+  placeHero(true, async () => {
+    await weiter();if (phase !== 'garden') return;
+    say(wonderText,'','','Weiter');
+  });
+  return;
+}
+
+landscape.innerHTML=img('garden','layer')+img('wall','layer')+doors()+((phase==='intro'||phase==='key')?chests():'')+(chosen?keyBadge(phase==='key'): '');
+if(phase==='intro')placeHero();
+if(phase==='intro')say('Das kleine Würstchen macht einen Spaziergang. Plötzlich steht es vor einer hohen Gartenmauer. In der Mauer sind drei bunte Türen. Davor stehen drei kleine Kisten.','Was wohl in den Kisten ist?','Tippe auf eine Kiste.');
+if(phase==='key')say('In der Kiste liegt ein Schlüssel. An ihm hängt ein kleines Schild.','Was steht auf dem Schild?','','Weiter');
+if(phase==='door')say('Das kleine Würstchen schaut sich die drei Türen an.','Welche Tür öffnet mein Schlüssel?','Tippe auf eine Tür.');if(phase==='door'||phase==='intro')confirmStory();
+if(phase==='opened')say('Die '+adj[chosen]+' Tür öffnet sich!','Was ist wohl dahinter?','Gut gemacht!','Weiter');}
+// Fortschritt je Ort bis zum Neustart
+const caveImage='@@18.png@@';
+// Gestaltung: handelnde Figuren aus gehäkelter Wolle, Landschaft aus Filz.
+const batScene='@@19.png@@';
+const riverBackground='@@20.png@@';let seedQuest=false;
+const seedArt='@@21.png@@';
+const visits = new Map();
+const shaft=new Image();shaft.src='@@22.png@@';
+function encounter(place) {checkpoint={step:'visit',place:place===destinations.brunnen?'brunnen':'wiese'};
+  const well = place === destinations.brunnen;
+  if (!visits.has(place)) visits.set(place,{step:0,pairs:[],open:[],deck:['Blume','🌼','Blatt','🍃','Stein','🪨'].map((v,i)=>({v,p:i>>1})).sort(()=>gameRandom()-.5)});
+  const state=visits.get(place);
+  const words=[['der','Eimer'],['die','Kurbel'],['das','Seil'],['die','Ranke']];
+  const done=()=>well?state.step===words.length:state.pairs.length===3;
+  const task=()=>well&&done()?'Jemand ruft um Hilfe.':done()?'Du hast alle drei gefunden!':well?'Welcher Artikel passt zu „'+words[state.step][1]+'“?':'Finde zu jedem Wort das passende Bild.';
+  const actions=$('#actions');
+  const ball=document.createElement('button');
+  ball.className='thread';
+  ball.setAttribute('aria-label','Buntes Wollknäuel – Flitzi fragen');
+  ball.style.left=well?'14%':'72%';
+  ball.style.top=well?'54%':'79%';
+  const wool=document.createElement('canvas');
+  wool.width=wool.height=216;
+  windBall(wool.getContext('2d'),108,108,100,.3);
+  ball.append(wool);
+  const spirit=new Image();
+  spirit.src=derwischConversationPoses[1].src;
+  spirit.className='derwisch-layer friend';
+  spirit.alt='Flitzi';
+  spirit.hidden=true;
+  landscape.append(ball,spirit);
+  
+  function button(label,fn,style='choice',parent=actions){
+    const b=document.createElement('button');
+    b.className=style;b.textContent=wholeWords(label);b.onclick=fn;parent.append(b);return b;
+  }
+  const scene=landscape.querySelector('img.layer');
+  const meanings=['Mit dem Eimer holst du Wasser aus dem Brunnen.','Wenn du die Kurbel drehst, zieht sie den Eimer nach oben.','Ein Seil ist eine sehr dicke Schnur.','Eine Ranke ist ein Teil einer Pflanze, der sich um etwas windet.'];
+  const film=well?yarnCanvas():null;
+  if(well){
+    film.style.pointerEvents='none';film.style.zIndex='4';
+    scene.addEventListener('load',()=>paint(state.lift||0),{once:true});
+  }
+  function paint(p){
+    state.lift=p;
+    const c=film.getContext('2d');
+    c.save();c.clearRect(0,0,1672,941);c.scale(1672/660,941/371);
+    function stroke(path,w,color){
+      c.strokeStyle=color;c.lineWidth=w;c.lineCap='round';c.stroke(new Path2D(path));
+    }
+    if(p&&scene.naturalWidth){
+      
+      c.save();c.translate(0,-12*p);
+      c.clip(new Path2D('M136 167 Q157 160 178 167 L173 199 H141 Z'));
+      c.drawImage(scene,0,0,660,371);c.restore();
+    }
+    if(!state.crank){
+      const patch=document.createElement('canvas');patch.width=240;patch.height=180;
+      const f=patch.getContext('2d');f.scale(4,4);f.translate(10,34);
+      let seed=365;
+      function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+      function felt(x,y,angle,length,r,tones){
+        f.save();f.translate(x,y);f.rotate(angle);
+        f.beginPath();f.roundRect(-r,-r,length+2*r,2*r,r);
+        const g=f.createLinearGradient(0,-r,0,r);
+        tones.forEach((v,i)=>g.addColorStop(i/3,v));
+        f.fillStyle=g;f.shadowColor='#321710ba';f.shadowBlur=9;f.shadowOffsetY=6;f.fill();f.shadowColor='transparent';
+        f.clip();
+        for(let i=0;i<1200;i++){
+          const a=rnd()*(length+2*r)-r,b=(2*rnd()-1)*r;
+          f.strokeStyle=rnd()<.48?'#fff1c460':'#41190653';f.lineWidth=.25+rnd()*.23;
+          f.beginPath();f.moveTo(a,b);f.lineTo(a+2*rnd()-1,b+2*rnd()-1);f.stroke();
+        }
+        f.lineCap='round';f.setLineDash([1.5,1.35]);f.strokeStyle='#ffe2a6';f.lineWidth=.72;
+        f.beginPath();f.moveTo(-1,-r*.48);f.lineTo(length+1,-r*.48);f.stroke();
+        f.restore();
+      }
+      const ochre=['#8c471b','#df9142','#b56723','#69351b'];
+      felt(0,0,-.66,25,5,ochre);
+      felt(0,0,0,1,6.4,ochre);
+      felt(20,-15,0,16,6.3,['#913923','#ff9860','#ce4f32','#7c2821']);
+      state.crank=patch;
+    }
+    c.save();c.translate(220,140);c.rotate(.24+p*4*Math.PI);c.drawImage(state.crank,-10,-34,60,45);c.restore();
+    if(state.step>0)stroke('M137 '+(170-12*p)+' q20 6 39 0',4,'#ffb325');
+    if(p>0){
+      const v=Math.min(1,p*1.4);
+      c.save();c.translate(158,167-12*p);c.scale(v,v);
+      const path='M0 0 C18 -24 28 7 42 13 S84 9 94 -20 S139 -35 134 -8 Q123 8 116 -9';
+      if(!state.felt){
+        const fabric=document.createElement('canvas');
+        fabric.width=480;fabric.height=240;
+        const f=fabric.getContext('2d');f.scale(3,3);f.translate(8,50);
+        let seed=176;
+        const random=()=>((seed=seed*16807%2147483647)/2147483647);
+        function felt(shape,width,colors){
+          f.save();
+          f.lineCap='round';f.lineJoin='round';
+          f.shadowColor='#38220caa';f.shadowBlur=6;f.shadowOffsetY=5;
+          for(let k=0;k<3;k++){
+            f.strokeStyle=f.fillStyle=colors[k];
+            f.lineWidth=width?width-k*1.35:1;
+            if(width)f.stroke(shape);else f.fill(shape);
+            f.shadowColor='transparent';f.translate(0,-.55);
+          }
+          if(!width)f.clip(shape);
+          const length=width?guide.getTotalLength():0;
+          for(let k=0;k<(width?5400:550);k++){
+            const point=width?guide.getPointAtLength(length*random()):null;
+            let x=width?point.x:random()*26,y=width?point.y:random()*20-10;
+            const angle=random()*6.28,dist=random()*4.1;
+            if(width){x+=dist*Math.cos(angle);y+=dist*Math.sin(angle)}
+            f.beginPath();f.moveTo(x,y);f.lineTo(x+random()*3-1.5,y+random()*3-1.5);
+            f.strokeStyle=random()<.52?'#fff9b54d':'#173e1640';f.lineWidth=.2+random()*.42;f.stroke();
+          }
+          f.setLineDash([2.1,2.1]);f.strokeStyle='#e7e5a5';f.lineWidth=.8;
+          f.stroke(width?shape:new Path2D('M2 0 Q11 -2 22 0'));f.restore();
+        }
+        const guide=document.createElementNS('http://www.w3.org/2000/svg','path');
+        guide.setAttribute('d',path);
+        felt(new Path2D(path),9,['#234721','#466427','#639035']);
+        for(const [x,y,a] of [[30,6,-1],[55,14,.8],[82,1,-2],[98,-25,-1],[125,-26,-.5]]){
+          f.save();f.translate(x,y);f.rotate(a);
+          felt(new Path2D('M0 0 Q7 -16 25 0 Q13 16 0 0'),0,['#324b1b','#62832b',x%2?'#99bb3c':'#76a42c']);
+          f.restore();
+        }
+        state.felt=fabric;
+      }
+      c.drawImage(state.felt,-8,-50,160,80);
+      c.restore();
+    }
+    c.restore();
+  }
+  function lift(){
+    ball.disabled=true;
+    say('Die Kurbel dreht sich. Der Eimer kommt nach oben.','');
+    const start=performance.now();
+    function frame(now){
+      if(!film.isConnected)return;
+      const t=motionReduced()?1:Math.min(1,Math.max(0,(now-start)/3000));
+      paint(t*t*(3-2*t));
+      if(t<1)return requestAnimationFrame(frame);
+      state.raised=true;speak('hero','Was hängt denn da am Eimer?');weiter().then(()=>{ball.disabled=false;board()});
+    }
+    requestAnimationFrame(frame);
+  }
+  const hero=root.querySelector('.hero-shell');
+  function approach(){
+    say('Das kleine Würstchen wundert sich und geht näher an den Brunnen heran.','Woher kommt die Stimme?');
+    const actor=hero.querySelector('canvas');
+    walker.move(actor,34,16.3,{
+      groundAt:(el,x)=>el.style.bottom=(7+(34-x)*.74)+'%',
+      onArrival:async()=>{
+        if(!film.isConnected)return;
+        await weiter();await walker.move(actor,16.3,16.3,{direction:1});
+        if(!film.isConnected)return;
+        hero.style.transformOrigin='50% 95%';
+        say('Das kleine Würstchen hüpft auf den Brunnenrand.','');
+        if(!motionReduced()){
+          const frames=[];
+          for(let n=0;n<=36;n++){
+            const t=n/36,h=35-6*t;
+            frames.push({bottom:(20.1+23.5*t+4*10*t*(1-t))+'%',height:h+'%',left:(16.3+1.6*Math.sin(Math.PI*t))+'%',offset:t});
+          }
+          try{
+            await hero.animate([{scale:'1'},{scale:'1.06 .88'}],{duration:170,easing:'ease-in'}).finished;
+            await hero.animate(frames,{duration:650}).finished;
+          }catch{return}
+        }
+        if(!film.isConnected)return;
+        hero.style.bottom='43.6%';hero.style.height='29%';
+        if(!motionReduced())hero.animate([{scale:'1.05 .89',rotate:'0deg'},{scale:'1',rotate:'0deg',offset:.27},{scale:'1',rotate:'10deg'}],{duration:660,fill:'forwards'});
+        await weiter();say('Das kleine Würstchen schaut in den Brunnen hinein.','');
+        button('Weiter',()=>{
+          inside(false);
+          say('Noch einmal hört das kleine Würstchen die Stimme.','Hilfe!');
+          button('Weiter',()=>{
+            inside(true);
+            say('Da entdeckt das kleine Würstchen eine Leiter, die in den Brunnen hinabführt.','');
+            button('Weiter',()=>{state.discovered=true;decide()},'action');
+          },'action');
+        },'action');
+      }
+    });
+  }
+  function inside(ladder){
+    hero.style.opacity='0';
+    film.style.zIndex='7';
+    const c=film.getContext('2d');
+    const renderView=()=>{
+      if(!film.isConnected||hero.style.opacity!=='0')return;
+      if(ladder)c.drawImage(shaft,0,0,1672,941);
+      else c.drawImage(shaft,386,6,900,506,0,0,1672,941);
+    };
+    if(shaft.naturalWidth)renderView();else shaft.onload=renderView;
+    if(!motionReduced())film.animate([{transform:ladder?'scale(1.09)':'scale(1.02)'},{transform:'scale(1)'}],{duration:500});
+  }
+  function outside(){hero.style.opacity='';film.style.zIndex='4';
+    hero.getAnimations().forEach(x=>x.cancel());
+    Object.assign(hero.style,{visibility:'',left:'16.3%',bottom:'43.6%',height:'29%'});
+    paint(1);
+  }
+  function decide(){
+    outside();state.route='';
+    say('Die Leiter führt hinunter. Die Ranke wächst zum Rankengarten.rewindtest.','Wohin soll ich gehen?');
+    const paths=document.createElement('div');paths.className='paths';actions.append(paths);
+    button('Ich steige in den Brunnen.',()=>result('down'),'action',paths);
+    button('Ich gehe in den Rankengarten.rewindtest.',()=>result('garden'),'action',paths);
+    button('Noch einmal hineinschauen',()=>{inside(true);say('Die Leiter führt tief in den Brunnen hinab.','');button('Weiter',decide,'action')});
+    button('Zur Weggabelung',showFork);confirmStory();
+  }
+  function descend(){
+    const person=hero.querySelector('canvas');
+    const box=new Image();
+    box.src=A.closed;box.alt='Schatztruhe';
+    box.style.cssText='position:absolute;width:23%;left:62%;bottom:11%;z-index:3;filter:drop-shadow(0 4px 3px #20112a66)';
+    const bg=new Image();bg.src=caveImage;bg.alt='Eine Höhle mit einem Wasserfall und glitzernden Steinen';bg.className='layer';
+    const progress=state.cave??={n:0};
+    const puzzles=[
+      ['Hier fällt Wasser über einen Felsen in den See.','Wasser','Fall',['Rad','Fall','Glas'],'Schau hinter die Truhe. Was macht das Wasser am Felsen?'],
+      ['Ich bin ein Stein und glitzere wie ein Schatz.','Edel','Stein',['Mut','Stein','Mann'],'Sieh dir die glitzernden Spitzen am Ufer an.'],
+      ['Ich habe einen Deckel und bewahre Schätze auf.','Schatz','Truhe',['Karte','Suche','Truhe'],'Was steht direkt vor mir auf dem Boden?']
+    ];
+    function exitCave(){
+      box.remove();bg.remove();ball.hidden=spirit.hidden=true;
+      hero.style.height='35%';walker.move(person,16.3,16.3,{direction:1});decide();
+    }
+    function back(){button('Zurück zum Brunnenrand',exitCave)}
+    function clue(){
+      spirit.hidden=true;ball.hidden=false;ball.disabled=false;
+      const [riddle,first,last,choices]=puzzles[progress.n];
+      say('Löse das Rätsel! '+riddle,first+' + …','Welches Wort passt dazu?','',null);
+      const grid=document.createElement('div');grid.className='wordgrid';actions.append(grid);
+      if(!progress.order){
+        progress.order=choices.slice();
+        for(let i=2;i>0;i--){const j=Math.floor(gameRandom()*(i+1));[progress.order[i],progress.order[j]]=[progress.order[j],progress.order[i]]}
+      }
+      for(const part of progress.order)button(part,()=>{
+        const joined=first+part.toLowerCase();
+        if(part!==last){
+          $('#feedback').textContent='„'+joined+'“? Lies das Rätsel noch einmal.';
+          return;
+        }
+        ball.hidden=true;
+        say(first+' + '+part+' = '+joined,'Das passt!','');
+        const [left,top]=[[59,43],[75,41],[73,76]][progress.n];
+        const star=document.createElement('div');
+        if(progress.n===1){
+          star.className='amethyst';
+          star.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:5;mix-blend-mode:screen';
+          star.setAttribute('aria-hidden','true');
+          star.innerHTML='<svg viewBox="0 0 1672 941" width="100%" height="100%" preserveAspectRatio="none"><defs><radialGradient id="lilac"><stop stop-color="#d887ff" stop-opacity=".85"/><stop offset="1" stop-color="#8500ff" stop-opacity="0"/></radialGradient></defs><ellipse cx="1260" cy="413" rx="97" ry="115" fill="url(#lilac)"/><g fill="#e1adff" opacity=".65"><path d="M1255 355 L1227 395 1244 399Z"/><path d="M1255 355 L1272 396 1289 386Z"/><path d="M1244 399 L1272 396 1257 483Z"/></g></svg>';
+          const svg=star.firstChild;
+          if(!motionReduced())svg.querySelector('g').animate([{opacity:.06},{opacity:.95},{opacity:.15}],{duration:1700,iterations:Infinity});
+          for(const [x,y,size,delay] of [[1255,355,41,0],[1272,396,28,410],[1233,421,21,790],[1261,453,19,1160]]){
+            const glint=document.createElementNS(svg.namespaceURI,'path');
+            glint.setAttribute('d','M0 -1 Q.06 -.09 .82 0 Q.06 .09 0 1 Q-.06 .09 -.82 0 Q-.06 -.09 0 -1');
+            glint.setAttribute('fill','white');
+            glint.style.filter='drop-shadow(0 0 6px white)';
+            svg.append(glint);
+            const pose=k=>'translate('+x+'px,'+y+'px) scale('+(size*k)+')';
+            glint.style.transform=pose(.68);
+            if(!motionReduced())glint.animate([{opacity:0,transform:pose(.1)},{offset:.21,opacity:1,transform:pose(1)},{offset:.56,opacity:0,transform:pose(.1)},{opacity:0,transform:pose(.1)}],{delay,duration:1850,iterations:Infinity,fill:'backwards'});
+          }
+          landscape.append(star);
+        }else{
+        star.style.cssText='position:absolute;z-index:5;pointer-events:none;left:'+left+'%;top:'+top+'%;color:#fffddd;font-size:clamp(28px,6vw,80px);text-shadow:0 0 12px gold;transform:translate(-50%,-50%)';
+        star.textContent='✦';landscape.append(star);
+        if(!motionReduced())star.animate([{opacity:0,scale:.4},{opacity:1,scale:1.2},{opacity:.75,scale:.8}],{duration:900});
+        }
+        progress.n++;progress.order=null;
+        button(progress.n===3?'Truhe öffnen':'Nächstes Rätsel',()=>{star.remove();if(progress.n===3)openBox();else clue()},'action');
+      },'choice',grid);
+      button('Flitzi fragen',help,'action');back();
+    }
+    function help(){
+      ball.hidden=true;spirit.dataset.leaving='';spirit.hidden=false;
+      say('','Was möchtest du wissen?','','','derwisch');
+      for(const [q,a] of [['Was soll ich machen?','Setze die Wörter zusammen und prüfe, welches zum Rätsel passt.'],['Gibst du mir einen Tipp?',puzzles[progress.n][4]],['Hast du auch „Hilfe!“ gehört?','Ja, das kam von dort hinten!']]){
+        button(q,()=>question(q,()=>{say('',a,'','','derwisch');button('Weiter zum Rätsel',clue,'action');button('Weitere Fragen',help)}),'choice question');
+      }
+      button('Danke, ich versuche es noch mal.',clue);
+    }
+    function pinkYarn(ctx,d){
+      const curve=document.createElementNS('http://www.w3.org/2000/svg','path');
+      curve.setAttribute('d',d);
+      const length=curve.getTotalLength(),line=new Path2D(d);
+      ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.shadowColor='#33061f88';ctx.shadowBlur=6;ctx.shadowOffsetY=5;
+      for(const [w,col] of [[22,'#841341'],[20,'#c02464'],[16,'#ea367e'],[11,'#ff709f']]){
+        ctx.lineWidth=w;ctx.strokeStyle=col;ctx.stroke(line);ctx.shadowColor='transparent'
+      }
+      let seed=876;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+      const points=[];
+      for(let i=0;i<length+2;i+=2){
+        const p=curve.getPointAtLength(i),q=curve.getPointAtLength(i+1);
+        const dx=q.x-p.x,dy=q.y-p.y,m=Math.hypot(dx,dy)||1;
+        points.push([p.x,p.y,dx/m,dy/m])
+      }
+      for(const [shade,offset,width] of [['#8e124ecc',0,3.8],['#df2777',3,4],['#ff97bb',5,3],['#ffe2e6bb',6,1]]){
+        ctx.beginPath();ctx.strokeStyle=shade;ctx.lineWidth=width;
+        for(let i=0;i<points.length;i++){
+          const [x,y,tx,ty]=points[i];
+          const v=((2*i+offset)%16)/16;
+          const n=9*Math.cos(v*Math.PI)+rand()*.65;
+          const px=x-ty*n,py=y+tx*n;
+          if(!i||v<.125)ctx.moveTo(px,py);else ctx.lineTo(px,py)
+        }ctx.stroke()
+      }
+      for(const col of ['#ffccde99','#9f164966','#fff2ef77']){
+        ctx.strokeStyle=col;ctx.lineWidth=.85;ctx.beginPath();
+        for(const [x,y,tx,ty] of points){
+          const n=(rand()-.5)*23,k=rand()*7+3,b=n+(rand()-.6)*9;
+          ctx.moveTo(x-ty*n,y+tx*n);ctx.quadraticCurveTo(x+tx*k*.4-ty*b,y+ty*k*.4+tx*b,x+tx*k-ty*n,y+ty*k+tx*n)
+        }ctx.stroke()
+      }
+      ctx.restore()
+    }
+    function followYarn(thread){
+      const next=new Image();next.src=batScene;next.className='layer';next.alt='Eine Fledermaus hängt mit einem rosa Schal kopfüber an einer Wurzel.';
+      say('Das kleine Würstchen folgt dem rosa Faden weiter in die Höhle hinein.','');
+      walker.move(person,35,94,{groundAt:(el,x)=>{
+        const u=Math.min(1,Math.max(0,(x-35)/24));
+        el.style.bottom=(14-11*u*u*(3-2*u))+'%';
+        el.style.height=(38+2*u)+'%';
+      },onArrival:async()=>{
+        await weiter();await next.decode();if(!thread.isConnected)return;root.classList.add("batroom");
+        thread.remove();box.remove();bg.remove();next.style.zIndex='2';landscape.append(next);
+        if(!motionReduced())next.animate([{opacity:0},{opacity:1}],{duration:500});
+        const stage=document.createElement('div');stage.style.cssText='position:absolute;inset:0;z-index:4';landscape.append(stage);
+        const rope=document.createElement('canvas');rope.width=1672;rope.height=941;rope.className='layer';const home=hero.parentNode;
+        stage.append(hero,rope);hero.style.zIndex='auto';rope.style.zIndex='auto';
+        Object.assign(hero.style,{bottom:'19%',height:'37%',opacity:'1',transformOrigin:'50% 95%'});
+        
+        const c=rope.getContext('2d');
+        const rocks=[[790,795,100,65,'#71b8ed','blauen'],[1060,800,78,50,'#f8cb57','gelben'],[1350,789,116,76,'#83ba48','grünen']];
+        const clues=[
+          ['Löse die Schlinge um den Stein links vom gelben Stein.','Die Schlinge ist eine Schlaufe aus Wolle. Schau links vom gelben Stein.'],
+          ['Löse die Schlinge um den kleinsten Stein.','Vergleiche die Größe der drei Steine.'],
+          ['Löse die Schlinge um den Stein ganz rechts.','Schau nach dem grünen Stein.']];
+        if(!progress.orderRocks){
+          const a=[0,1,2];
+          for(let i=2;i;i--){const j=Math.floor(gameRandom()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+          progress.orderRocks=a;saveGame()
+        }
+        const steps=progress.orderRocks.map(i=>[i,...clues[i]]);
+        let n=progress.loops||0;
+        const loose=i=>steps.slice(0,n).some(s=>s[0]===i);
+        const targets=rocks.map(([x,y,r,h,col,name],i)=>{
+          const b=button('',()=>choose(i),'stone',stage);
+          b.setAttribute('aria-label','Schlinge am '+name+' Stein lösen');
+          b.style.cssText='position:absolute;background:transparent;padding:0;left:'+100*x/1672+'%;top:'+100*y/941+'%;transform:translate(-50%,-50%);width:'+100*(2*r+24)/1672+'%;height:'+100*(2*h+48)/941+'%;min-width:44px;border-radius:45%;box-shadow:none';
+          return b;
+        });
+        function draw(tension=0,reel=0){
+          c.clearRect(0,0,1672,941);c.lineCap='round';
+          function wool(d){pinkYarn(c,d)}
+          c.save();c.translate(1350,406);c.scale(1-reel,1-reel);c.translate(-1350,-406);
+          if(reel<1){
+            const x=800+81*tension,y=751-78*tension;
+            wool('M1350 406 Q'+(1610-77*tension)+' 520 1470 755 Q1440 820 1300 790 C1190 790 970 '+(y-55)+' '+x+' '+y+' Q810 790 770 789 Q660 874 '+(n?'680 835':'0 805'));
+          }
+          c.restore();
+          let seed=5;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+          rocks.forEach(([x,y,r,h,col],i)=>{
+            c.save();c.translate(x,y);
+            c.beginPath();c.ellipse(0,0,r,h,0,0,Math.PI*2);
+            const g=c.createRadialGradient(-r*.31,-h*.64,2,0,0,r);g.addColorStop(0,'#fff7dd');g.addColorStop(.33,col);g.addColorStop(.94,'#352844');
+            c.fillStyle=g;c.shadowColor='#38221f99';c.shadowBlur=14;c.shadowOffsetY=9;c.fill();c.shadowColor='transparent';
+            c.save();c.clip();c.lineWidth=1.6;
+            for(let j=0;j<3200;j++){
+              const a=rand()*2*r-r,b=rand()*2*h-h;c.strokeStyle=rand()<.5?'#fffbd83d':'#2f222439';
+              c.beginPath();c.moveTo(a,b);c.lineTo(a+rand()*9-4,b+rand()*9-4);c.stroke();
+            }c.restore();
+            if(!loose(i))wool('M'+(-r)+' -6 C'+(-r)+' '+(h*1.12)+' '+r+' '+(h*1.12)+' '+r+' -6');
+            c.restore();
+          });
+        }
+        function lock(){targets.forEach(b=>b.hidden=true);ball.hidden=true;spirit.hidden=true}
+        function leaveBat(){root.classList.remove("batroom");home.append(hero);hero.style.zIndex='';hero.style.bottom='14%';stage.remove();next.remove();lock();exitCave()}
+        function dialogue(lines,end){
+          lock();
+          if(lines[0][1]==='Oh, Entschuldigung!')draw();const [who,words]=lines[0];say('',words,'','',who);
+          button('Weiter',lines.length===1?end:()=>dialogue(lines.slice(1),end),'action');
+        }
+        async function river(){actions.replaceChildren();
+          const art=new Image(),pieces=new Image();
+          art.src=riverBackground;
+          pieces.src=magic.bat;
+          await Promise.all([art.decode(),pieces.decode()]);if(!stage.isConnected)return;
+          lock();root.classList.remove('batroom');root.classList.add('river');
+          home.append(hero);hero.style.zIndex='5';hero.style.height='30%';hero.style.bottom='15%';hero.style.left='16%';
+          stage.replaceChildren(rope);stage.style.overflow='hidden';next.style.visibility='hidden';
+          const layer=(z)=>{const a=document.createElement('canvas');a.className='layer';a.width=1672;a.height=941;a.style.zIndex=z;stage.append(a);return a.getContext('2d')};
+          const water=layer(1),bird=layer(2);
+          const poses=document.createElement('canvas');poses.width=1254;poses.height=555;
+          const stitch=poses.getContext('2d');stitch.drawImage(pieces,0,0);
+          for(const x of [322,930]){
+            stitch.save();stitch.translate(x,218);stitch.beginPath();stitch.ellipse(0,0,20,14,0,0,7);stitch.clip();
+            stitch.drawImage(pieces,x-22,176,44,28,-22,-14,44,28);stitch.restore();
+          }
+          function smile(x,y){
+            bird.save();bird.translate(x,y);bird.lineCap='round';
+            path(bird,'M-8 7 Q0 16 8 7','#361d25',2.4);
+            path(bird,'M-5 0 Q0 -3 5 0 Q3 6 0 6 Q-3 6 -5 0','#37202b');
+            oval(bird,-1,-.1,1.8,.85,'#d59d95');bird.restore()
+          }
+          root.dataset.bx=42;root.dataset.by=46;let open=0,bx=42,by=46,log=true,hit=false,fly=false,audio,mode='intro';
+          function path(g,d,color,line=0){
+            const p=new Path2D(d);if(line){g.strokeStyle=color;g.lineWidth=line;g.stroke(p)}else{g.fillStyle=color;g.fill(p)}
+          }
+          function oval(g,x,y,w,h,color){g.fillStyle=color;g.beginPath();g.ellipse(x,y,w,h,0,0,7);g.fill()}
+          c.drawImage(art,0,0,1672,941);
+          const mallet=document.createElement('canvas');mallet.width=245;mallet.height=88;
+          {
+            const m=mallet.getContext('2d');m.translate(60,44);m.lineCap='round';
+            const grad=m.createLinearGradient(0,-12,0,12);
+            ['#69402b','#ffcf81','#c58143','#69402b'].forEach((col,i)=>grad.addColorStop(i/3,col));
+            m.strokeStyle=grad;m.lineWidth=24;m.beginPath();m.moveTo(-44,0);m.lineTo(129,0);m.stroke();
+            const head=m.createRadialGradient(120,-13,1,132,0,34);
+            ['#ffda93','#ee8542','#a3402d','#612b29'].forEach((col,i)=>head.addColorStop(i/3,col));
+            oval(m,132,0,34,34,head);
+            let seed=97;const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+            for(let i=0;i<4700;i++){
+              const x=rnd()*227-56,y=rnd()*74-37;
+              if(Math.hypot(x-132,y)>34&&(x>112||Math.abs(y)>12))continue;
+              const a=rnd()*6.28;
+              m.strokeStyle=rnd()<.5?'#fff5ce4c':'#63213942';m.lineWidth=.6+rnd();
+              m.beginPath();m.moveTo(x,y);m.quadraticCurveTo(x+2,y-2,x+Math.cos(a)*6,y+Math.sin(a)*6);m.stroke()
+            }
+          }
+          function frame(now){
+            if(!stage.isConnected||!root.classList.contains('river'))return;
+            const t=motionReduced()?0:now/1000;
+            water.clearRect(0,0,1672,941);water.lineCap='round';
+            if(open){
+              const blink=t%3.8>3.64?3:33;
+              for(const x of [1260,1360]){
+                oval(water,x,415,36,blink,'#ffec93');oval(water,x-9,415,17,blink*.88,'#17121e');
+                if(blink>5)oval(water,x-16,404,6,6,'white');
+              }
+            }
+            if(open<1){
+              const w=540*(1-open);
+              water.save();water.globalAlpha=1-open**4;
+              water.drawImage(pieces,640,600,300,620,1040,155,w/2,436+4*Math.sin(t*5));
+              water.drawImage(pieces,940,600,300,620,1580-w/2,155,w/2,436+4*Math.sin(t*5));
+              water.restore();
+            }
+            if(log){
+              water.drawImage(pieces,0,687,632,480,286,611,368,280);
+              water.save();
+              if(mode==='play'){water.translate(313,694);water.rotate(hit?.14:-.48)}
+              else{
+                water.translate(110,863);water.rotate(-.16);
+                water.shadowColor='#27152cca';water.shadowOffsetY=6;water.shadowBlur=6;
+              }
+              water.drawImage(mallet,-60,-44);water.restore()
+            }
+            bird.clearRect(0,0,1672,941);
+            const raised=Math.cos(t*(fly?21:10))>=0;
+            bird.save();
+            if(parseFloat(hero.style.left)<bx){bird.translate(2*bx*16.72,0);bird.scale(-1,1)}
+            bird.drawImage(poses,raised?0:628,0,626,555,bx*16.72-(raised?189:175),by*9.41-146+(fly?0:8*Math.sin(t*4)),370,328);smile(bx*16.72+(raised?1.3:3.5),by*9.41+15+(fly?0:8*Math.sin(t*4)));
+            bird.restore();requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+          const wait=ms=>new Promise(r=>setTimeout(r,rewindRunning?Math.min(20,ms):ms));
+          const live=()=>stage.isConnected&&root.classList.contains('river');
+          async function tween(ms,fn){
+            await new Promise(done=>{let start;function step(now){
+              if(!live())return done();start??=now;const p=motionReduced()?1:Math.min(1,(now-start)/ms);
+              fn(p);if(p<1)requestAnimationFrame(step);else done()
+            }requestAnimationFrame(step)});
+          }
+          function line(who,words){
+            person.style.transformOrigin='50% 50%';
+            root.dataset.bx=bx;root.dataset.by=by;say('',words,'','',who)}
+          function talk(lines,end){
+            const [who,words]=lines[0];line(who,words);
+            button('Weiter',lines.length===1?end:()=>talk(lines.slice(1),end),'action')
+          }
+          function sound(){
+            try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch{}
+          }
+          function knock(){
+            if(!audio)return ()=>{};
+            const rate=audio.sampleRate,b=audio.createBuffer(1,rate,rate),out=b.getChannelData(0);
+            let low=0;
+            for(let i=0;i<rate;i++){
+              const t=i/rate;low=.73*low+.27*(Math.random()*2-1);
+              out[i]=low*(1.9*Math.exp(-85*t)+.29*Math.exp(-1.5*t))+
+               [176,307,512,869].reduce((v,f,j)=>v+Math.sin(6.283*f*t)*.26*Math.exp(-(1.65+j*9)*t),0);
+            }
+            const src=audio.createBufferSource(),gain=audio.createGain();src.buffer=b;src.connect(gain);gain.connect(audio.destination);src.start();
+            return ()=>gain.gain.setTargetAtTime(0,audio.currentTime,.018)
+          }
+          const pattern=[0,0,0,1,1];let seq=[],busy=false;
+          function dots(arr){return arr.map(v=>v?'lang':'kurz').join(' · ')}
+          async function listen(){
+            sound();busy=true;seq=[];mode='listen';hit=false;say('Hinter dem Wasserfall klopft es.','');
+            for(const v of pattern){
+              if(!live())return;const stop=knock();seq.push(v);
+              $('#feedback').textContent=dots(seq);await wait(v?710:165);stop();hit=false;await wait(250);
+            }
+            if(!live())return;busy=false;seq=[];
+            await weiter();if(!live())return;if(!heard){heard=true;talk([['hero','Dreimal kurz, zweimal lang …'],['bat','Das macht der schon den ganzen Tag.'],['hero','Wer denn?'],['bat','Wenn ich das wüsste!'],['hero','Vielleicht sollte ich mal antworten.']],discover)}
+            else if(solvedTools)play();else discover()
+          }
+          let heard=false,solvedTools=false;
+          function discover(){
+            mode='find';
+            let first='';
+            const items=[];
+            function remove(){items.forEach(el=>el.remove())}
+            function pick(thing){
+              if(first&&first!==thing){
+                remove();solvedTools=true;play();return
+              }
+              first=thing;
+              line('hero',thing==='wood'?'Womit könnte ich darauf klopfen?':'Worauf könnte ich damit klopfen?');
+              $('#feedback').textContent='Tippe den zweiten Gegenstand an.';
+              actionLinks()
+            }
+            function option(key,name,style){
+              const el=button('',()=>pick(key),'findItem',stage);
+              el.setAttribute('aria-label',name);el.style.cssText=style;items.push(el)
+            }
+            function actionLinks(){
+              button('Noch einmal lauschen',()=>{remove();listen()});
+              button('Tipp',()=>{$('#feedback').textContent=first==='wood'?'Schau mal auf den Boden links neben dem Baumstamm.':first==='stick'?'Was ist aus Holz und innen hohl?':'Suche links am Ufer nach zwei Dingen aus Holz.'})
+            }
+            option('wood','Hohler Baumstamm','left:18%;top:68%;width:20%;height:25%');
+            option('stick','Trommelschlägel','left:1%;bottom:0;width:17%;height:19%');
+            line('hero','Wie könnte ich das Klopfen nachmachen?');
+            $('#feedback').textContent='Tippe an, was du dafür brauchst.';
+            actionLinks()
+          }
+          function play(note=''){
+            mode='play';say('Klopfe auf den Baumstamm.','',note||'Halte für „lang“ gedrückt oder nutze die Tasten.');
+            const pad=button('',()=>{},'drum',stage);
+            pad.setAttribute('aria-label','Auf den Baumstamm klopfen');
+            let start,stop,timer,knockSnapshot;
+            function down(e){
+              if(start!=null||busy)return;e.preventDefault();knockSnapshot=rewindSnapshot();sound();start=performance.now();hit=true;stop=knock();
+              if(e.pointerId!=null)pad.setPointerCapture(e.pointerId);
+              timer=setTimeout(()=>{$('#feedback').textContent=dots([...seq,1])},300)
+            }
+            function up(e){
+              if(start==null)return;clearTimeout(timer);stop();hit=false;
+              const long=+(performance.now()-start>=300);start=null;if(e.type==='pointercancel')return;
+              rememberKnock(long,knockSnapshot);record(long)
+            }
+            function record(long){
+              seq.push(long);$('#feedback').textContent=dots(seq);
+              if(seq.length===5){
+                pad.remove();actions.replaceChildren();
+                if(seq.join()===pattern.join())reveal();
+                else{seq=[];say('Von drüben ertönt ein verwundertes …','Häää?','','','eyes');
+                  button('Noch einmal klopfen',()=>play(),'action');button('Noch einmal hören',listen);confirmStory()}
+              }
+            }
+            const options=document.createElement('div');options.style.cssText='display:flex;gap:10px;width:100%;justify-content:center';actions.append(options);
+            for(const [index,label] of ['Kurz','Lang'].entries())button(label,()=>{
+              if(start!=null||busy)return;
+              sound();hit=true;const stopSound=knock();setTimeout(stopSound,index?710:160);
+              clearTimeout(timer);timer=setTimeout(()=>hit=false,index?710:160);
+              record(index)
+            },'action',options);
+            pad.onpointerdown=down;pad.onpointerup=pad.onpointercancel=up;pad.oncontextmenu=e=>e.preventDefault();
+            pad.onkeydown=e=>{if([' ','Enter'].includes(e.key))down(e)};pad.onkeyup=e=>{if([' ','Enter'].includes(e.key))up(e)};
+            button('Noch einmal hören',()=>{if(start==null){pad.remove();listen()}});
+            button('Neu klopfen',()=>{if(start==null){seq=[];pad.remove();play()}});
+          }
+          async function reveal(){
+            say('Das Klopfen verstummt.','');await weiter();if(!live())return;
+            progress.river='bank';saveGame();log=false;say('Der Wasserfall öffnet sich wie ein Vorhang.','');
+            await tween(1500,p=>open=p*p*(3-2*p));if(!live())return;await weiter();
+            talk([['hero','Hallo?'],['eyes','Hast du vielleicht ein bisschen Licht dabei?'],['hero','Ich hab nicht mal eine Hosentasche.']],()=>{
+              say('Das kleine Würstchen geht bis ans Wasser.','');
+              walker.move(person,16,29,{onArrival:async()=>{
+                if(!live())return;
+                await tween(900,p=>{person.style.transform='rotate('+14*Math.sin(Math.PI*p)+'deg)';hero.style.left='29%'});
+                if(!live())return;person.style.transform='';await weiter();
+                talk([['hero','Ganz schön tief.'],['hero','Und mein Schlafanzug ist gerade erst trocken.'],['bat','Kann ich dir irgendwie helfen?']],()=>ask(0))
+              }})
+            })
+          }
+          const menus=[
+            [['Kannst du schwimmen?','Keine Ahnung.','Ich fliege meistens.'],['Weißt du, wer da drüben wohnt?','Nein.','Aber schnarchen kann er ganz ausgezeichnet.'],['Kannst du mich hinüberfliegen?','Na klar!','Du hast schließlich meinen Schal gerettet.']],
+            [['Warum brauchst du Licht?','Ich habe hier etwas verloren.','Und im Dunkeln finde ich es nicht wieder.'],['Kannst du die Kristalle zum Leuchten bringen?','Ich hab’s schon mit Kitzeln versucht.','Die glitzern nur.'],['Wo bekomme ich Licht her?','Vielleicht hilft uns ein Leuchtsamen.','Im Garten soll es noch einen geben.','Aber der ist schwer zu finden.']]
+          ];
+          const asked=[new Set(),new Set()];
+          function ask(k){
+            const who=k?'eyes':'bat';say(k?'Was fragt das kleine Würstchen die Stimme in der Höhle?':'Was fragt das kleine Würstchen die Fledermaus?','');
+            menus[k].forEach(([q,...answers],i)=>{
+              if(asked[k].has(i))return;
+              button(q,()=>{
+                asked[k].add(i);
+                const lines=[['hero',q],...answers.map(a=>[who,a])];
+                if(i===2&&!k)lines.push(['hero','Bin ich nicht zu schwer?'],['bat','Das finden wir gleich heraus.']);
+                talk(lines,i!==2?()=>ask(k):k?endRiver:cross)
+              })
+            })
+          }
+          function readFirst(text){
+            return new Promise(resolve=>{
+              say(text,'');
+              button('Weiter',()=>{say('','');resolve()},'action')
+            })
+          }
+          async function cross(){
+            person.style.scale='1';
+            await readFirst('Die Fledermaus packt das kleine Würstchen am Schlafanzug.');if(!live())return;
+            await tween(850,p=>{bx=42-16*p;by=46+8*p});if(!live())return;
+            fly=true;
+            const still=document.createElement('canvas');still.width=person.width;still.height=person.height;still.getContext('2d').drawImage(person,0,0);
+            const g=person.getContext('2d');
+            function pose(x,h,angle,tilt){
+              hero.style.left=x+'%';hero.style.bottom=15+h+4*(x-29)/44+'%';bx=x-3;by=54-h-4*(x-29)/44;
+              person.style.transformOrigin='40% 32%';person.style.transform='rotate('+angle+'deg)';
+              g.save();g.resetTransform();g.clearRect(0,0,232,480);g.drawImage(still,0,68,232,412,0,68,232,412);
+              g.translate(112,68);g.rotate(tilt);g.drawImage(still,0,0,232,68,-112,-68,232,68);g.restore()
+            }
+            await tween(1080,p=>pose(29,9*Math.sin(p*Math.PI),-12*Math.sin(p*Math.PI),0));
+            if(!live())return;
+            await tween(450,p=>{bx=26+16*p;by=54-10*p});
+            if(!live())return;
+            await new Promise(done=>talk([['hero','Ich glaube, ich hätte heute Morgen auf das zweite Brötchen verzichten sollen.'],['bat','Hol lieber tief Luft!']],done));
+            if(!live())return;
+            await readFirst('Die Fledermaus nimmt noch einmal Anlauf.');
+            if(!live())return;
+            await tween(450,p=>{bx=42-16*p;by=44+10*p});if(!live())return;
+            await tween(3500,p=>{
+              const a=p*p*(3-2*p),h=Math.sin(Math.PI*p);
+              pose(29+44*a,26*h,-18*h+6*Math.sin(p*6*Math.PI),-.3*Math.min(1,p*3))
+            });
+            if(!live())return;fly=false;person.style.transform='';
+            hero.style.filter='drop-shadow(0 3px 2px #34182d55)';
+            const shadow=document.createElement('div');shadow.style.cssText='position:absolute;left:69%;width:8%;bottom:18%;height:2.5%;border-radius:50%;background:#49221973;filter:blur(2px);z-index:1';stage.append(shadow);
+            
+            await tween(650,p=>{bx=70-32*p;by=50+18*p});if(!live())return;
+            progress.river='across';saveGame();
+            await readFirst('Beim zweiten Anlauf hat es geklappt.');if(!live())return;
+            talk([['eyes','Psst!'],['eyes','Und was ist mit dem Licht?']],()=>ask(1))
+          }
+          function endRiver(){
+            if(visits.get(destinations.wiese)?.hasSeed){
+              seedQuest=true;
+              talk([['hero','Moment mal!'],['hero','Den Leuchtsamen habe ich doch schon auf der Blumenwiese gefunden!'],['eyes','Hast du ihn dabei?'],['hero','Na klar!']],()=>{line('hero','Wo pflanze ich ihn am besten ein?');button('Flitzi fragen',()=>adventure(),'action')});return
+            }
+            walker.face(person,-1);
+            ball.hidden=false;ball.disabled=false;ball.style.left='16%';ball.style.top='80%';
+            const tried=new Set();
+            function choices(){
+              line('hero','Was könnte hilfreich sein?');
+              const ideas=[
+                ['Flitzi fragen, ob er ein Feuerzeug hat',[['hero','Flitzi, hast du ein Feuerzeug?'],['derwisch','Nein!'],['derwisch','Ich bin doch aus Wolle, soll ich mich verbrennen?']]],
+                ['Den Leuchtsamen aus dem Garten holen',[['hero','Ich hole den Leuchtsamen aus dem Garten!'],['derwisch','Genau!'],['derwisch','Daraus wächst eine Leuchtblume.'],['eyes','Dann kann ich endlich wieder suchen!']]],
+                ['Ein Feuer anzünden',[['hero','Ich könnte ein Feuer anzünden.'],['derwisch','Mit dem Holz da drüben?'],['derwisch','Das ist viel zu nass!']]]
+              ];
+              ideas.forEach(([label,lines],i)=>{
+                if(tried.has(i))return;
+                button(label,()=>{
+                  tried.add(i);
+                  talk(lines,i===1?()=>{
+                    seedQuest=true;
+                    talk([['hero','Auf in den Garten!'],['derwisch','Ich fliege schon mal vor!']],()=>{
+                      button('Zurück in den Garten',async()=>{
+                      const departureButton=actions.querySelector('button');if(departureButton)departureButton.disabled=true;
+                      if(!motionReduced()&&!spirit.hidden){
+                        const motion=spirit.animate([{translate:'0 0',opacity:1},{translate:'-45% -85%',opacity:1,offset:.55},{translate:'-70% -230%',opacity:0}],{duration:1000,easing:'ease-in',fill:'forwards'});
+                        try{await motion.finished}catch{}if(!live())return;spirit.hidden=true;motion.cancel()
+                      }
+                      spirit.hidden=true;person.style.scale='';await readFirst('Die Fledermaus trägt das kleine Würstchen zurück ans andere Ufer.');if(!live())return;
+                      hero.style.left='22%';hero.style.bottom='15%';bx=38;by=43;
+                      await readFirst('Das kleine Würstchen läuft zur Leiter und klettert hinauf.');if(!live())return;
+                      root.classList.remove('river');showFork()
+                      },'action');
+                    })
+                  }:choices)
+                },'choice question')
+              });
+            }
+            function summon(){
+              if(ball.hidden)return;
+              ball.hidden=true;ball.disabled=true;
+              person.style.transformOrigin='50% 50%';
+              Object.assign(spirit.style,{left:'15%',bottom:'12%',height:'43%',scale:'-1 1',transformOrigin:'0% 95%'});
+              spirit.src=derwischConversationPoses[1].src;spirit.hidden=false;
+              if(!motionReduced())spirit.animate([{opacity:0,translate:'0 25%'},{opacity:1,translate:'0 0'}],{duration:420});
+              talk([['derwisch','Du hast doch bestimmt wieder eine Frage.'],['hero','Geht das auch ohne Leuchtsamen?'],['derwisch','Was fällt dir denn ein?']],choices)
+            }
+            ball.onclick=summon;
+            line('hero','Ob Flitzi noch eine andere Möglichkeit weiß?');
+            button('Flitzi rufen',summon,'action')
+          }
+          if(progress.river){
+            open=1;log=false;const over=progress.river==='across';
+            hero.style.left=over?'73%':'29%';hero.style.bottom=over?'19%':'15%';
+            if(over){bx=38;by=68;return ask(1)}
+            return ask(0)
+          }
+          say('Hinter dem Wasserfall hört das kleine Würstchen ein Klopfen.','');
+          button('Lauschen',listen,'action');confirmStory();
+        }
+        function finished(){
+          draw(0,1);
+          dialogue([['bat','Danke, jetzt kann ich wieder fliegen!'],['hero','Hast du vorhin am Brunnen um Hilfe gerufen?'],['bat','Ich habe erst gerufen, als du über den Faden gestolpert bist.'],['hero','Aber wer hat dann vorher gerufen?'],['bat','Psst!']],()=>{
+            river();
+          });
+        }
+        function task(note='Tippe auf den passenden Stein.'){
+          lock();draw();say('',steps[n][1],note,'','bat');
+          targets.forEach((b,i)=>b.hidden=loose(i));ball.hidden=false;ball.disabled=false;
+          button('Flitzi fragen',hint,'action');button('Zurück zum Brunnenrand',leaveBat);
+        }
+        function hint(){
+          lock();spirit.hidden=false;
+          
+          say('',steps[n][2],'','','derwisch');button('Noch einmal lesen',()=>task(),'action');
+        }
+        function choose(i){
+          if(i!==steps[n][0])return task(steps[n][2]);
+          lock();progress.loops=++n;saveGame();draw();
+          if(n<3)return task();
+          say('Die letzte Schlinge löst sich. Die Fledermaus wickelt den Faden auf.','');
+          const start=performance.now();
+          function pull(now){
+            if(!stage.isConnected)return;
+            const t=motionReduced()?1:Math.max(0,Math.min(1,(now-start)/1200));draw(0,t);
+            if(t<1)requestAnimationFrame(pull);else weiter().then(finished);
+          }requestAnimationFrame(pull);
+        }
+        ball.style.left='11%';ball.style.top='80%';ball.onclick=hint;
+        spirit.style.left='24%';spirit.style.bottom='17%';lock();draw(0,n===3?1:0);
+        walker.move(person,3,47,{onArrival:()=>{
+          if(n===3)return progress.river?river():finished();
+          if(n)return task();
+          say('Das kleine Würstchen bleibt mit dem Fuß im rosa Faden hängen.','');
+          const start=performance.now();
+          function tug(now){
+            if(!stage.isConnected)return;
+            const t=rewindRunning?1:Math.min(1,(now-start)/1650);
+            const pull=motionReduced()?1:Math.sin(Math.PI/2*Math.min(1,t/.36));
+            const recover=motionReduced()?0:Math.min(1,Math.max(0,(t-.36)/.49));
+            const lift=pull*(1-recover);
+            hero.style.left=(47+5*pull)+'%';
+            if(!motionReduced())person.style.transformOrigin='50% 95%';
+            person.style.transform=motionReduced()?'':'translateY('+(-14*lift)+'%) rotate('+(17*lift-13*Math.sin(Math.PI*recover))+'deg)';
+            draw(motionReduced()?1:lift);
+            if(t<1)return requestAnimationFrame(tug);
+            person.style.transform='';
+            weiter().then(()=>dialogue([['bat','Hilfe!'],['bat','Du trennst mir ja den ganzen Schal auf!'],['hero','Oh, Entschuldigung!'],['hero','Ich dachte, am anderen Ende hängt ein Schatz.'],['bat','Meine Oma nennt mich auch immer „Schatz“!'],['bat','Kannst du meinen Schal befreien?']],()=>task()));
+          }requestAnimationFrame(tug);
+        }});
+      }});
+    }
+    function openBox(){
+      ball.hidden=spirit.hidden=true;box.src=A.open;box.alt='Offene Schatztruhe';
+      if(!motionReduced())box.animate([{filter:'drop-shadow(0 0 2px gold)'},{filter:'drop-shadow(0 0 26px #ffff9a)'},{filter:'drop-shadow(0 0 5px gold)'}],{duration:1400});
+      say('Der Deckel klappt auf. Die Truhe ist leer.','Na toll!');
+      button('Weiter',()=>{
+      say('','Drei Rätsel für eine leere Truhe?');
+      button('Genauer hinsehen',()=>{
+        const thread=yarnCanvas();thread.style.pointerEvents='none';
+        const c=thread.getContext('2d');c.lineCap='round';
+        thread.style.zIndex='4';
+        pinkYarn(c,'M1210 647 C1246 627 1296 636 1318 682 S1315 789 1370 807 C1440 827 1455 772 1523 788 S1618 828 1690 805');
+        say('Ein rosa Wollfaden hängt über dem Rand der Truhe.','Wo führt der denn hin?');
+        button('Dem rosa Faden folgen',()=>followYarn(thread),'action');
+        button('Zurück zum Brunnenrand',()=>{thread.remove();exitCave()});
+        button('Zur Weggabelung',showFork);confirmStory();
+      },'action');back();
+      },'action');
+    }
+    function arrive(){
+      if(!film.isConnected)return;
+      ball.onclick=help;ball.style.left='48%';ball.style.top='80%';
+      spirit.src=derwischConversationPoses[1].src;spirit.style.left='51%';
+      if(progress.orderRocks)return followYarn(yarnCanvas());if(progress.n===3)return openBox();
+      if(progress.n)return clue();
+      say('','Ist da unten jemand?');button('Weiter',()=>{say('','Da steht ja eine Truhe!');button('Weiter',()=>{say('Auf der Truhe steht etwas geschrieben.','Drei Wörter öffnen meinen Deckel.','','',null);
+      button('Erstes Rätsel lesen',clue,'action');back();confirmStory()},'action')},'action');
+    }
+    function land(){
+      if(!film.isConnected)return;
+      film.getContext('2d').clearRect(0,0,1672,941);film.style.zIndex='4';
+      landscape.insertBefore(bg,film);bg.style.zIndex='2';landscape.append(box);
+      hero.style.opacity='1';hero.style.left='13.5%';
+      say('Knapp über dem Wasser entdeckt das kleine Würstchen einen Eingang in der Brunnenwand.','');
+      walker.away(person,()=>{if(film.isConnected)walker.move(person,13.5,35,{groundAt:(el,x)=>el.style.bottom=(25-(x-13.5)*.51)+'%',onArrival:()=>weiter().then(arrive)})},{startBottom:96,endBottom:25,startHeight:38,endHeight:38,cycles:3});
+    }
+    say('Das kleine Würstchen klettert die Leiter hinunter.','');
+    weiter().then(()=>bg.decode()).then(land).catch(()=>{if(film.isConnected)exitCave()});
+  }
+  function result(route){
+    state.route=route;
+    if(route==='down'){
+      inside(true);return descend();
+    }else{
+      state.route='';outside();say('Das kleine Würstchen folgt der grünen Ranke zum Rankengarten.rewindtest.','');
+      button('Weiter',()=>adventure(true),'action')
+    }
+  }
+  function board(note=''){
+    if(well){
+      paint(state.raised?1:0);
+      if(state.step===3&&!state.raised)return lift();
+    }
+    if(well&&done()){
+      ball.hidden=true;
+      if(state.route)return result(state.route);
+      if(state.discovered)return decide();
+      say('Am Eimer hängt eine grüne Ranke. Plötzlich hört das kleine Würstchen eine Stimme.','Hilfe!');
+      button('Weiter',approach,'action');
+      return;
+    }else{say(state.introduced?'':place.story,task(),note,'',null);state.introduced=true}
+    if(!done()){
+      const grid=document.createElement('div');
+      grid.className=well?'wordgrid':'wordgrid memory';actions.append(grid);
+      if(well){
+        if(state.question!==state.step){
+          const options=['der','die','das'];
+          const correct=words[state.step][0];
+          const positions=[0,1,2].filter(i=>i!==state.lastPosition);
+          const slot=positions[Math.floor(gameRandom()*positions.length)];
+          const others=options.filter(a=>a!==correct);
+          if(gameRandom()<.5)others.reverse();
+          others.splice(slot,0,correct);
+          state.lastPosition=slot;state.options=others;state.question=state.step;
+        }
+        for(const a of state.options)button(a,()=>{
+          const [article,noun]=words[state.step];
+          if(a!==article){
+            state.attempts=(state.attempts||0)+1;
+            if(state.attempts<2)return board(['Es ist nur ein Eimer. Welcher Artikel passt dazu?','An der Kurbel kannst du drehen. Wie heißt sie mit Artikel?','Am Seil hängt ein Eimer. Welcher Artikel passt zu Seil?','Die Pflanze hat eine lange Ranke. Welcher Artikel passt?'][state.step]);
+            ball.hidden=true;spirit.dataset.leaving='';spirit.hidden=false;
+            const clues=[['Wie viele Eimer siehst du?','Nur einen.','Genau, der Eimer!'],['Was drehst du mit der Hand?','Eine Kurbel.','Genau, die Kurbel!'],['Woran hängt der Eimer?','An einem Seil.','Genau, das Seil!'],['Was hat sich um den Eimer gewickelt?','Eine Ranke.','Genau, die Ranke!']][state.step];
+            const explain=j=>{say('',clues[j],'','',j===1?'hero':'derwisch');button('Weiter',()=>{if(j<2)return explain(j+1);spirit.hidden=true;ball.hidden=false;board('Jetzt bist du dran!')},'action')};
+            return explain(0)
+          }
+          state.attempts=0;
+          state.step++;
+          board('Richtig, '+a+' '+noun+'!');
+        },'choice',grid);
+      }else{
+        state.deck.forEach(({v,p},i)=>{
+          const found=state.pairs.includes(p),up=found||state.open.includes(i);
+          const card=button(up?v:'?',()=>{
+            if(state.open.length===2)state.open=[];
+            state.open.push(i);
+            if(state.open.length===2){
+              if(state.deck[state.open[0]].p===p){
+                state.pairs.push(p);state.open=[];return board('Das passt!');
+              }
+              return board('Die beiden passen noch nicht zusammen.');
+            }
+            board();
+          },'choice',grid);
+          card.disabled=up;
+          if(up&&i>=0&&['🌼','🍃','🪨'].includes(v))card.classList.add('picture');
+          if(!up)card.setAttribute('aria-label','Karte '+(i+1));
+          if(found)card.classList.add('found');
+        });
+        if(state.open.length===2)button('Karten umdrehen',()=>{state.open=[];board()});
+      }
+    }
+    button('Flitzi fragen',ask,'action');
+    button('Zur Weggabelung',showFork,'choice');
+  }
+  function question(q,answer){
+    say('',q);
+    button('Weiter',answer,'action').focus({preventScroll:true});
+  }
+  function line(answer){
+    say('',answer,'','','derwisch');
+    $('#bubble').setAttribute('role','status');
+  }
+  let lastMotion;
+  function transformFriend(open){
+    spirit.dataset.leaving=open||motionReduced()?'':'yes';
+    if(well)walker.face(hero.querySelector('canvas'),open?1:-1);
+    for(const animation of [...spirit.getAnimations(),...wool.getAnimations()])animation.cancel();
+    spirit.hidden=false;ball.hidden=false;
+    const a=ball.getBoundingClientRect(),b=spirit.getBoundingClientRect();
+    const dx=a.x+a.width/2-b.x-b.width/2,dy=a.y+a.height/2-b.bottom;
+    if(motionReduced()){spirit.hidden=!open;ball.hidden=open;ball.disabled=false;return}
+    const duration=750;
+    const opts={duration,direction:open?'normal':'reverse',easing:'ease-in-out'};
+    const frames=[{transform:'translateX(-50%) translate('+dx+'px,'+dy+'px) rotate(-300deg) scale(.05)',opacity:0},
+      {offset:.32,transform:'translateX(-50%) translate('+dx*.75+'px,'+dy*.75+'px) rotate(-150deg) scale(.38)',opacity:1},
+      {transform:'translateX(-50%)',opacity:1}];
+    const motion=lastMotion=spirit.animate(frames,opts);
+    wool.animate([{transform:'none',opacity:1},{offset:.4,transform:'rotate(280deg) scale(.15)',opacity:0},{opacity:0}],opts);
+    ball.disabled=true;
+    motion.onfinish=()=>{if(motion!==lastMotion)return;spirit.dataset.leaving='';spirit.hidden=!open;ball.hidden=open;ball.disabled=false};
+
+  }
+  function leave(){
+    line('Na gut, dann rolle ich mich wieder zusammen.');
+    button('Weiter',()=>{
+      transformFriend(false);
+      board();actions.querySelector('button:not(:disabled)').focus({preventScroll:true});
+    },'action').focus({preventScroll:true});
+  }
+  function menu(page=0,answer='Was möchtest du wissen?'){
+    line(answer);
+    const tips=done()?['Du kannst jetzt zur Weggabelung zurückgehen.']:well?
+      ['Schau dir das Wort in den Anführungszeichen an.','Sag das Wort einmal laut.','Probiere der, die und das vor dem Wort aus.']:
+      ['Merke dir, wo das Bild liegt.', 'Suche die Karte mit dem passenden Wort.', 'Drehe zwei verschiedene Karten um und vergleiche sie.'];
+    const questions=[
+      [['Wer bist du noch mal?','Ich bin Flitzi, der Geist aus der Häkelnadel!'],['Was soll ich hier machen?',well&&done()?'Hör mal, da ruft jemand um Hilfe!':done()?'Hier hast du schon alles geschafft!':well?'Setze der, die oder das vor das Wort.':'Decke ein Wort und das passende Bild auf.'],['Kannst du mir einen Tipp geben?',tips[0],0]],
+      well?[['Kannst du schwimmen?','Ich kann hervorragend untergehen!'],['Kann ich dich nicht in die Hosentasche stecken?',['In welche denn?','Ach so …','Genau.']]]:
+      [['Was kitzelt dich da?','Ein Schmetterling ist auf meiner Nase gelandet!'],['Schläfst du auch als Wollknäuel?','Klar, so habe ich meine Decke immer dabei!']]
+    ];
+    if(!well&&meetings>=2)questions[1].push(['Kann ich dich nicht in die Hosentasche stecken?',['In welche denn?','Ach so …','Genau.']]);
+    function respond(q,a,i){
+      if(Array.isArray(a)){
+        function next(j){
+          say('',a[j],'','',j===1?'hero':'derwisch');
+          if(j<2)button('Weiter',()=>next(j+1),'action');
+          else {button('Weitere Fragen',()=>menu(page));button('Danke, ich versuche es noch mal.',leave)}
+        }
+        next(0);return;
+      }
+      line(a);
+      if(i!==undefined && i+1<tips.length)button(i?'Und dann?':'Ich komme noch nicht weiter.',()=>respond('',tips[i+1],i+1),'choice question');
+      button('Weitere Fragen',()=>menu(page));
+      button('Danke, ich versuche es noch mal.',leave);
+      actions.firstChild.focus({preventScroll:true});
+    }
+    for(const entry of (well&&!done()&&page===0?questions[page].slice(1):questions[page]))button(entry[0],()=>question(entry[0],()=>respond(...entry)),'choice question');
+    if(well&&!done()&&page===0)button('Was bedeutet „'+words[state.step][1]+'“?',()=>question('Was bedeutet „'+words[state.step][1]+'“?',()=>respond('',meanings[state.step])),'choice question');
+    button(page?'Zurück zu den Fragen':'Mehr über Flitzi',()=>menu(1-page));
+    button('Danke, ich versuche es noch mal.',leave);
+    actions.firstChild.focus({preventScroll:true});
+  }
+  function ask(){
+    meetings++;transformFriend(true);
+    menu(0,meetings===1?'Was möchtest du wissen?':'Kann ich dir helfen?');
+  }
+  function meadow(){
+    const sheet=new Image();sheet.src=seedArt;
+    const boxes=[[0,0,622,620],[628,0,626,620],[0,627,625,627],[629,627,625,627]];
+    const stillHere=()=>scene.isConnected&&phase==='destination';
+    function tile(index,alt){
+      const canvas=document.createElement('canvas');canvas.width=canvas.height=320;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',alt);
+      function paintTile(){
+        const g=canvas.getContext('2d');
+        if(index===4)g.drawImage(scene,15,710,128,121,0,0,320,320);
+        else g.drawImage(sheet,...boxes[index],0,0,320,320)
+      }
+      const source=index===4?scene:sheet;
+      if(source.naturalWidth)paintTile();else source.addEventListener('load',paintTile,{once:true});
+      return canvas
+    }
+    function prop(i,label,x,y,size,z){
+      const el=tile(i,label);el.className='meadowProp';
+      el.style.cssText='left:'+x+'%;top:'+y+'%;width:'+size+'%;z-index:'+z;
+      landscape.append(el);return el
+    }
+    const butterfly=prop(0,'Schmetterling',72,63,14,8);
+    if(!motionReduced())butterfly.animate([{scale:'1 1'},{scale:'.62 1'},{scale:'1 1'}],{duration:630,iterations:Infinity});
+    const stops=[[72,63],[53,44],[37,58],[59,43]];
+    function fly(x,y){
+      if(!motionReduced())butterfly.animate([{left:butterfly.style.left,top:butterfly.style.top},{top:Math.min(y,parseFloat(butterfly.style.top))-14+'%',offset:.47},{left:x+'%',top:y+'%'}],{duration:900,easing:'ease-in-out'});
+      butterfly.style.left=x+'%';butterfly.style.top=y+'%'
+    }
+    function hideFriend(){
+      spirit.getAnimations().forEach(a=>a.cancel());spirit.hidden=true;ball.hidden=true
+    }
+    function next(words,fn,who='hero'){
+      say('',words,'','',who);button('Weiter',fn,'action')
+    }
+    function story(words,fn){
+      say(words,'');button('Weiter',fn,'action')
+    }
+    function intro(){
+      state.met=true;ball.disabled=true;
+      story('Ein Schmetterling landet auf einem bunten Wollknäuel.',()=>{
+        fly(39,44);transformFriend(true);
+        next('Hatschi!',()=>next('Das kitzelt!',()=>next('Ich glaube, der Schmetterling will dir etwas zeigen.',()=>{
+          hideFriend();fly(...stops[0]);playCards()
+        },'derwisch'),'derwisch'),'derwisch')
+      })
+    }
+    function playCards(note=''){
+      if(!stillHere())return;
+      hideFriend();ball.disabled=false;ball.hidden=false;ball.onclick=hint;
+      say('Finde zu jedem Wort das passende Bild.','',note);
+      const grid=document.createElement('div');grid.className='wordgrid memory meadowCards';actions.append(grid);
+      state.deck.forEach(({v,p},i)=>{
+        const visible=state.pairs.includes(p)||state.open.includes(i);
+        const pic=['🌼','🍃','🪨'].indexOf(v);
+        const card=button(visible?v:'?',()=>{
+          state.open.push(i);
+          if(state.open.length<2)return playCards();
+          if(state.deck[state.open[0]].p!==p)return playCards('Schau dir die beiden Karten noch einmal an.');
+          state.pairs.push(p);state.open=[];fly(...stops[state.pairs.length]);
+          playCards('Das passt!');
+        },'choice',grid);
+        if(visible&&pic!==-1)card.replaceChildren(tile([4,1,3][pic],['Blume','Blatt','Stein'][pic]));
+        if(!visible)card.setAttribute('aria-label','Karte '+(i+1));
+        card.disabled=visible||state.open.length===2;
+        if(state.pairs.includes(p))card.classList.add('found')
+      });
+      if(done()){
+        ball.hidden=true;
+        button('Weiter',search,'action');return
+      }
+      if(state.open.length===2)button('Karten umdrehen',()=>{state.open=[];playCards()},'action');
+      else button('Flitzi fragen',hint);
+      button('Zur Weggabelung',showFork)
+    }
+    function hint(){
+      hideFriend();spirit.hidden=false;
+      next(state.open.length?'Suche jetzt die Karte, die dazu passt.':'Das Wort „Blatt“ gehört zum Bild von einem Blatt.',playCards,'derwisch')
+    }
+    let leaves=[],stone,seed;
+    function search(){
+      hideFriend();fly(51,41);
+      if(!stone){
+        stone=prop(3,'Stein',49,76,11,3);
+        for(const [i,x] of [34,62,81].entries()){
+          const b=button('',()=>pick(i),'leafTarget',landscape);
+          b.style.left=x+'%';b.style.top=[75,77,62][i]+'%';
+          b.setAttribute('aria-label',['Linkes Blatt','Mittleres Blatt','Rechtes Blatt'][i]);b.append(tile(1,'Blatt'));leaves.push(b);
+        }
+      }
+      leaves.forEach(b=>b.disabled=true);
+      story('Der Schmetterling flattert über drei grüne Blätter.',()=>{
+        spirit.hidden=false;spirit.style.left='43%';spirit.style.height='39%';spirit.style.bottom='29%';
+        next('Schau zwischen dem Stein und den gelben Blumen nach!',()=>chooseLeaf(),'derwisch')
+      })
+    }
+    function chooseLeaf(note=''){
+      hideFriend();leaves.forEach(b=>b.disabled=false);
+      say('Welches Blatt liegt zwischen dem Stein und den gelben Blumen?','',note);
+      button('Flitzi fragen',()=>{
+        leaves.forEach(b=>b.disabled=true);spirit.hidden=false;
+        next('Fang beim Stein an und schau nach rechts bis zu den gelben Blumen.',()=>chooseLeaf(),'derwisch')
+      });
+      button('Zur Weggabelung',showFork)
+    }
+    async function pick(i){
+      if(i!==1){
+        if(!motionReduced())leaves[i].animate([{rotate:'0deg'},{rotate:'-9deg'},{rotate:'8deg'},{rotate:'0deg'}],{duration:420});
+        return chooseLeaf(i===0?'Dieses Blatt liegt links vom Stein.':'Dieses Blatt liegt rechts von den gelben Blumen.')
+      }
+      leaves.forEach(b=>b.disabled=true);actions.replaceChildren();say('','');
+      seed=prop(2,'Goldener Leuchtsamen',62,77,7,3);seed.classList.add('seedGlow');
+      fly(56,66);
+      if(!motionReduced())await new Promise(r=>setTimeout(r,900));if(!stillHere())return;
+      fly(58,44);leaves[1].style.transformOrigin='94% 50%';leaves[1].style.rotate='59deg';
+      state.foundSeed=true;
+      story('Der Schmetterling hebt das Blatt mit seinen Flügeln an.',()=>{
+        next('Da glitzert doch etwas!',()=>{
+          say('Tippe auf den goldenen Samen.','');
+          const collect=button('',takeSeed,'leafTarget collectSeed',landscape);
+          collect.setAttribute('aria-label','Leuchtsamen aufheben');collect.style.left='62%';collect.style.top='77%';
+        })
+      })
+    }
+    function takeSeed(){
+      landscape.querySelector('.collectSeed')?.remove();
+      const actor=root.querySelector('.hero-shell');
+      say('Das kleine Würstchen geht zu dem goldenen Samen.','');
+      walker.move(actor.querySelector('canvas'),21,56,{groundAt:(el,x)=>el.style.bottom=(7+(x-21)*.21)+'%',onArrival:()=>{
+        if(!stillHere())return;
+        button('Weiter',()=>{
+          seed?.remove();state.hasSeed=true;
+          prop(2,'Leuchtsamen',59.9,74,6,9).classList.add('seedGlow');
+          fly(37,39);
+          spirit.style.left='78%';spirit.style.bottom='21%';
+          speakSeed()
+        },'action')
+      }})
+    }
+    function speakSeed(){
+      story('Das kleine Würstchen hebt den goldenen Samen auf.',()=>{
+        spirit.hidden=false;
+        next('Das ist ein Leuchtsamen!',()=>next('Und wo schaltet man den ein?',()=>next('Den musst du einpflanzen!',finish,'derwisch')),'derwisch')
+      })
+    }
+    function backToRiver(){
+      story('Das kleine Würstchen klettert die Leiter hinunter und läuft zurück zum Fluss.',()=>{
+        landscape.replaceChildren();const bank=new Image();bank.className='layer';bank.src=riverBackground;landscape.append(bank);
+        Object.assign(root.querySelector('.hero-shell').style,{left:'22%',bottom:'15%',height:'32%'});
+        prop(2,'Goldener Leuchtsamen',26,75,6,9).classList.add('seedGlow');
+        story('Die Fledermaus bringt das kleine Würstchen mit dem Samen ans andere Ufer.',()=>{
+        landscape.replaceChildren();root.classList.add('river');root.dataset.by='46';
+        const bg=new Image();bg.className='layer';bg.src=riverBackground;bg.alt='Der Fluss vor der dunklen Höhle';landscape.append(bg);
+        const actor=root.querySelector('.hero-shell');actor.style.left='73%';actor.style.bottom='19%';actor.style.height='32%';
+        prop(2,'Goldener Leuchtsamen',77,72,6,9).classList.add('seedGlow');
+        const eyes=document.createElement('div');eyes.className='seedEyes';landscape.append(eyes);
+        next('Bist du noch da?',()=>next('Nein, ich bin schon längst zu Hause.',()=>next('Wer hat denn dann gerade geantwortet?',()=>next('Na gut, du hast mich erwischt!',()=>{
+          say('','Ich habe den Leuchtsamen dabei!');
+          button('Weiter',()=>adventure(),'action')
+        },'eyes')),'eyes'))
+      })})
+    }
+    function finish(){
+      hideFriend();
+      say('',seedQuest?'Damit kann ich dem Wesen in der Höhle helfen!':'Den nehme ich mit!');
+      if(seedQuest)button('Zurück zur Höhle',backToRiver,'action');
+      button('Zur Weggabelung',showFork)
+    }
+    if(state.hasSeed){hideFriend();prop(2,'Leuchtsamen',25,78,6,9).classList.add('seedGlow');finish();return}
+    if(done())return search();
+    if(state.met){fly(...stops[state.pairs.length]);playCards();return}
+    story(place.story,intro)
+  }
+
+  if(!well)return meadow();
+  ball.onclick=ask;
+  board();if($('#story').textContent===place.story)confirmStory();
+}
+const magic={bat:'@@23.png@@',cast:'@@24.png@@',items:'@@25.png@@',garden:'@@26.png@@',hill:'@@27.png@@',places:'@@28.png@@',};
+let freed=false;
+function adventure(early=false,resume={}){
+ phase='destination';root.classList.remove('river','batroom');root.inert=false;
+ const actor=root.querySelector('.hero-shell'),person=actor.querySelector('canvas');
+ const cast=new Image(),items=new Image(),places=new Image(),kernel=new Image();
+ cast.src=magic.cast;items.src=magic.items;places.src=magic.places;kernel.src=seedArt;
+ function add(el,style){el.style.cssText=style;landscape.append(el);return el}
+ function scene(key,x=23){
+  landscape.replaceChildren();
+  const img=new Image();img.className='layer';img.alt='';
+  if(typeof key==='number'){
+   img.src=magic.places;
+   add(img,'position:absolute;width:200%;height:355.5%;left:'+(-100*(key%2))+'%;top:'+(-177.75*Math.floor(key/2)-[58,29,25,61][key])+'%')
+  }else{img.src=key==='river'?riverBackground:magic[key];landscape.append(img)}
+  delete person.dataset.talking;actor.style.cssText='left:'+x+'%;height:36%;bottom:9%;z-index:5;opacity:1;visibility:visible';
+  person.style.transform='';person.style.scale='1';walker.move(person,x,x,{direction:1})
+ }
+ function piece(sheet,i,x,y,w,z=4){
+  const c=add(document.createElement('canvas'),'position:absolute;left:'+x+'%;top:'+y+'%;width:'+w+'%;translate:-50% -50%;pointer-events:none;filter:drop-shadow(1px 3px 2px #30201066);z-index:'+z);
+  c.width=c.height=420;
+  const draw=()=>{const a=sheet.naturalWidth/2,h=sheet.naturalHeight/2;
+   let sy=i>1?h:0,sh=h;
+   if(sheet===cast){sy=i>1?592:0;sh=i>1?659:575}
+   c.getContext('2d').drawImage(sheet,i%2*a,sy,a,sh,0,0,420,420)};
+  if(sheet.naturalWidth)draw();else sheet.addEventListener('load',draw,{once:true});return c
+ }
+ function spirit(x=70){
+  const f=new Image();f.src=derwischConversationPoses[1].src;f.className='friend derwisch-layer';f.alt='Flitzi';
+  return add(f,'left:'+x+'%;height:49%;bottom:19%;z-index:6')
+ }
+ function btn(label,fn,cl='choice question'){
+  const b=document.createElement('button');b.textContent=wholeWords(label);b.className=cl;b.onclick=fn;$('#actions').append(b);return b
+ }
+ function lines(list,end){
+  const [type,txt]=list[0];say(type==='n'?txt:'',type==='n'?'':txt,'','',type==='n'?null:type);
+  btn('Weiter',()=>list.length===1?end():lines(list.slice(1),end),'action')
+ }
+ function task(text,options,good,go,errors){
+  say(text,'');options.forEach((v,i)=>btn(v,()=>{if(i===good)return go();$('#feedback').textContent=errors[i]}))
+ }
+ function move(el,frames,duration=700){
+  if(!motionReduced())return el.animate(frames,{duration,easing:'ease-in-out',fill:'forwards'})
+ }
+ let pot=!!resume.pot;
+ function mark(step,extra=0){checkpoint={step,early,pot,extra};saveGame()}
+ function help(hint,x=85,y=74){
+   const b=add(document.createElement('button'),'left:'+x+'%;top:'+y+'%;z-index:15');
+   b.className='thread';b.setAttribute('aria-label','Flitzi fragen');
+   const c=document.createElement('canvas');c.width=c.height=216;windBall(c.getContext('2d'),108,108,100,.3);b.append(c);
+   b.onclick=()=>{
+    b.hidden=true;const f=spirit(parseFloat(actor.style.left)>70?53:76);f.style.zIndex=16;
+    const actions=$('#actions'),old=[...actions.childNodes],story=$('#story').textContent,msg=$('#feedback').textContent;
+    const thought=floating.isConnected?floating.textContent:'';
+    lines([['derwisch',hint]],()=>{f.remove();b.hidden=false;say(story,thought,msg);actions.replaceChildren(...old)})
+   }
+ }
+ function carry(x,y,w){
+   if(!pot){const b=piece(cast,2,x,y,w,8);b.classList.add('seedGlow');return b}
+   const group=add(document.createElement('div'),'position:absolute;left:'+x+'%;top:'+y+'%;width:'+w+'%;aspect-ratio:1;translate:-50% -50%;z-index:8;pointer-events:none');
+   group.append(piece(items,2,50,73,71,4));
+   const earth=soil();Object.assign(earth.style,{left:'50%',top:'65%',width:'41%',height:'12%',zIndex:5});group.append(earth);
+   for(const [u,v] of [[50,23],[32,36],[68,36]])group.append(piece(cast,3,u,v+5,55,6));
+   group.className='seedGlow';return group
+ }
+
+ function soil(){
+   const dirt=add(document.createElement('canvas'),'position:absolute;left:54%;top:76%;width:13%;height:7%;translate:-50% -50%;border-radius:50%;background:#542b18;z-index:6');
+   dirt.width=260;dirt.height=78;
+   const g=dirt.getContext('2d');
+   for(let i=0;i<1900;i++){
+     g.fillStyle=['#31190f','#75422c','#462212','#995937'][i%4];
+     g.beginPath();g.ellipse(Math.random()*260,Math.random()*78,5,3,.4,0,Math.PI*2);g.fill()
+   }return dirt
+ }
+ function toolshed(){mark('toolshed');
+  scene(0,29);piece(items,1,44,80,17);piece(items,2,63,80,16);piece(items,0,83,79,19);
+  lines([['n','Das kleine Würstchen schaut sich im Gartenhäuschen um.']],()=>{
+  help('Worin bleibt die Erde liegen?',16,61);
+  task('Worin kann das kleine Würstchen den Samen einpflanzen?',['Im Nudelsieb.','Im Blumentopf.','In der Gießkanne.'],1,()=>{
+   pot=true;scene('garden',33);piece(items,2,54,79,22);help('Denk an das Wasser für den Samen.',84,68);
+   const seed=piece(kernel,2,39,73,6,8);
+   lines([['n','Das kleine Würstchen stellt den Blumentopf in die Sonne.']],()=>{soil();lines([['n','Mit beiden Händen füllt es lockere Erde aus dem Beet in den Topf.']],()=>{
+    if(motionReduced())seed.remove();else move(seed,[{left:'39%',top:'73%'},{left:'54%',top:'52%'},{left:'54%',top:'75%',opacity:0}],960);
+    lines([['n','Das kleine Würstchen steckt den Leuchtsamen in die Erde.'],['hero','Und jetzt?'],['hero','Jetzt fehlt noch Wasser!'],['hero','Dann muss ich noch mal ins Gartenhäuschen.']],shed)})
+   })
+  },['Da rieselt die Erde durch die Löcher!','','Die brauchen wir noch zum Gießen.'])})
+ }
+ function planting(){
+  scene('river',73);actor.style.bottom='19%';actor.style.height='32%';piece(kernel,2,77,72,6,8);const friend=spirit(89);
+  const needs=[['Wasser','Dann kann ich ihn doch gleich hier einpflanzen!'],['Licht','Für die Leuchtblume ist es hier zu dunkel.'],['Erde','Hier gibt es ja nur Steine.']];
+  const seen=new Set(resume.step==='planting'?resume.extra:[]);
+  function ask(){
+    mark('planting',[...seen]);
+    if(seen.size===3)return lines([['derwisch','Dann lass uns draußen suchen!']],()=>{
+      friend.remove();lines([['n','Die Fledermaus bringt das kleine Würstchen und den Samen zurück ans andere Ufer.']],()=>{
+        scene('river',22);piece(kernel,2,26,79,6,8);
+        lines([['n','Das kleine Würstchen klettert die Leiter hinauf.']],outside)
+      })
+    });
+    say('',seen.size?'Und was braucht sie noch?':'Was braucht die Leuchtblume, damit sie wächst und blüht?','','','derwisch');
+    needs.forEach(([word,answer],i)=>{if(!seen.has(i))btn(word,()=>{
+      seen.add(i);lines([['hero',word+'!'],['hero',i===0&&seen.size>1?'Wasser gäbe es hier genug.':answer]],ask)
+    })})
+  }ask()
+ }
+ function outside(){mark('outside');
+  scene('garden',26);help('Such einen Platz mit Sonne, Erde und Wasser.');
+  say('Das kleine Würstchen ist wieder draußen.','Wo pflanze ich den Leuchtsamen ein?');
+  btn('Im Garten.',toolshed);btn('Oben auf dem Hügel.',()=>{
+    landscape.querySelector('.thread')?.remove();
+    if(freed)return lines([['n','Der Weg zum Hügel führt durch den Rankengarten.rewindtest.']],garden);
+    lines([['n','Der Weg zum Hügel führt durch den Rankengarten.rewindtest.'],['n','Das kleine Würstchen ruft Flitzi.']],()=>{
+      spirit(70);lines([['derwisch','Ich fliege schon mal voraus!']],garden)
+    })
+  })
+ }
+ function garden(){mark('garden');
+  scene('garden',26);if(freed)return lines([['hero','Zum Glück ist der Weg schon frei!']],after);const f=spirit(61);
+  f.style.bottom='27%';
+  const vines=[[53,55,22,-12],[68,56,22,12],[55,64,26,-9],[65,68,24,10]].map(([x,y,w,r],i)=>{
+    const v=piece(cast,0,x,y,w,7+i);v.style.rotate=r+'deg';if(i%2)v.style.scale='-1 1';return v
+  });
+  const script=[['n','Zwischen den Ranken zappelt etwas Buntes.'],['hero','Flitzi?'],['derwisch','Ja.'],['hero','Was machst du denn da?'],['derwisch','Ich hänge hier so rum.'],['hero','Das sehe ich.'],['derwisch','Könntest du mich vielleicht befreien?'],['derwisch','Je mehr ich ziehe, desto fester sitzen die Dinger!'],['hero','Dann versuch doch mal das Gegenteil!']];
+  script.splice(6,0,['derwisch','Ich wollte eine Abkürzung nehmen.'],['hero','Das hat ja prima geklappt!']);
+  if(!motionReduced())f.animate([{rotate:'-5deg'},{rotate:'5deg'},{rotate:'-5deg'}],{iterations:3,duration:770});
+  const rounds=[['fest',['laut','locker','lang'],1],['eng',['weit','weich','warm'],0],['oben',['vorn','hinten','unten'],2],['kurz',['lang','leicht','lose'],0]];
+  function round(n){
+   mark('garden',n);const [word,options,k]=rounds[n];say('Was ist das Gegenteil von „'+word+'“?','');
+   options.forEach((o,i)=>btn(o,()=>{
+    if(i!==k){$('#feedback').textContent=['Der Knoten soll nicht mehr fest sitzen.','Wenn ein Ärmel nicht eng ist, ist er …','Schau zum Boden statt nach oben.','Eine kurze Schnur reicht nicht. Du brauchst eine … Schnur.'][n];move(vines[n],[{translate:'-50% -50%'},{translate:'-45% -50%'},{translate:'-50% -50%'}],260);return}
+    const v=vines[n];if(motionReduced())v.remove();else move(v,[{opacity:1},{translate:(n%2?'85%':'-185%')+' -80%',opacity:0}]);
+    if(n<3)return round(n+1);
+    freed=true;f.style.bottom='12%';lines([['derwisch','Puh, endlich frei!'],['hero','Und wer hilft hier eigentlich wem?'],['derwisch','Heute hatte ich wohl Glück, dass du vorbeigekommen bist.']],after)
+   }))
+  }
+  if(resume.step==='garden'&&resume.extra){vines.slice(0,resume.extra).forEach(v=>v.remove());round(resume.extra)}else lines(script,()=>round(0))
+ }
+ function after(){
+  if(early){say('','Dann kann ich jetzt den anderen Weg erkunden.');btn('Zurück zur Weggabelung',showFork,'action');return}
+  lines([['n','Das kleine Würstchen steigt auf den Hügel.']],hill)
+ }
+ function hill(){mark('hill');
+  scene('hill');help('Wo scheint die Sonne auf die lockere Erde?');const seed=piece(kernel,2,27,79,6,8);
+  task('Wo gibt es Sonne und lockere Erde?',['Unter den Baum.','In die Erde mitten in der Sonne.','Zwischen die Steine.'],1,()=>{
+    if(motionReduced())seed.remove();else move(seed,[{left:'27%',top:'79%'},{left:'44%',top:'49%'},{left:'54%',top:'77%',opacity:0}],1100);
+    lines([['n','Das kleine Würstchen pflanzt den Samen ein.'],['n','Es wartet.'],['n','Und wartet.'],['hero','Ist der kaputt?'],['hero','Ach, ich habe das Wasser vergessen!'],['hero','Womit kann ich ihn gießen?'],['hero','Ich schaue mal im Gartenhäuschen nach.']],shed)
+  },['Unter dem Baum ist es schattig.','','Die Steine sind viel zu hart.'])
+ }
+ function shed(){mark('shed');
+  scene(0,29);piece(items,1,44,80,17);if(!pot)piece(items,2,63,80,16);piece(items,0,83,79,19);
+  help('Das Wasser soll erst beim Gießen herauslaufen.',17,60);if(pot)return task('Womit holt das kleine Würstchen Wasser?',['Mit dem Nudelsieb.','Mit der Gießkanne.'],1,()=>lines([['n','Mit der Gießkanne geht das kleine Würstchen zur Gartenmauer.']],wall),['Das Wasser läuft durch die Löcher!','']);
+  task('Womit kann das kleine Würstchen Wasser holen?',['Mit dem Nudelsieb.','Mit dem Blumentopf.','Mit der Gießkanne.'],2,()=>{
+   lines([['n','Das kleine Würstchen nimmt die Gießkanne und folgt dem Rauschen des Wassers.']],wall)
+  },['Das hat aber viele Ausgänge!','Unten im Topf ist ein Loch.',''])
+ }
+ function wall(){mark('wall');
+  scene(1,28);piece(items,0,35,85,11,7);
+  const bg=landscape.querySelector('img');bg.style.transformOrigin='65% 43%';
+  lines([['hero','Die Mauer kenne ich doch!'],['hero','Von hier sehen alle Türen gleich aus.']],()=>{
+   actor.style.height='31%';actor.style.left='10%';
+   bg.style.transition=motionReduced()?'none':'transform 1.1s';bg.style.transform='scale(1.13)';
+   for(const x of [19,60,92]){
+    const note=add(document.createElement('span'),'left:'+x+'%');note.className='noteDoor';
+    if(!motionReduced())note.animate([{opacity:0},{opacity:1}],{delay:500,duration:600,fill:'both'})
+   }
+   landscape.querySelector('canvas').style.left='21%';
+   lines([['hero','Da hängen ja Zettel an den Türen!']],()=>{
+    help('Vergleiche die Farbe auf deinem Anhänger mit den Hinweisen auf den Zetteln.',94,82);
+    const code=['rot','gelb','blau'];
+    say('Welche Tür passt zum Anhänger?','');
+    const labels=['Links · Wie eine Erdbeere','Mitte · Wie eine Zitrone','Rechts · Wie der Sommerhimmel'];
+    const rows=document.createElement('div');rows.className='doorChoices';$('#actions').append(rows);
+    labels.forEach((label,i)=>rows.append(btn(label,()=>{
+     if(code[i]!==chosen){$('#feedback').textContent='Der Schlüssel lässt sich nicht drehen. Lies die Zettel noch einmal.';return}
+     lines([['n','Der Schlüssel passt!'],['n','Hinter der Tür plätschert der Fluss.']],brook)
+    })));
+    btn('Anhänger ansehen',()=>{$('#feedback').textContent='Auf dem Anhänger steht „'+chosen.toUpperCase()+'“.'},'choice')
+   })
+  })
+ }
+ function brook(){mark('brook');
+  scene(2,89);walker.face(person,-1);help('Fülle zuerst die Kanne und hebe sie dann an.',14,72);const can=piece(items,0,76,80,16,7);can.style.scale='-1 1';
+  const order=['Die Gießkanne ins Wasser halten.','Die volle Gießkanne anheben.',pot?'Die Gießkanne zum Blumentopf tragen.':'Mit der Gießkanne auf den Hügel gehen.'];
+  function step(n){
+   mark('brook',n);say(n?'Was kommt als Nächstes?':'Was muss das kleine Würstchen zuerst tun?','');
+   [2,0,1].filter(i=>i>=n).forEach(i=>btn(order[i],()=>{
+     if(i!==n){$('#feedback').textContent=n?'Die Gießkanne ist noch im Fluss.':'Die Gießkanne ist noch leer.';return}
+     if(n===2)return water();
+     can.style.transition=motionReduced()?'none':'left .6s,top .6s';can.style.left=n?'76%':'57%';can.style.top=n?'75%':'83%';step(n+1)
+   }))
+  }if(resume.step==='brook'&&resume.extra===1){can.style.left='57%';can.style.top='83%'}step(resume.step==='brook'?resume.extra:0)
+ }
+ function water(){mark('water');
+  scene(pot?'garden':'hill',34);if(pot){piece(items,2,54,79,22,5);soil()}const can=piece(items,0,43,69,16,7);
+  lines([['n','Vorsichtig gießt das kleine Würstchen die Erde.']],()=>{
+    can.style.rotate='34deg';
+    for(let i=0;i<12;i++){
+      const d=add(document.createElement('i'),'position:absolute;left:50%;top:66%;width:.8%;aspect-ratio:1;border-radius:50%;background:#76e4ff;z-index:8');
+      if(!motionReduced())d.animate([{opacity:1},{left:(52+i%4)+'%',top:'78%',opacity:0}],{delay:i*65,duration:530,fill:'both'});else d.remove()
+    }
+    if(motionReduced())can.remove();else can.animate([{opacity:1},{opacity:0}],{delay:1070,duration:350,fill:'forwards'});const flowers=pot?[[54,52,22],[48,58,18],[60,58,18],[54,62,17]]:[[55,65,21],[70,72,17],[48,79,16],[86,69,22],[16,71,20],[62,84,17],[79,83,16]];
+    flowers.forEach(([x,y,w],i)=>{
+      const bloom=piece(cast,3,x,y,w,7);if(pot)bloom.classList.add('potBloom');bloom.classList.add('seedGlow');bloom.style.transformOrigin='50% 95%';
+      if(!motionReduced())bloom.animate([{scale:'0'},{scale:'1.1',offset:.8},{scale:'1'}],{duration:940,delay:930+i*270,fill:'both'})
+    });
+    help(pot?'Du kannst den ganzen Topf mitnehmen.':'Du kannst einen Strauß pflücken.');lines([['n','Aus der Erde wachsen immer mehr Leuchtblumen.'],['hero','Ich habe doch nur einen Samen eingepflanzt!'],['hero','Und jetzt sind es so viele!']],()=>{
+      say('',pot?'Ich nehme den ganzen Topf mit!':'Jetzt brauche ich einen Strauß für die Höhle.');
+      btn(pot?'Den Blumentopf mitnehmen':'Einen Strauß pflücken',()=>{
+       scene(pot?'garden':'hill',35);carry(44,72,20);
+       lines([['n',pot?'Mit dem Blumentopf kehrt das kleine Würstchen zum Fluss in der Höhle zurück.':'Mit dem leuchtenden Strauß kehrt das kleine Würstchen zum Fluss in der Höhle zurück.']],flight)
+      },'action')
+    })
+  })
+ }
+ function flight(){mark('flight');
+   scene('river',21);root.classList.add('river');
+   const bat=add(document.createElement('canvas'),'position:absolute;left:42%;top:45%;width:21%;translate:-50% -50%;z-index:4');
+   bat.width=320;bat.height=282;const source=new Image();source.src=magic.bat;
+   const flowers=carry(28,74,16);
+   function flap(t){if(!bat.isConnected)return;if(source.naturalWidth){let g=bat.getContext('2d');g.clearRect(0,0,320,282);g.drawImage(source,motionReduced()||Math.sin(t*.018)>0?0:628,0,626,555,0,0,320,282)}requestAnimationFrame(flap)}requestAnimationFrame(flap);
+   root.dataset.bx=42;root.dataset.by=45;
+   lines([['n','Die Fledermaus trägt das kleine Würstchen und '+(pot?'den Blumentopf':'den Strauß')+' über den Fluss.']],()=>{
+    say('','');
+    const start=performance.now();
+    function glide(t){
+      if(!bat.isConnected)return;
+      const p=motionReduced()?1:Math.min(1,(t-start)/3100),x=21+52*p*p*(3-2*p),h=26*Math.sin(Math.PI*p)+9*p;
+      actor.style.left=x+'%';actor.style.bottom=9+h+'%';bat.style.left=x-3+24*(1-p)**14+'%';bat.style.top=52-h-7*(1-p)**14+'%';flowers.style.left=x+7+'%';flowers.style.top=74-h+'%';
+      if(p<1)requestAnimationFrame(glide);else lines([['n','Das kleine Würstchen trägt die Blumen in die dunkle Höhle.']],finale)
+    }requestAnimationFrame(glide)
+   })
+ }
+ function finale(){mark('finale');
+  root.classList.remove('river');scene(3,29);const gift=carry(38,77,18);
+  const dragon=piece(cast,1,72,61,31,4);dragon.style.scale='-1 1';
+  const darkness=add(document.createElement('div'),'position:absolute;inset:0;background:#100d23f5;z-index:4;pointer-events:none');
+  const eyes=add(document.createElement('div'),'position:absolute;left:67%;top:47%;z-index:5;width:10%;height:7%');eyes.className='seedEyes';
+  root.dataset.by=68;
+  lines([['eyes','Endlich bist du wieder da!'],['n','Im Licht der Blumen erkennt das kleine Würstchen, wer da vor ihm sitzt.']],()=>{
+   eyes.remove();if(motionReduced())darkness.remove();else move(darkness,[{opacity:1},{opacity:0}],1300);
+   lines([['hero','Du bist ein DRACHE und brauchst Licht?!'],['eyes','Ich heiße Flämmchen.'],['eyes','Und ich habe mein Feuer verloren.'],['hero','Wo hast du es denn zuletzt gesehen?'],['eyes','Na, hier!'],['eyes','Dann war es plötzlich dunkel.'],['hero','Und seitdem suchst du es im Dunkeln?'],['eyes','Deshalb habe ich doch um Hilfe gerufen!'],['n','Das kleine Würstchen schenkt Flämmchen '+(pot?'den Blumentopf':'den Strauß')+'.']],()=>{
+    gift.remove();carry(59,76,20);
+    lines([['eyes','Danke!'],['eyes','Huch, die Blumen kitzeln in der Nase!'],['eyes','Ha … ha … HATSCHI!']],()=>{
+      const sparks=[];for(let i=0;i<24;i++){
+        const spark=add(document.createElement('span'),'position:absolute;left:68%;top:53%;width:1%;aspect-ratio:1;border-radius:50%;background:#fffad2;box-shadow:0 0 5px 2px gold,0 0 13px 4px orange;z-index:6');
+        sparks.push(spark);const end={left:(10+i*17%52)+'%',top:(10+i*29%36)+'%'};
+        if(motionReduced())Object.assign(spark.style,end);else spark.animate([{opacity:0},{opacity:1,offset:.12},{...end,opacity:.8}],{duration:1600+i*50,delay:i*21,fill:'both'})
+      }
+      lines([['n','Ein ganzer Schwarm goldener Funken tanzt durch die Höhle.'],['hero','Gesundheit!'],['eyes','Oh, da kommt noch was!']],()=>{
+       sparks.forEach(el=>el.remove());
+       const fire=add(document.createElement('canvas'),'position:absolute;inset:0;width:100%;height:100%;z-index:9;pointer-events:none');
+       fire.width=1080;fire.height=608;
+       const g=fire.getContext('2d');g.scale(1.5,1.5);
+       const start=performance.now();
+       function breathe(now){
+        if(!fire.isConnected)return;
+        const t=motionReduced()?1.5:(now-start)/1000,L=Math.min(1,t*1.65);
+        g.clearRect(0,0,720,405);
+        const light=g.createRadialGradient(361,157,6,361,157,400);
+        light.addColorStop(0,'#ffb11b');light.addColorStop(.56,'#ec650c73');light.addColorStop(1,'#ff851400');
+        g.globalCompositeOperation='screen';g.globalAlpha=L*(.85+.05*Math.sin(t*7));g.fillStyle=light;g.fillRect(0,0,720,405);
+        g.globalAlpha=1;g.globalCompositeOperation='source-over';
+        g.fillStyle='#451917';g.beginPath();g.ellipse(489,235,8,4,.21,0,7);g.fill();
+        function tongue(k,size,color,width,glow){
+          const len=L*size*(1+.045*Math.sin(t*5+k));
+          g.beginPath();
+          for(const d of [1,-1])for(let n=0;n<=66;n++){
+            const u=d===1?n/66:1-n/66,r=u*len;
+            const x=489-255*r+7*r*Math.sin(16*r-t*8+k);
+            const y=235-38*r-144*r*r+Math.sin(k*2)*r*54+12*r*Math.sin(13*r-t*6+k);
+            const w=width*(3*(1-u)+41*Math.pow(Math.sin(Math.PI*u),.8)*Math.pow(u,.6))*(1+.19*Math.sin(27*r-t*10+k));
+            g.lineTo(x-d*w*.65,y+d*w);
+          }
+          g.closePath();g.fillStyle=color;g.shadowColor=color;g.shadowBlur=glow;g.fill();g.shadowBlur=0
+        }
+        tongue(0,1,'#ff570b',1.18,30);
+        for(let i=1;i<8;i++)tongue(i,.8+.15*Math.sin(i+t*4),'#ff8518',.63,9);
+        tongue(0,.92,'#ffbd19',.9,6);tongue(3,.81,'#ffe74e',.65,7);tongue(0,.63,'#fffada',.52,10);
+        if(!motionReduced())requestAnimationFrame(breathe)
+       }
+       breathe(start);
+       lines([['n','Flämmchen speit eine lange Flamme bis fast an die Höhlendecke.']],()=>{
+        fire.remove();
+        add(document.createElement('div'),'position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 38% 25%,#ffb43285,transparent 80%);mix-blend-mode:screen;z-index:4');
+        lines([['eyes','Da ist ja mein Feuer!'],['n','Von nun an leuchtet Flämmchen jedem den Weg, der sich in der Höhle verirrt.']],()=>{
+         review()
+        })
+       })
+      })
+    })
+   })
+  })
+ }
+ function review(){
+  mark('review');
+  say('Warum hat Flämmchen am Anfang um Hilfe gerufen?','');
+  const answers=['Weil es Angst vor der Fledermaus hatte.','Weil es sein Feuer verloren hatte.','Weil es einen Blumenstrauß wollte.'];
+  answers.forEach((a,i)=>btn(a,()=>{
+   if(i!==1){$('#feedback').textContent=i===0?'Die Fledermaus hat geholfen. Was hat Flämmchen im Dunkeln gesucht?':'Die Blumen haben Flämmchen geholfen. Was fehlte ihm vorher?';return}
+   mark('finishLine');say('Genau! Jetzt kann Flämmchen wieder Feuer speien.','');btn('Ende',finished,'action')
+  }))
+ }
+ function finished(){
+   mark('finished');say('Das kleine Würstchen hat Flämmchen geholfen!','');
+   const menu=document.createElement('div');menu.style.cssText='display:grid;gap:8px;max-width:23rem;margin:auto';
+   const fork=btn('Zur Weggabelung',showFork,'action');
+   const quit=btn('Spiel beenden',()=>{
+     saveGame();say('Bis zum nächsten Mal!','');
+     btn('Zurück zum Start',home,'action')
+   },'action');
+   menu.append(fork,quit);$('#actions').append(menu);btn('Neu spielen',restartGame)
+ }
+ if(['finished','review','finishLine'].includes(resume.step)){
+  scene(3,29);piece(cast,1,72,61,31).style.scale='-1 1';carry(59,76,20);
+  if(resume.step==='review')return review();
+  if(resume.step==='finishLine'){say('Genau! Jetzt kann Flämmchen wieder Feuer speien.','');btn('Ende',finished,'action');return}
+  return finished()
+ }
+ const stages={garden,hill,planting,outside,toolshed,shed,wall,brook,water,flight,finale};
+ if(Object.hasOwn(stages,resume.step))stages[resume.step]();else if(early)garden();else planting()
+}
+
+let meetings=0;
+
+let checkpoint=null;
+function saveGame(){
+ if(!checkpoint||!playing||rewindRunning)return;
+ try{
+  const data={pages:pages.slice(-80),checkpoint,chosen,order,selected,seedQuest,freed,meetings,places:Object.entries(destinations).map(([id,d])=>[id,visits.get(d)])};
+  writeLocal(saveKey,JSON.stringify(data,(k,v)=>v instanceof Node?undefined:v))
+ }catch{}
+}
+function begin(data=readJson(saveKey)){
+ reset(true);
+ if(!data?.checkpoint)return;
+   root.inert=false;$('#feedback').hidden=false;
+   pages=Array.isArray(data.pages)?data.pages.slice(-80):[];
+   ({chosen,order,selected,seedQuest,freed,meetings,checkpoint}=data);
+   for(const [id,d] of data.places)if(d)visits.set(destinations[id],d);
+   if(checkpoint.step==='key'||checkpoint.step==='door'){phase=checkpoint.step;render();return}
+   placeHero(true);phase='destination';setupTalk();
+   if(checkpoint.step==='fork')return showFork();
+   const dest=destinations[checkpoint.place];
+   if(checkpoint.step==='visit'&&dest){
+    landscape.innerHTML='<img class="layer" alt="" src="'+dest.image+'">';
+    const [x,y]=dest.arrival,actor=root.querySelector('.hero-shell');
+    actor.style.bottom=y+'%';actor.style.height='35%';walker.move(actor.querySelector('canvas'),x,x,{direction:dest.direction});return encounter(dest)
+   }
+   adventure(checkpoint.early,checkpoint)
+}
+window.addEventListener('pagehide',saveGame);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});
+let pages=[];
+function rememberPage(){
+ if(!playing||mainGame.hidden)return;
+ const bubble=root.querySelector(':scope > .dialogue-balloon:not(.measure)');
+ const page={n:$('#story').textContent,w:bubble?.dataset.speaker||'',q:bubble?.textContent||$('#bubble').textContent};
+ if(page.n||page.q){
+   const last=pages.at(-1);
+   if(!last||last.n!==page.n||last.w!==page.w||last.q!==page.q){
+     pages.push(page);if(pages.length>80)pages.shift()
+   }
+ }
+ updateRewindButton();
+ saveGame()
+}
+new MutationObserver(rememberPage).observe($('#actions'),{childList:true,subtree:true});
+function reset(initial=false){pages=[];$('#readBack').disabled=true;checkpoint=null;if(initial!==true&&!rewindRunning)writeLocal(saveKey,null);freed=false;seedQuest=false;$('#feedback').hidden=false;root.inert=false;meetings=0;visits.clear();cancelAnimationFrame(departureFrame);clearDialogue();releaseDialogueSpace();$('#derwisch-video')?.pause();phase='intro';selected=-1;chosen='';order=shuffle();render()}
+let audio;function chime(){try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();[660,880,1100].forEach((f,i)=>{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.07;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.26)})}catch(e){}}
+root.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(phase==='intro'&&b.dataset.chest!==undefined){selected=+b.dataset.chest;chosen=order[selected];phase='key';chime();render()}else if(phase==='door'&&b.dataset.door){if(b.dataset.door!==chosen){$('#feedback').textContent='Schau noch einmal auf das Schild am Schlüssel.';return}phase='opened';chime();b.classList.add('open');root.querySelectorAll('.door').forEach(x=>x.disabled=true);say('Die '+adj[chosen]+' Tür öffnet sich!','Was ist wohl dahinter?','Gut gemacht!','Weiter')}});
+$('#actions').onclick = event => {
+  if (event.target.closest('[data-restart]')) {
+    restartGame();
+    return;
+  }
+  if (phase === 'derwisch-arrived' && event.target.closest('[data-replay]')) {
+    playDerwisch();
+    return;
+  }
+  const route = event.target.closest('[data-path]');
+  if (phase === 'fork' && route) {
+    takePath(destinations[route.dataset.path]);
+    return;
+  }
+  if (!event.target.closest('#next')) return;
+  if (phase === 'key') {
+    phase = 'door';
+    render();
+  } else if (phase === 'opened') {
+    phase = 'garden';
+    render();
+  } else if (phase === 'garden') {
+    playDerwisch();
+  } else if (phase === 'derwisch-arrived') {
+    phase = 'derwisch-dialogue';
+    conversationStep = 0;
+    showDialogueLine();
+    turnDerwisch();
+  } else if (phase === 'derwisch-dialogue') {
+    if (conversation[conversationStep].hideKeyAfter) landscape.querySelector('.key')?.remove();
+    conversationStep++;
+    if (conversationStep < conversation.length) showDialogueLine();
+    else finishConversation();
+  } else if (phase === 'destination') {
+    showFork();
+  }
+};
+const settings=$('#fieldSettings'),range=$('#fieldRange'),displaySize=$('#fieldValue');
+const scaleKey='gartenprobe.rewindtest.spielfeld.v1';
+let customWidth=0;
+try{customWidth=Number(localStorage.getItem(scaleKey))||0}catch{}
+function showScale(){
+  const slot=window.matchMedia('(orientation:landscape) and (min-width:636px) and (max-height:650px)').matches?
+   parseFloat(getComputedStyle(root.parentElement).gridTemplateColumns):root.parentElement.clientWidth;
+  if(!slot)return;const min=Math.max(55,Math.min(100,Math.ceil(26400/slot)));
+  range.min=min;
+  const width=customWidth?Math.max(min,Math.min(customWidth,100)):0;
+  if(width)root.style.setProperty('--field-width',width+'%');
+  else root.style.removeProperty('--field-width');
+  range.value=width||Math.round(100*root.getBoundingClientRect().width/slot);
+  displaySize.textContent=width?width+' %':'Auto';
+  range.setAttribute('aria-valuetext',width?width+' Prozent':'Automatisch');
+}
+function setScale(value){
+  customWidth=value;try{localStorage.setItem(scaleKey,String(value))}catch{}
+  showScale();reserveGame()
+}
+range.oninput=()=>setScale(Number(range.value));
+$('#fieldAuto').onclick=()=>setScale(0);
+$('#fieldDone').onclick=()=>settings.open=false;
+settings.ontoggle=()=>{if(settings.open){showScale();const box=settings.querySelector('section');box.style.left='0px';const r=box.getBoundingClientRect();box.style.left=Math.min(0,innerWidth-r.right-6)+'px'}};
+document.addEventListener('pointerdown',e=>{if(!settings.contains(e.target))settings.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')settings.open=false});
+window.addEventListener('resize',showScale);
+showScale();
+@@start.js@@
+</script></body></html>
