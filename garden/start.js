@@ -74,11 +74,11 @@ function showWelcome(){
  else if(saved)ui(box,'Spielstand löschen',()=>askFirst('Spielstand löschen?','Der Spielstand ohne Namen wird entfernt.','Spielstand löschen',()=>{writeLocal(saveKey,null);showWelcome()}));
  window.scrollTo(0,0)
 }
-function launch(resume){
- endReading();
+function launch(resume,rewindPacket=null){
+ startRewindJournal(resume,rewindPacket);
  playing=true;welcome.hidden=true;mainGame.hidden=false;window.scrollTo(0,0);
  font=[0,1,2].includes(readJson(saveKey+'.font'))?readJson(saveKey+'.font'):0;
- applyFont();showScale();reserveGame();if(resume)begin();else reset();
+ applyFont();showScale();reserveGame();if(resume)begin(rewindPacket?JSON.parse(JSON.stringify(rewindPacket.base)):readJson(saveKey));else reset();
  requestAnimationFrame(()=>{showScale();alignTalk()})
 }
 function applyFont(){document.documentElement.style.setProperty('--fs',['1.14rem','1.35rem','1.55rem'][font])}
@@ -88,7 +88,6 @@ function restartGame(){
 }
 function home(){
  if(!playing)return;
- endReading();
  saveGame();playing=false;checkpoint=null;
  if(persistent){location.reload();return}
  reset(true);showWelcome()
@@ -118,49 +117,121 @@ player=profiles.some(k=>k.id===loaded?.player)?loaded.player:loaded?.player==='g
 try{localStorage.setItem('garten.writecheck','1');localStorage.removeItem('garten.writecheck')}catch{warnStorage()}
 if(player)choose(player);else pickProfile();
 
-// Page-by-page reading directly on the game screen; live game state is not rewound.
-let readHistory=null,readIndex=0,readView=null,readInert=false;
-function endReading(){
- if(!readView)return;
- readView.remove();readView=null;readHistory=null;
- mainGame.classList.remove('readingPast');root.inert=readInert;
- const copy=mainGame.querySelector('.copy');
- for(const el of copy.children)el.inert=false;
- $('#readBack').disabled=pages.length<2;
+// Experimental deterministic replay: rebuild the previous interactive page from its actual actions.
+// The ordinary saved checkpoint remains unchanged until replay has reached and verified the target.
+const rewindKey='garten.rewind.request.v1';
+let rewindJournal=[],rewindBase=null,rewindSeed=1,rewindResume=false;
+let rewindOverlay=null,rewindAvailable=false;
+try{sessionStorage.setItem(rewindKey+'.check','1');sessionStorage.removeItem(rewindKey+'.check');rewindAvailable=true}catch{}
+function rewindButtons(){
+ return Array.from(document.querySelectorAll('#scene button,#actions button')).filter(b=>
+  !b.disabled&&!b.closest('[hidden],[inert]')&&b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'&&!b.matches('[data-restart]'));
 }
-function renderReadPage(){
- const p=readHistory[readIndex];
- readView.replaceChildren();
- if(p.n){const story=document.createElement('p');story.className='story';story.textContent=p.n;readView.append(story)}
- if(p.q){const bubble=document.createElement('p');bubble.className='pastBubble';bubble.dataset.speaker=p.w;bubble.textContent=p.q;readView.append(bubble)}
- const next=ui(readView,'Weiter',()=>{
-   if(++readIndex>=readHistory.length-1){endReading();return}
-   renderReadPage()
- },'action');
- $('#readBack').disabled=readIndex===0;
- next.focus({preventScroll:true});
+function rewindLabel(b){
+ return [b.id||'',b.getAttribute('aria-label')||'',b.textContent.trim(),b.dataset.chest??'',b.dataset.door??'',b.dataset.path??'',b.className].join('|')
+}
+function rewindSnapshot(){
+ const buttons=rewindButtons();
+ const bubble=root.querySelector(':scope > .dialogue-balloon:not(.measure)');
+ const feedback=$('#feedback');
+ return {key:JSON.stringify([phase,$('#story').textContent,bubble?.dataset.speaker||'',bubble?.textContent||$('#bubble').textContent,feedback.hidden?'':feedback.textContent,buttons.map(rewindLabel)]),buttons}
+}
+function updateRewindButton(){
+ $('#readBack').disabled=rewindRunning||!rewindAvailable||!rewindJournal.length
+}
+function rememberRewindEntry(snapshot,button){
+ if(rewindRunning||!playing||!rewindAvailable||!snapshot)return;
+ const i=snapshot.buttons.indexOf(button);
+ if(i<0)return;
+ rewindJournal.push({key:snapshot.key,index:i,label:rewindLabel(button)});
+ updateRewindButton()
+}
+function rememberKnock(long,snapshot){
+ if(!snapshot)return;
+ const button=snapshot.buttons.find(b=>b.textContent.trim()===(long?'Lang':'Kurz'));
+ if(button)rememberRewindEntry(snapshot,button)
+}
+document.addEventListener('click',e=>{
+ if(rewindRunning){if(e.isTrusted){e.preventDefault();e.stopImmediatePropagation()}return}
+ if(!playing||!e.isTrusted)return;
+ const button=e.target.closest('button');
+ if(!button||button.classList.contains('drum'))return;
+ rememberRewindEntry(rewindSnapshot(),button)
+},true);
+document.addEventListener('keydown',e=>{if(rewindRunning&&e.isTrusted){e.preventDefault();e.stopImmediatePropagation()}},true);
+function startRewindJournal(resume,packet){
+ if(packet){
+  rewindBase=packet.base;rewindSeed=packet.seed;rewindResume=packet.resume;
+  rewindJournal=[];gameRandomState=rewindSeed;return
+ }
+ rewindBase=resume?readJson(saveKey):null;
+ rewindResume=!!resume;rewindSeed=crypto.getRandomValues(new Uint32Array(1))[0]||1;
+ gameRandomState=rewindSeed;rewindJournal=[];updateRewindButton()
+}
+function showRewindOverlay(message){
+ if(!rewindOverlay){
+  rewindOverlay=document.createElement('div');
+  rewindOverlay.style.cssText='position:fixed;inset:0;z-index:10000;background:#f1f0e5;display:grid;place-content:center;text-align:center;padding:24px;color:#26382d;font:inherit';
+  rewindOverlay.setAttribute('role','status');
+  document.body.append(rewindOverlay)
+ }
+ rewindOverlay.textContent=message
 }
 function readPrevious(){
- if(!readView){
-  if(pages.length<2)return;
-  readHistory=pages.slice();readIndex=readHistory.length-1;
-  readInert=root.inert;root.inert=true;
-  const copy=mainGame.querySelector('.copy');
-  for(const el of copy.children)el.inert=true;
-  readView=document.createElement('div');readView.className='inlineRead';readView.setAttribute('aria-live','polite');copy.append(readView);
-  mainGame.classList.add('readingPast');
+ if(rewindRunning||!rewindAvailable||!rewindJournal.length)return;
+ const target=rewindJournal.at(-1),entries=rewindJournal.slice(0,-1);
+ const request={player,base:rewindBase,seed:rewindSeed,resume:rewindResume,target,entries};
+ try{
+  saveGame();
+  sessionStorage.setItem(rewindKey,JSON.stringify(request));
+  rewindRunning=true;updateRewindButton();showRewindOverlay('Eine Seite zurück …');
+  location.reload()
+ }catch{
+  rewindRunning=false;updateRewindButton();
+  modal('Zurück','Diese Seite kann auf diesem Gerät nicht wiederhergestellt werden. Dein Spielstand bleibt erhalten.');
+  ui(bodyPanel,'Weiter',()=>panel.close(),'primary')
  }
- if(readIndex>0){readIndex--;renderReadPage()}
 }
-const readStyle=document.createElement('style');
-readStyle.textContent=`
- main.readingPast .copy > :not(.inlineRead){display:none!important}
- main.readingPast #scene > .dialogue-balloon:not(.measure){visibility:hidden!important}
- .inlineRead .pastBubble{font-size:var(--fs,1.14rem);line-height:1.4;margin:8px 0;overflow-wrap:break-word}
- .inlineRead .action{display:block;margin:8px auto;padding:10px 24px}
-`;
-document.head.append(readStyle);
+const rewindDelay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function waitForRewindPage(entry){
+ const end=performance.now()+45000;
+ while(performance.now()<end){
+  const current=rewindSnapshot();
+  if(current.key===entry.key&&rewindLabel(current.buttons[entry.index]||document.createElement('button'))===entry.label)return current.buttons[entry.index];
+  await rewindDelay(25)
+ }
+ throw Error('Die frühere Seite stimmt nicht mit dem aufgezeichneten Zustand überein.')
+}
+async function replayRewind(packet){
+ rewindRunning=true;
+ showRewindOverlay('Eine Seite zurück …');
+ try{
+  if(packet.player!==player)throw Error('Das Spielprofil hat sich geändert.');
+  if(!Array.isArray(packet.entries)||!packet.target)throw Error('Ungültiger Rücksprung.');
+  launch(packet.resume,packet);
+  for(const entry of packet.entries){
+   const button=await waitForRewindPage(entry);
+   button.click();await rewindDelay(20)
+  }
+  await waitForRewindPage(packet.target);
+  rewindJournal=packet.entries;
+  rewindRunning=false;rewindOverlay.remove();rewindOverlay=null;
+  updateRewindButton();saveGame();showScale();reserveGame();alignTalk()
+ }catch(error){
+  console.warn('Rücknavigation:',error);
+  // No replay checkpoint has been persisted. A normal reload restores the saved task.
+  playing=false;rewindRunning=false;rewindJournal=[];updateRewindButton();
+  showRewindOverlay('Die vorige Seite konnte nicht vollständig wiederhergestellt werden. Dein zuletzt gespeicherter Spielstand bleibt erhalten.');
+  ui(rewindOverlay,'Zum gespeicherten Spielstand',()=>location.reload(),'primary')
+ }
+}
 $('#readBack').onclick=readPrevious;
+function startPendingRewind(){
+ if(!rewindAvailable)return;
+ let packet;
+ try{const raw=sessionStorage.getItem(rewindKey);if(!raw)return;sessionStorage.removeItem(rewindKey);packet=JSON.parse(raw)}catch{return}
+ replayRewind(packet)
+}
 const measurementLines=["Aber wer hat dann vorher gerufen?", "Ach, ich habe das Wasser vergessen!", "Andere Geister kommen aus einer Flasche.", "Da hängen ja Zettel an den Türen!", "Danke, jetzt kann ich wieder fliegen!", "Dann kann ich endlich wieder suchen!", "Dann muss ich noch mal ins Gartenhäuschen.", "Dann versuch doch mal das Gegenteil!", "Daraus wächst eine Leuchtblume.", "Das macht der schon den ganzen Tag.", "Den Leuchtsamen habe ich doch schon auf der Blumenwiese gefunden!", "Deshalb habe ich doch um Hilfe gerufen!", "Die Schlinge ist eine Schlaufe aus Wolle. Schau links vom gelben Stein.", "Die wird noch mal wichtig sein!", "Du bist ein DRACHE und brauchst Licht?!", "Du hast doch bestimmt wieder eine Frage.", "Du trennst mir ja den ganzen Schal auf!", "Eine Ranke ist ein Teil einer Pflanze, der sich um etwas windet.", "Flitzi, hast du ein Feuerzeug?", "Geht das auch ohne Leuchtsamen?", "Hast du vielleicht ein bisschen Licht dabei?", "Hast du vorhin am Brunnen um Hilfe gerufen?", "Heute hatte ich wohl Glück, dass du vorbeigekommen bist.", "Huch, die Blumen kitzeln in der Nase!", "Ich bin Flitzi, der Geist aus der Häkelnadel.", "Ich bin doch aus Wolle, soll ich mich verbrennen?", "Ich bin hier, um dir zu helfen.", "Ich dachte, am anderen Ende hängt ein Schatz.", "Ich glaube, ich hätte heute Morgen auf das zweite Brötchen verzichten sollen.", "Ich hab nicht mal eine Hosentasche.", "Ich habe doch nur einen Samen eingepflanzt!", "Ich habe erst gerufen, als du über den Faden gestolpert bist.", "Ich hole den Leuchtsamen aus dem Garten!", "Ich komme aus einer Häkelnadel.", "Ich könnte ein Feuer anzünden.", "Ich schaue mal im Gartenhäuschen nach.", "Ich wollte eine Abkürzung nehmen.", "Je mehr ich ziehe, desto fester sitzen die Dinger!", "Kann ich dir irgendwie helfen?", "Kannst du meinen Schal befreien?", "Könntest du mich vielleicht befreien?", "Meine Oma nennt mich auch immer „Schatz“!", "Merk dir die Farbe, die auf deinem Schlüsselanhänger steht.", "Und ich habe mein Feuer verloren.", "Und mein Schlafanzug ist gerade erst trocken.", "Und seitdem suchst du es im Dunkeln?", "Und wer hilft hier eigentlich wem?", "Und wie du siehst, bin ich aus Wolle gemacht!", "Vergleiche die Farbe auf deinem Anhänger mit den Hinweisen auf den Zetteln.", "Vielleicht sollte ich mal antworten.", "Von hier sehen alle Türen gleich aus.", "Wo hast du es denn zuletzt gesehen?", "Zum Glück ist der Weg schon frei!"];
 let measuredFor='';
 function reserveGame(){
@@ -194,3 +265,4 @@ function reserveGame(){
 window.addEventListener('resize',reserveGame);
 document.fonts.ready.then(()=>{measuredFor='';reserveGame()});
 new ResizeObserver(reserveGame).observe(root);
+startPendingRewind();
