@@ -84,3 +84,11 @@ Die Auftraggeberin genehmigt die separate öffentliche Testseite unter https://h
 ## 13.12.2026 · Einheitliche Leseschrift
 
 Auftraggeberin bestätigt erneut die Originalschrift Andika aus Lese-Domino (Regular/Bold, einstöckiges g). Originaldateien samt SIL OFL unverändert übernommen, Git-Blob-Prüfsummen identisch mit Lese-Domino. Lokal eingebunden, einschließlich Überschriften und Bedienelementen; Schrift- und Spielfeldzoom unverändert. Offline-Build und beide Pages-Loader angepasst. Commits main `fb1e202ebaeed0a37578b9dc9b47b926cbd6e312`, ruecknavigation-test `8a31cf751451d6331d42da300ddbc4bea3ec06f8`, gh-pages `0a0bc00aad41a2b8a8cab0989c0d2460ffadfdc8`. Online-Auslieferung und Sichtprüfung auf Geräten noch offen.
+
+## 13.12.2026 · Namensentscheidung nach erster Schutzrechtsprüfung
+
+Heike bestätigt: Der bisher Flitzi genannte Geist aus der Häkelnadel heißt künftig **Häkelgeist**. Diese Entscheidung ersetzt die frühere Namensfestlegung; Figur und Funktion bleiben unverändert. Die öffentliche Vorrecherche ergab keine offensichtlichen Konflikte, eine vollständige amtliche Markenähnlichkeitsprüfung steht noch aus.
+
+**Offener Arbeitsauftrag:** Alle aktuellen Spieltexte, Dialoge (einschließlich Artikel und grammatischer Anpassungen), Hilfemenüs, sichtbaren Bezeichnungen, Dokumentationen und Tests auf den neuen Namen abstimmen; aktive Vorschauvarianten konsistent halten, historische Stände unverändert bewahren. Interne IDs und Speicherkompatibilität berücksichtigen. Umsetzung, Build, Browser- und Gerätetests noch offen. Keine Veröffentlichung beauftragt.
+
+Der bisherige Drachenname Flämmchen soll wegen einer auffälligen Übereinstimmung mit einem bestehenden Kinderbuch überprüft und gegebenenfalls ersetzt werden. Neuer Name noch nicht beschlossen; vor Vorschlägen öffentliche Namens- und Markenrecherche, amtliche Registerprüfung soweit möglich.
