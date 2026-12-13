@@ -134,6 +134,8 @@ if __name__=="__main__":
     try:
         with sync_playwright() as pw:
             browser=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM"),args=["--no-sandbox"])
+            from test_install import run_install
+            run_install(browser)
             for portrait in (False,True):
                 run(browser,f"http://127.0.0.1:{server.server_port}/Gartenabenteuer.html",portrait)
             browser.close()
