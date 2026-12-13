@@ -106,7 +106,7 @@ html {scrollbar-gutter:stable}
 .scene.chatting .talk.dialogue-balloon:is([data-speaker=bat],[data-speaker=eyes],[data-speaker=derwisch])::after{content:'';position:absolute;top:auto;bottom:-8px;left:var(--tip)!important;right:auto;width:13px;height:13px;background:inherit;border:0;border-right:2px solid;border-bottom:2px solid;border-color:inherit;transform:translateX(-50%) rotate(45deg)}
 .scene.chatting .talk[data-speaker=bat]{background:#fff3fa;border-color:#87395d}
 .scene.river .talk[data-speaker=hero]{background:#fffdf6}
-.scene.river .talk[data-speaker=hero]::after,.scene.batroom .talk[data-speaker=hero]::after{box-shadow:0 calc(var(--trail)*.33px) 0 0 var(--heroBg),0 calc(var(--trail)*.33px) 0 1px #44634d,0 calc(var(--trail)*.67px) 0 0 var(--heroBg),0 calc(var(--trail)*.67px) 0 1px #44634d,0 calc(var(--trail)*1px) 0 0 var(--heroBg),0 calc(var(--trail)*1px) 0 1px #44634d}
+.scene.atDoors .talk[data-speaker=hero]::after,.scene.river .talk[data-speaker=hero]::after,.scene.batroom .talk[data-speaker=hero]::after{box-shadow:0 calc(var(--trail)*.33px) 0 0 var(--heroBg),0 calc(var(--trail)*.33px) 0 1px #44634d,0 calc(var(--trail)*.67px) 0 0 var(--heroBg),0 calc(var(--trail)*.67px) 0 1px #44634d,0 calc(var(--trail)*1px) 0 0 var(--heroBg),0 calc(var(--trail)*1px) 0 1px #44634d}
 .river .findItem{position:absolute;background:transparent!important;box-shadow:none!important;border:none;padding:0;min-height:0;min-width:0;touch-action:manipulation}
 .river .findItem:focus-visible{outline:3px dashed ivory}
 html{--heroBg:#fff0a6;--heroInk:#714300}
@@ -214,7 +214,7 @@ main{display:flex;flex-direction:column}
 .seedEyes{position:absolute;left:73%;top:40%;width:11%;height:7%;display:flex;justify-content:space-around}
 .seedEyes:before,.seedEyes:after{content:'';width:36%;border-radius:50%;background:radial-gradient(circle at 30% 31%,white 0 6%,transparent 7%),radial-gradient(ellipse at 38% 50%,#17121e 0 37%,#ffec93 40%)}
 @@start.css@@
-</style></head><body>@@start.html@@<main hidden><header><h1>Das kleine Würstchen und der geheimnisvolle Garten</h1><div><button id="readBack" title="Vorige Seite nachlesen" disabled>Zurück</button><button id="goHome" aria-label="Zur Startseite">Start</button><details id="fieldSettings"><summary>Spielfeld</summary><section><label for="fieldRange">Spielfeldgröße</label><output id="fieldValue" for="fieldRange"></output><input type="range" min="55" max="100" step="1" id="fieldRange"><button id="fieldAuto">Automatisch</button><button id="fieldDone">Fertig</button></section></details><button id="size" aria-label="Schriftgröße ändern">Aa</button><button id="restart">Neu</button><button class="infoBtn" aria-label="Informationen und Kontakt" aria-haspopup="dialog">i</button></div></header><div class="game"><div class="scene" id="scene" aria-label="Gartenlandschaft"><div id="landscape"></div></div><section class="copy"><p class="story" id="story"></p><p class="bubble" id="bubble"></p><p class="feedback" id="feedback" role="status" aria-live="polite"></p><div id="actions"></div></section></div></main><script>
+</style></head><body>@@start.html@@<main hidden><header><h1>Das kleine Würstchen und der geheimnisvolle Garten</h1><div><button id="readBack" title="Zum vorigen Spielschritt" disabled>Zurück</button><button id="goHome" aria-label="Zur Startseite">Start</button><details id="fieldSettings"><summary>Spielfeld</summary><section><label for="fieldRange">Spielfeldgröße</label><output id="fieldValue" for="fieldRange"></output><input type="range" min="55" max="100" step="1" id="fieldRange"><button id="fieldAuto">Automatisch</button><button id="fieldDone">Fertig</button></section></details><button id="size" aria-label="Schriftgröße ändern">Aa</button><button id="restart">Neu</button><button class="infoBtn" aria-label="Informationen und Kontakt" aria-haspopup="dialog">i</button></div></header><div class="game"><div class="scene" id="scene" aria-label="Gartenlandschaft"><div id="landscape"></div></div><section class="copy"><p class="story" id="story"></p><p class="bubble" id="bubble"></p><p class="feedback" id="feedback" role="status" aria-live="polite"></p><div id="actions"></div></section></div></main><script>
 const A={"wall":"@@00.webp@@","garden":"@@01.webp@@","rot":"@@02.webp@@","gelb":"@@03.webp@@","blau":"@@04.webp@@","closed":"@@05.webp@@","open":"@@06.webp@@","key":"@@07.webp@@","hero":"@@08.webp@@"}; const C=['rot','gelb','blau'];const pos={"rot": {"x": 356, "y": 322, "width": 266, "height": 371, "file": "filztuer-rot.png"}, "gelb": {"x": 716, "y": 322, "width": 269, "height": 371, "file": "filztuer-gelb.png"}, "blau": {"x": 1077, "y": 322, "width": 265, "height": 371, "file": "filztuer-blau.png"}};const $=s=>document.querySelector(s);let phase='intro',selected=-1,chosen='',order=[],font=0;
 let rewindRunning=false;
 function motionReduced(){return rewindRunning||matchMedia('(prefers-reduced-motion: reduce)').matches}
@@ -418,7 +418,7 @@ floating.className='dialogue-balloon talk';floating.setAttribute('role','status'
 ruler.className='dialogue-balloon talk measure';ruler.setAttribute('aria-hidden','true');
 root.append(ruler);
 function sceneSpace(){
-  return Math.min(Math.max(0,ruler.offsetHeight+28-root.clientHeight*.18),Math.max(52,innerHeight*.135))
+  return Math.max(Math.min(72,innerHeight*.12),Math.min(Math.max(0,ruler.offsetHeight+28-root.clientHeight*.18),Math.max(52,innerHeight*.135)))
 }
 function alignTalk(){
   if(!root.classList.contains('chatting')){if(!measures)root.style.marginTop=sceneSpace()+'px';return;}
@@ -439,6 +439,9 @@ function alignTalk(){
     if(who==='hero'&&root.classList.contains('river'))top=Math.min(top,h*(Number(root.dataset.by)>60?.35:.28));
     if(who==='hero'&&root.classList.contains('batroom'))top=h*.22;
   }
+  root.classList.toggle('atDoors',['intro','door','opened'].includes(phase));
+  if(root.classList.contains('atDoors'))top=Math.min(h*.25,24);
+  if(landscape.querySelector('[aria-label="Schmetterling"]'))top=Math.min(top,h*.33);
   if(landscape.querySelector('.potBloom'))top=Math.min(top,h*.36);
   if(who==='eyes'&&Number(root.dataset.by)<60)top=h*.27;
   floating.style.setProperty('--trail',who==='hero'&&actor?Math.max(0,actor.offsetTop-top):0);
@@ -469,19 +472,19 @@ function setupTalk(){
   return active;
 }
 // Lesepause: Nur die bewusste Bestätigung gibt den Folgeschritt frei.
-function weiter(){
+function weiter(onConfirm){
   const target=$('#actions');
   return new Promise(resolve=>{
     const b=document.createElement('button');b.textContent='Weiter';b.className='action';
     target.replaceChildren(b);
-    b.onclick=e=>{e.stopPropagation();b.remove();resolve()};
+    b.onclick=e=>{e.stopPropagation();b.remove();if(onConfirm)onConfirm();resolve()};
   })
 }
-function confirmStory(){
+function confirmStory(ready){
   const target=$('#actions'), nodes=[...target.childNodes];
   const feedback=$('#feedback');feedback.hidden=true;
   root.inert=true;
-  weiter().then(()=>{feedback.hidden=false;root.inert=false;$('#story').textContent='';target.replaceChildren(...nodes)})
+  weiter().then(()=>{feedback.hidden=false;root.inert=false;$('#story').textContent='';target.replaceChildren(...nodes);ready?.()})
 }
 function wholeWords(text){
  return String(text??'').replace(/\u00ad/g,'').replace(/(\p{L})-(?=\p{L})/gu,'$1‑')
@@ -512,7 +515,50 @@ function lookAtPartner(speaker){
  canvas.dataset.talking=String(dir);
  walker.face(canvas,dir);
 }
+let caveEcho=null,echoPage=false;
+function prepareCaveEcho(){
+ if(!caveEcho){caveEcho=new Audio('data:audio/mpeg;base64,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3J+/v+ev/ctumjs2+/o/96bC8tK3R00YoUBapFqpmLliU9o5//MoxOkN2D4UADBSAIUOQh/0bOFZNHHj/3+v9cNv/iuebMbu13UHX9i39c++uf+xQFL/PR2SbXbik8b9fZJM4iK5uxOw5iSE//MoxOwJ4DYplghMBDvCsGFPErgVOqPFgagrBUFXHtYKhrLA0+/4if5FOoc/yoKgs/+sFQVBU6R+DQNA0CoKhqQK4lBoGgan//MoxP8S8K4IDBmGTaIgafVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU83lVMQU1FMy4xMDBVVVVVVVVVVVVV//MoxOgI8AYU9ABGAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVV//MoxP8TQJX0ADGGZVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVV//MoxO0P2DHsAAiGIFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVV//MoxMcAkAQAANAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVV//MoxMQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVV//MoxMQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVV//MoxMQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVV//MoxMQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//MoxMQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//MoxMQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//MoxMQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV');caveEcho.preload='auto'}
+ return caveEcho;
+}
+function stopCaveEcho(){
+ if(caveEcho){caveEcho.pause();try{caveEcho.currentTime=0}catch{}}
+}
+function playCaveEcho(){
+ if(rewindRunning)return;
+ try{const sound=prepareCaveEcho();sound.currentTime=0;sound.play().catch(()=>{})}catch{}
+}
+window.addEventListener('pagehide',stopCaveEcho);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCaveEcho()});
+function terrain(label,left,top,width,height,target,shape=''){
+ const zone=document.createElement('button');
+ zone.className='terrain';zone.setAttribute('aria-label',label);
+ Object.assign(zone.style,{left:left+'%',top:top+'%',width:width+'%',height:height+'%',clipPath:shape});
+ zone.onclick=()=>{if(target.isConnected)target.click()};
+ landscape.append(zone)
+}
+function askForHelp(hint,fun,answer,back){
+ const actions=$('#actions');
+ function option(title,fn){
+   const b=document.createElement('button');b.textContent=title;b.className='choice question';b.onclick=fn;actions.append(b)
+ }
+ function menu(){
+   say('','Was möchtest du wissen?','','','derwisch');
+   for(const [q,a] of [['Gibst du mir einen Tipp?',hint],[fun,answer]]){
+     option(q,()=>{
+       say('',q);option('Weiter',()=>{
+         say('',a,'','','derwisch');option('Weitere Fragen',menu);option('Weiter',back)
+       })
+     })
+   }
+   option('Zurück zur Aufgabe',back)
+ }
+ menu()
+}
 function say(story,bubble,feedback='',action='',speaker='hero'){
+ echoPage=false;stopCaveEcho();
+ const feedbackEl=$('#feedback');
+ if(feedback.startsWith('Richtig'))$('#story').before(feedbackEl);
+ else $('#bubble').after(feedbackEl);
  story=wholeWords(story);bubble=wholeWords(bubble);feedback=wholeWords(feedback);
  const active=setupTalk();
  if(phase==='destination'||phase==='derwisch-dialogue'||phase==='derwisch-arrived')lookAtPartner(speaker);
@@ -529,12 +575,12 @@ function revealDerwisch(video) {
   const figure = new Image();
   figure.className = 'derwisch-layer';
   figure.id = 'derwisch-figure';
-  figure.alt = 'Flitzi';
+  figure.alt = 'Häkelgeist';
   figure.src = derwischConversationPoses[1].src;
   video.cleanup?.();
   (video.closest(".derwisch-layer")||video).replaceWith(figure);
   phase = 'derwisch-arrived';
-  say('','','','Sprich mit Flitzi');
+  say('','','','Sprich mit dem Häkelgeist');
   const replay = document.createElement('button');
   replay.type = 'button';
   replay.className = 'action';
@@ -679,12 +725,12 @@ async function turnDerwisch() {
 const conversation = [
   {speaker:'hero', text:'Ja, wer bist du denn?'},
   {speaker:'derwisch', text:'Hallo!'},
-  {speaker:'derwisch', text:'Ich bin Flitzi, der Geist aus der Häkelnadel.'},
+  {speaker:'derwisch', text:'Ich bin der Häkelgeist.'},
   {speaker:'derwisch', text:'Andere Geister kommen aus einer Flasche.'},
   {speaker:'derwisch', text:'Ich komme aus einer Häkelnadel.'},
   {speaker:'derwisch', text:'Und wie du siehst, bin ich aus Wolle gemacht!'},
   {speaker:'derwisch', text:'Ich bin hier, um dir zu helfen.'},
-  {speaker:'derwisch', text:'Merk dir die Farbe, die auf deinem Schlüsselanhänger steht.', hideKeyAfter:true},
+  {speaker:'derwisch', text:'Mein erster Tipp: Merk dir die Farbe, die auf deinem Schlüsselanhänger steht.', hideKeyAfter:true},
   {speaker:'derwisch', text:'Die wird noch mal wichtig sein!'},
   {speaker:'hero', text:'Danke für den Tipp.'},
   {speaker:'hero', text:'Auf Wiedersehen!'}
@@ -824,7 +870,7 @@ function finishConversation() {
   phase='derwisch-leaving';
   say('','','');
   const figure=$('#derwisch-figure'), film=yarnCanvas();
-  
+
   const start=performance.now();
   function frame(now){
     if (!film.isConnected || phase!=='derwisch-leaving') return;
@@ -876,7 +922,7 @@ const destinations = {
   }
 };
 
-function showFork() {checkpoint={step:'fork'};
+function showFork() {checkpoint={step:'fork'};anchorRewind();
   const returning = phase === 'destination';
   phase = 'fork';
   if (returning) {
@@ -896,10 +942,15 @@ function showFork() {checkpoint={step:'fork'};
     Object.entries(destinations).map(([id, path]) =>
       `<button class="action" data-path="${id}">${path.name}</button>`
     ).join('')+'</div>';
-  confirmStory();
+  terrain('Linker Weg zum Brunnen',0,19,49,64,$('[data-path="brunnen"]'),'polygon(0 0,50% 0,52% 47%,100% 78%,100% 100%,69% 100%,0 58%)');
+  terrain('Rechter Weg zur Blumenwiese',51,35,49,48,$('[data-path="wiese"]'),'polygon(0 61%,100% 0,100% 42%,32% 100%,0 100%)');
+  const paths=landscape.querySelectorAll('.terrain');
+  paths.forEach(b=>b.disabled=true);
+  confirmStory(()=>paths.forEach(b=>b.disabled=false));
 }
 
 function takePath(destination) {
+  landscape.querySelectorAll('.terrain').forEach(el=>el.remove());
   phase = 'walking-path';
   say(destination.walking,'Wohin führt der Weg?');
   const canvas = root.querySelector('.hero-shell canvas');
@@ -970,7 +1021,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   const actions=$('#actions');
   const ball=document.createElement('button');
   ball.className='thread';
-  ball.setAttribute('aria-label','Buntes Wollknäuel – Flitzi fragen');
+  ball.setAttribute('aria-label','Buntes Wollknäuel – Den Häkelgeist fragen');
   ball.style.left=well?'14%':'72%';
   ball.style.top=well?'54%':'79%';
   const wool=document.createElement('canvas');
@@ -980,10 +1031,10 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   const spirit=new Image();
   spirit.src=derwischConversationPoses[1].src;
   spirit.className='derwisch-layer friend';
-  spirit.alt='Flitzi';
+  spirit.alt='Häkelgeist';
   spirit.hidden=true;
   landscape.append(ball,spirit);
-  
+
   function button(label,fn,style='choice',parent=actions){
     const b=document.createElement('button');
     b.className=style;b.textContent=wholeWords(label);b.onclick=fn;parent.append(b);return b;
@@ -1085,9 +1136,9 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     }
     c.restore();
   }
-  function lift(){
+  function lift(note){
     ball.disabled=true;
-    say('Die Kurbel dreht sich. Der Eimer kommt nach oben.','');
+    say('Die Kurbel dreht sich. Der Eimer kommt nach oben.','',note);
     const start=performance.now();
     function frame(now){
       if(!film.isConnected)return;
@@ -1156,14 +1207,15 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   }
   function decide(){
     outside();state.route='';
-    say('Die Leiter führt hinunter. Die Ranke wächst zum Rankengarten.rewindtest.','Wohin soll ich gehen?');
+    say('Die Leiter führt hinunter. Die Ranke wächst zum Rankengarten.','Wohin soll ich gehen?');
     const paths=document.createElement('div');paths.className='paths';actions.append(paths);
     button('Ich steige in den Brunnen.',()=>result('down'),'action',paths);
-    button('Ich gehe in den Rankengarten.rewindtest.',()=>result('garden'),'action',paths);
+    button('Ich gehe in den Rankengarten.',()=>result('garden'),'action',paths);
     button('Noch einmal hineinschauen',()=>{inside(true);say('Die Leiter führt tief in den Brunnen hinab.','');button('Weiter',decide,'action')});
     button('Zur Weggabelung',showFork);confirmStory();
   }
   function descend(){
+    prepareCaveEcho();
     const person=hero.querySelector('canvas');
     const box=new Image();
     box.src=A.closed;box.alt='Schatztruhe';
@@ -1225,12 +1277,12 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         progress.n++;progress.order=null;
         button(progress.n===3?'Truhe öffnen':'Nächstes Rätsel',()=>{star.remove();if(progress.n===3)openBox();else clue()},'action');
       },'choice',grid);
-      button('Flitzi fragen',help,'action');back();
+      button('Den Häkelgeist fragen',help,'action');back();
     }
     function help(){
       ball.hidden=true;spirit.dataset.leaving='';spirit.hidden=false;
       say('','Was möchtest du wissen?','','','derwisch');
-      for(const [q,a] of [['Was soll ich machen?','Setze die Wörter zusammen und prüfe, welches zum Rätsel passt.'],['Gibst du mir einen Tipp?',puzzles[progress.n][4]],['Hast du auch „Hilfe!“ gehört?','Ja, das kam von dort hinten!']]){
+      for(const [q,a] of [['Was soll ich machen?','Setze die Wörter zusammen und prüfe, welches zum Rätsel passt.'],['Gibst du mir einen Tipp?',puzzles[progress.n][4]],['Hast du am Brunnen auch den Hilferuf gehört?','Ja, er kam aus der Höhle.']]){
         button(q,()=>question(q,()=>{say('',a,'','','derwisch');button('Weiter zum Rätsel',clue,'action');button('Weitere Fragen',help)}),'choice question');
       }
       button('Danke, ich versuche es noch mal.',clue);
@@ -1347,6 +1399,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
           stage.replaceChildren(rope);stage.style.overflow='hidden';next.style.visibility='hidden';
           const layer=(z)=>{const a=document.createElement('canvas');a.className='layer';a.width=1672;a.height=941;a.style.zIndex=z;stage.append(a);return a.getContext('2d')};
           const water=layer(1),bird=layer(2);
+          bird.canvas.setAttribute('aria-label','Fledermaus');
           const poses=document.createElement('canvas');poses.width=1254;poses.height=555;
           const stitch=poses.getContext('2d');stitch.drawImage(pieces,0,0);
           for(const x of [322,930]){
@@ -1421,9 +1474,12 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
           requestAnimationFrame(frame);
           const wait=ms=>new Promise(r=>setTimeout(r,rewindRunning?Math.min(20,ms):ms));
           const live=()=>stage.isConnected&&root.classList.contains('river');
-          async function tween(ms,fn){
+          async function tween(ms,fn,flight=false){
             await new Promise(done=>{let start;function step(now){
               if(!live())return done();start??=now;const p=motionReduced()?1:Math.min(1,(now-start)/ms);
+              if(flight&&motionReduced()&&!rewindRunning){
+                fn(.5);setTimeout(()=>{if(live())fn(1);done()},1050);return
+              }
               fn(p);if(p<1)requestAnimationFrame(step);else done()
             }requestAnimationFrame(step)});
           }
@@ -1435,10 +1491,11 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             button('Weiter',lines.length===1?end:()=>talk(lines.slice(1),end),'action')
           }
           function sound(){
+            if(rewindRunning)return;
             try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch{}
           }
           function knock(){
-            if(!audio)return ()=>{};
+            if(rewindRunning||!audio)return ()=>{};
             const rate=audio.sampleRate,b=audio.createBuffer(1,rate,rate),out=b.getChannelData(0);
             let low=0;
             for(let i=0;i<rate;i++){
@@ -1534,15 +1591,60 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
               say('Das kleine Würstchen geht bis ans Wasser.','');
               walker.move(person,16,29,{onArrival:async()=>{
                 if(!live())return;
-                await tween(900,p=>{person.style.transform='rotate('+14*Math.sin(Math.PI*p)+'deg)';hero.style.left='29%'});
-                if(!live())return;person.style.transform='';await weiter();
-                talk([['hero','Ganz schön tief.'],['hero','Und mein Schlafanzug ist gerade erst trocken.'],['bat','Kann ich dir irgendwie helfen?']],()=>ask(0))
+                say('Das kleine Würstchen steht am Ufer.','Wie tief ist das Wasser?');
+                button('Vom Ufer aus nachsehen',()=>testWater(false));
+                button('Ins Wasser hüpfen',()=>testWater(true))
               }})
+            })
+          }
+          async function testWater(wet){
+            say('','');faceTravel(hero,1);
+            if(wet){
+              const splash=document.createElement('canvas');
+              splash.width=1000;splash.height=563;splash.className='splash';
+              splash.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:12;pointer-events:none';
+              root.append(splash);
+              const g=splash.getContext('2d');
+              function spray(q){
+                g.clearRect(0,0,1000,563);
+                g.globalAlpha=Math.min(1,(1-q)*3);
+                for(let j=0;j<3;j++){
+                  g.strokeStyle=['#a5fff4','#ffffff','#46dbe9'][j];g.lineWidth=3;
+                  g.beginPath();g.ellipse(452,471,24+q*58+j*9,4+q*10+j*3,0,0,7);g.stroke()
+                }
+                for(let i=0;i<24;i++){
+                  const t=Math.max(0,(q-i%4*.04)*1.14);
+                  const x=452+(i%2?1:-1)*(20+t*(32+i*3)),y=469-(220+i%7*42)*t*(1-t);
+                  if(y>480)continue;
+                  oval(g,x,y,3+i%4,6+i%5,'#4adade');oval(g,x-1,y-2,2,3,'#ecffff')
+                }
+              }
+              function jump(x,bottom,clip){
+                hero.style.left=x+'%';hero.style.bottom=bottom+'%';
+                person.style.clipPath='inset(0 0 '+clip+'% 0)'
+              }
+              await tween(680,t=>{bx=42+17*t;by=46-10*t;jump(29+16*t,15+12*Math.sin(Math.PI*t)-10*t*t,36*Math.max(0,(t-.8)*5))});
+              if(!live())return;
+              await tween(490,t=>spray(.48*t));
+              if(!live())return;
+              faceTravel(hero,-1);
+              if(motionReduced()&&!rewindRunning)await wait(850);
+              await tween(730,t=>{spray(.48+.52*t);jump(45-16*t,5+10*t+19*Math.sin(Math.PI*t),36*Math.max(0,1-t*6))});
+              splash.remove();person.style.clipPath='';
+              if(!live())return;
+            }else{
+              await tween(900,p=>{person.style.transform='rotate('+14*Math.sin(Math.PI*p)+'deg)'});
+              if(!live())return;person.style.transform=''
+            }
+            talk([['hero','Ganz schön tief.'],['hero',wet?'Und jetzt ist mein Schlafanzug nass.':'Ich will meinen Schlafanzug nicht nass machen.']],async()=>{
+              actions.replaceChildren();faceTravel(hero,1);
+              if(wet)await tween(480,p=>{bx=59-17*p;by=36+10*p});
+              if(live())talk([['bat','Kann ich dir irgendwie helfen?']],()=>ask(0))
             })
           }
           const menus=[
             [['Kannst du schwimmen?','Keine Ahnung.','Ich fliege meistens.'],['Weißt du, wer da drüben wohnt?','Nein.','Aber schnarchen kann er ganz ausgezeichnet.'],['Kannst du mich hinüberfliegen?','Na klar!','Du hast schließlich meinen Schal gerettet.']],
-            [['Warum brauchst du Licht?','Ich habe hier etwas verloren.','Und im Dunkeln finde ich es nicht wieder.'],['Kannst du die Kristalle zum Leuchten bringen?','Ich hab’s schon mit Kitzeln versucht.','Die glitzern nur.'],['Wo bekomme ich Licht her?','Vielleicht hilft uns ein Leuchtsamen.','Im Garten soll es noch einen geben.','Aber der ist schwer zu finden.']]
+            [['Warum brauchst du Licht?','Ich habe hier etwas verloren.','Und im Dunkeln finde ich es nicht wieder.'],['Kannst du die Kristalle zum Leuchten bringen?','Ich hab’s schon mit Kitzeln versucht.','Die glitzern nur.'],['Wo bekomme ich Licht her?','Vielleicht hilft uns ein Leuchtsamen.',...(visits.get(destinations.wiese)?.hasSeed?[]:['Im Garten soll es noch einen geben.','Aber der ist schwer zu finden.'])]]
           ];
           const asked=[new Set(),new Set()];
           function ask(k){
@@ -1564,7 +1666,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             })
           }
           async function cross(){
-            person.style.scale='1';
+            faceTravel(hero,1);
             await readFirst('Die Fledermaus packt das kleine Würstchen am Schlafanzug.');if(!live())return;
             await tween(850,p=>{bx=42-16*p;by=46+8*p});if(!live())return;
             fly=true;
@@ -1588,10 +1690,10 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             await tween(3500,p=>{
               const a=p*p*(3-2*p),h=Math.sin(Math.PI*p);
               pose(29+44*a,26*h,-18*h+6*Math.sin(p*6*Math.PI),-.3*Math.min(1,p*3))
-            });
-            if(!live())return;fly=false;person.style.transform='';
+            },true);
+            if(!live())return;fly=false;person.style.transform='';faceTravel(hero,1);
             hero.style.filter='drop-shadow(0 3px 2px #34182d55)';
-            const shadow=document.createElement('div');shadow.style.cssText='position:absolute;left:69%;width:8%;bottom:18%;height:2.5%;border-radius:50%;background:#49221973;filter:blur(2px);z-index:1';stage.append(shadow);
+            const shadow=document.createElement('div');shadow.style.cssText='position:absolute;left:69%;width:8%;bottom:18%;height:2.5%;border-radius:50%;background:#49221973;filter:blur(2px);z-index:1';shadow.className='bankShadow';stage.append(shadow);
             
             await tween(650,p=>{bx=70-32*p;by=50+18*p});if(!live())return;
             progress.river='across';saveGame();
@@ -1601,7 +1703,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
           function endRiver(){
             if(visits.get(destinations.wiese)?.hasSeed){
               seedQuest=true;
-              talk([['hero','Moment mal!'],['hero','Den Leuchtsamen habe ich doch schon auf der Blumenwiese gefunden!'],['eyes','Hast du ihn dabei?'],['hero','Na klar!']],()=>{line('hero','Wo pflanze ich ihn am besten ein?');button('Flitzi fragen',()=>adventure(),'action')});return
+              talk([['hero','Moment mal!'],['hero','Den Leuchtsamen habe ich doch schon auf der Blumenwiese gefunden!'],['eyes','Hast du ihn dabei?'],['hero','Na klar!']],()=>{line('hero','Wo pflanze ich ihn am besten ein?');button('Den Häkelgeist fragen',()=>adventure(),'action')});return
             }
             walker.face(person,-1);
             ball.hidden=false;ball.disabled=false;ball.style.left='16%';ball.style.top='80%';
@@ -1609,29 +1711,34 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             function choices(){
               line('hero','Was könnte hilfreich sein?');
               const ideas=[
-                ['Flitzi fragen, ob er ein Feuerzeug hat',[['hero','Flitzi, hast du ein Feuerzeug?'],['derwisch','Nein!'],['derwisch','Ich bin doch aus Wolle, soll ich mich verbrennen?']]],
+                ['Den Häkelgeist fragen, ob er ein Feuerzeug hat',[['hero','Häkelgeist, hast du ein Feuerzeug?'],['derwisch','Nein!'],['derwisch','Ich will doch meine Wolle nicht versengen!']]],
                 ['Den Leuchtsamen aus dem Garten holen',[['hero','Ich hole den Leuchtsamen aus dem Garten!'],['derwisch','Genau!'],['derwisch','Daraus wächst eine Leuchtblume.'],['eyes','Dann kann ich endlich wieder suchen!']]],
                 ['Ein Feuer anzünden',[['hero','Ich könnte ein Feuer anzünden.'],['derwisch','Mit dem Holz da drüben?'],['derwisch','Das ist viel zu nass!']]]
               ];
+              if(tried.has(0))button('Was heißt „versengen“?',()=>{
+                talk([['hero','Was heißt „versengen“?'],['derwisch','Wenn meine Wolle zu nah ans Feuer kommt, brennt sie an den Spitzen ein bisschen an.'],['derwisch','Das nennt man versengen.'],['hero','Dann bleib lieber ein Stück vom Feuer weg!']],choices)
+              },'choice question');
               ideas.forEach(([label,lines],i)=>{
                 if(tried.has(i))return;
                 button(label,()=>{
                   tried.add(i);
                   talk(lines,i===1?()=>{
                     seedQuest=true;
-                    talk([['hero','Auf in den Garten!'],['derwisch','Ich fliege schon mal vor!']],()=>{
-                      button('Zurück in den Garten',async()=>{
-                      const departureButton=actions.querySelector('button');if(departureButton)departureButton.disabled=true;
-                      if(!motionReduced()&&!spirit.hidden){
-                        const motion=spirit.animate([{translate:'0 0',opacity:1},{translate:'-45% -85%',opacity:1,offset:.55},{translate:'-70% -230%',opacity:0}],{duration:1000,easing:'ease-in',fill:'forwards'});
-                        try{await motion.finished}catch{}if(!live())return;spirit.hidden=true;motion.cancel()
-                      }
-                      spirit.hidden=true;person.style.scale='';await readFirst('Die Fledermaus trägt das kleine Würstchen zurück ans andere Ufer.');if(!live())return;
-                      hero.style.left='22%';hero.style.bottom='15%';bx=38;by=43;
+                    talk([['hero','Auf in den Garten!']],()=>departWithGhost(spirit,actions,async()=>{
+                      faceTravel(hero,-1);
+                      await readFirst('Die Fledermaus trägt das kleine Würstchen zurück ans andere Ufer.');if(!live())return;
+                      stage.querySelector('.bankShadow')?.remove();
+                      fly=true;
+                      await tween(650,p=>{bx=38+38*p;by=68-18*p});
+                      await tween(3100,p=>{
+                        const u=p*p*(3-2*p),x=73-51*u,h=4*(1-u)+23*Math.sin(Math.PI*p);
+                        hero.style.left=x+'%';hero.style.bottom=15+h+'%';bx=x+3;by=54-h
+                      },true);
+                      if(!live())return;
+                      fly=false;await tween(500,p=>{bx=25+13*p;by=54-11*p});if(!live())return;
                       await readFirst('Das kleine Würstchen läuft zur Leiter und klettert hinauf.');if(!live())return;
-                      root.classList.remove('river');showFork()
-                      },'action');
-                    })
+                      progress.river='bank';root.classList.remove('river');showFork()
+                    }))
                   }:choices)
                 },'choice question')
               });
@@ -1643,16 +1750,16 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
               Object.assign(spirit.style,{left:'15%',bottom:'12%',height:'43%',scale:'-1 1',transformOrigin:'0% 95%'});
               spirit.src=derwischConversationPoses[1].src;spirit.hidden=false;
               if(!motionReduced())spirit.animate([{opacity:0,translate:'0 25%'},{opacity:1,translate:'0 0'}],{duration:420});
-              talk([['derwisch','Du hast doch bestimmt wieder eine Frage.'],['hero','Geht das auch ohne Leuchtsamen?'],['derwisch','Was fällt dir denn ein?']],choices)
+              talk([['derwisch','Wie kann ich dir helfen?'],['hero','Geht das auch ohne Leuchtsamen?'],['derwisch','Was fällt dir denn ein?']],choices)
             }
             ball.onclick=summon;
-            line('hero','Ob Flitzi noch eine andere Möglichkeit weiß?');
-            button('Flitzi rufen',summon,'action')
+            line('hero','Ob der Häkelgeist noch eine andere Möglichkeit weiß?');
+            button('Den Häkelgeist rufen',summon,'action')
           }
           if(progress.river){
             open=1;log=false;const over=progress.river==='across';
             hero.style.left=over?'73%':'29%';hero.style.bottom=over?'19%':'15%';
-            if(over){bx=38;by=68;return ask(1)}
+            if(over){faceTravel(hero,1);bx=38;by=68;return ask(1)}
             return ask(0)
           }
           say('Hinter dem Wasserfall hört das kleine Würstchen ein Klopfen.','');
@@ -1667,15 +1774,15 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         function task(note='Tippe auf den passenden Stein.'){
           lock();draw();say('',steps[n][1],note,'','bat');
           targets.forEach((b,i)=>b.hidden=loose(i));ball.hidden=false;ball.disabled=false;
-          button('Flitzi fragen',hint,'action');button('Zurück zum Brunnenrand',leaveBat);
+          button('Den Häkelgeist fragen',hint,'action');button('Zurück zum Brunnenrand',leaveBat);
         }
         function hint(){
           lock();spirit.hidden=false;
           
-          say('',steps[n][2],'','','derwisch');button('Noch einmal lesen',()=>task(),'action');
+          askForHelp(steps[n][2],'Kannst du den Stein anheben?','Nein, der ist mir zu schwer! Denk dir was anderes aus!',()=>task());
         }
         function choose(i){
-          if(i!==steps[n][0])return task(steps[n][2]);
+          if(i!==steps[n][0])return task('Lies noch einmal, welcher Stein gemeint ist.');
           lock();progress.loops=++n;saveGame();draw();
           if(n<3)return task();
           say('Die letzte Schlinge löst sich. Die Fledermaus wickelt den Faden auf.','');
@@ -1734,7 +1841,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       spirit.src=derwischConversationPoses[1].src;spirit.style.left='51%';
       if(progress.orderRocks)return followYarn(yarnCanvas());if(progress.n===3)return openBox();
       if(progress.n)return clue();
-      say('','Ist da unten jemand?');button('Weiter',()=>{say('','Da steht ja eine Truhe!');button('Weiter',()=>{say('Auf der Truhe steht etwas geschrieben.','Drei Wörter öffnen meinen Deckel.','','',null);
+      say('','Ist hier unten jemand?');echoPage=true;playCaveEcho();button('Weiter',()=>{say('','Da steht ja eine Truhe!');button('Weiter',()=>{say('Auf der Truhe steht etwas geschrieben.','Drei Wörter öffnen meinen Deckel.','','',null);
       button('Erstes Rätsel lesen',clue,'action');back();confirmStory()},'action')},'action');
     }
     function land(){
@@ -1742,8 +1849,8 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       film.getContext('2d').clearRect(0,0,1672,941);film.style.zIndex='4';
       landscape.insertBefore(bg,film);bg.style.zIndex='2';landscape.append(box);
       hero.style.opacity='1';hero.style.left='13.5%';
-      say('Knapp über dem Wasser entdeckt das kleine Würstchen einen Eingang in der Brunnenwand.','');
-      walker.away(person,()=>{if(film.isConnected)walker.move(person,13.5,35,{groundAt:(el,x)=>el.style.bottom=(25-(x-13.5)*.51)+'%',onArrival:()=>weiter().then(arrive)})},{startBottom:96,endBottom:25,startHeight:38,endHeight:38,cycles:3});
+      say('Kurz über dem Wasser entdeckt das kleine Würstchen einen Eingang in der Brunnenwand.','');
+      walker.away(person,()=>{if(film.isConnected)walker.move(person,13.5,35,{groundAt:(el,x)=>el.style.bottom=(25-(x-13.5)*.51)+'%',onArrival:()=>weiter(arrive)})},{startBottom:96,endBottom:25,startHeight:38,endHeight:38,cycles:3});
     }
     say('Das kleine Würstchen klettert die Leiter hinunter.','');
     weiter().then(()=>bg.decode()).then(land).catch(()=>{if(film.isConnected)exitCave()});
@@ -1753,20 +1860,20 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     if(route==='down'){
       inside(true);return descend();
     }else{
-      state.route='';outside();say('Das kleine Würstchen folgt der grünen Ranke zum Rankengarten.rewindtest.','');
+      state.route='';outside();say('Das kleine Würstchen folgt der grünen Ranke zum Rankengarten.','');
       button('Weiter',()=>adventure(true),'action')
     }
   }
   function board(note=''){
     if(well){
       paint(state.raised?1:0);
-      if(state.step===3&&!state.raised)return lift();
+      if(state.step===3&&!state.raised)return lift(note);
     }
     if(well&&done()){
       ball.hidden=true;
       if(state.route)return result(state.route);
       if(state.discovered)return decide();
-      say('Am Eimer hängt eine grüne Ranke. Plötzlich hört das kleine Würstchen eine Stimme.','Hilfe!');
+      say('Am Eimer hängt eine grüne Ranke. Plötzlich hört das kleine Würstchen eine Stimme.','Hilfe!',note);
       button('Weiter',approach,'action');
       return;
     }else{say(state.introduced?'':place.story,task(),note,'',null);state.introduced=true}
@@ -1820,7 +1927,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         if(state.open.length===2)button('Karten umdrehen',()=>{state.open=[];board()});
       }
     }
-    button('Flitzi fragen',ask,'action');
+    button('Den Häkelgeist fragen',ask,'action');
     button('Zur Weggabelung',showFork,'choice');
   }
   function question(q,answer){
@@ -1847,7 +1954,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       {transform:'translateX(-50%)',opacity:1}];
     const motion=lastMotion=spirit.animate(frames,opts);
     wool.animate([{transform:'none',opacity:1},{offset:.4,transform:'rotate(280deg) scale(.15)',opacity:0},{opacity:0}],opts);
-    ball.disabled=true;
+    ball.disabled=open;
     motion.onfinish=()=>{if(motion!==lastMotion)return;spirit.dataset.leaving='';spirit.hidden=!open;ball.hidden=open;ball.disabled=false};
 
   }
@@ -1860,34 +1967,32 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   }
   function menu(page=0,answer='Was möchtest du wissen?'){
     line(answer);
-    const tips=done()?['Du kannst jetzt zur Weggabelung zurückgehen.']:well?
-      ['Schau dir das Wort in den Anführungszeichen an.','Sag das Wort einmal laut.','Probiere der, die und das vor dem Wort aus.']:
-      ['Merke dir, wo das Bild liegt.', 'Suche die Karte mit dem passenden Wort.', 'Drehe zwei verschiedene Karten um und vergleiche sie.'];
+    // Only the well uses this menu. The meadow has its own card and leaf hints.
+    const tips=['Schau dir das Wort in den Anführungszeichen an.','Sag das Wort einmal laut.','Probiere der, die und das vor dem Wort aus.'];
     const questions=[
-      [['Wer bist du noch mal?','Ich bin Flitzi, der Geist aus der Häkelnadel!'],['Was soll ich hier machen?',well&&done()?'Hör mal, da ruft jemand um Hilfe!':done()?'Hier hast du schon alles geschafft!':well?'Setze der, die oder das vor das Wort.':'Decke ein Wort und das passende Bild auf.'],['Kannst du mir einen Tipp geben?',tips[0],0]],
-      well?[['Kannst du schwimmen?','Ich kann hervorragend untergehen!'],['Kann ich dich nicht in die Hosentasche stecken?',['In welche denn?','Ach so …','Genau.']]]:
-      [['Was kitzelt dich da?','Ein Schmetterling ist auf meiner Nase gelandet!'],['Schläfst du auch als Wollknäuel?','Klar, so habe ich meine Decke immer dabei!']]
+      [['Was soll ich hier machen?','Setze der, die oder das vor das Wort.'],['Kannst du mir einen Tipp geben?',tips[0],0]],
+      [['Kannst du schwimmen?','Ich kann hervorragend untergehen!'],
+       ['Kann ich dich nicht in die Hosentasche stecken?',['In welche denn?','Ach so …','Genau.']]]
     ];
-    if(!well&&meetings>=2)questions[1].push(['Kann ich dich nicht in die Hosentasche stecken?',['In welche denn?','Ach so …','Genau.']]);
     function respond(q,a,i){
       if(Array.isArray(a)){
         function next(j){
           say('',a[j],'','',j===1?'hero':'derwisch');
           if(j<2)button('Weiter',()=>next(j+1),'action');
-          else {button('Weitere Fragen',()=>menu(page));button('Danke, ich versuche es noch mal.',leave)}
+          else {button('Weitere Fragen',()=>menu(page));button(page?'Danke!':'Danke, ich versuche es noch mal.',leave)}
         }
         next(0);return;
       }
       line(a);
       if(i!==undefined && i+1<tips.length)button(i?'Und dann?':'Ich komme noch nicht weiter.',()=>respond('',tips[i+1],i+1),'choice question');
       button('Weitere Fragen',()=>menu(page));
-      button('Danke, ich versuche es noch mal.',leave);
+      button(page?'Danke!':'Danke, ich versuche es noch mal.',leave);
       actions.firstChild.focus({preventScroll:true});
     }
-    for(const entry of (well&&!done()&&page===0?questions[page].slice(1):questions[page]))button(entry[0],()=>question(entry[0],()=>respond(...entry)),'choice question');
-    if(well&&!done()&&page===0)button('Was bedeutet „'+words[state.step][1]+'“?',()=>question('Was bedeutet „'+words[state.step][1]+'“?',()=>respond('',meanings[state.step])),'choice question');
-    button(page?'Zurück zu den Fragen':'Mehr über Flitzi',()=>menu(1-page));
-    button('Danke, ich versuche es noch mal.',leave);
+    for(const entry of questions[page])button(entry[0],()=>question(entry[0],()=>respond(...entry)),'choice question');
+    if(page===0)button('Was bedeutet „'+words[state.step][1]+'“?',()=>question('Was bedeutet „'+words[state.step][1]+'“?',()=>respond('',meanings[state.step])),'choice question');
+    button(page?'Zurück zu den Fragen':'Mehr über den Häkelgeist',()=>menu(1-page));
+    button(page?'Danke!':'Danke, ich versuche es noch mal.',leave);
     actions.firstChild.focus({preventScroll:true});
   }
   function ask(){
@@ -1916,9 +2021,13 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     }
     const butterfly=prop(0,'Schmetterling',72,63,14,8);
     if(!motionReduced())butterfly.animate([{scale:'1 1'},{scale:'.62 1'},{scale:'1 1'}],{duration:630,iterations:Infinity});
-    const stops=[[72,63],[53,44],[37,58],[59,43]];
+    const stops=[[80,53],[42,49],[83,48],[41,49]];
+    let flight;
+    function perch(x,y){
+      flight?.cancel();butterfly.style.left=x+'%';butterfly.style.top=y+'%'
+    }
     function fly(x,y){
-      if(!motionReduced())butterfly.animate([{left:butterfly.style.left,top:butterfly.style.top},{top:Math.min(y,parseFloat(butterfly.style.top))-14+'%',offset:.47},{left:x+'%',top:y+'%'}],{duration:900,easing:'ease-in-out'});
+      flight?.cancel();if(!motionReduced())flight=butterfly.animate([{left:butterfly.style.left,top:butterfly.style.top},{top:Math.min(y,parseFloat(butterfly.style.top))-14+'%',offset:.47},{left:x+'%',top:y+'%'}],{duration:900,easing:'ease-in-out'});
       butterfly.style.left=x+'%';butterfly.style.top=y+'%'
     }
     function hideFriend(){
@@ -1964,69 +2073,77 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         button('Weiter',search,'action');return
       }
       if(state.open.length===2)button('Karten umdrehen',()=>{state.open=[];playCards()},'action');
-      else button('Flitzi fragen',hint);
+      else button('Den Häkelgeist fragen',hint);
       button('Zur Weggabelung',showFork)
     }
     function hint(){
-      hideFriend();spirit.hidden=false;
-      next(state.open.length?'Suche jetzt die Karte, die dazu passt.':'Das Wort „Blatt“ gehört zum Bild von einem Blatt.',playCards,'derwisch')
+      hideFriend();perch(86,45);spirit.style.left='56%';spirit.hidden=false;
+      const word=['Blume','Blatt','Stein'].find((_,i)=>!state.pairs.includes(i));
+      askForHelp(state.open.length===2?'Drehe die beiden Karten wieder um.':state.open.length?'Suche jetzt die Karte, die dazu passt.':'Suche das Wort „'+word+'“ und das passende Bild.','Was hat dich vorhin gekitzelt?','Der Schmetterling hat mir die Nase geputzt!',()=>playCards())
     }
+    const spots=[[34,75],[62,77],[81,62]];
+    const clues=['Welches Blatt liegt links vom Stein?','Welches Blatt liegt zwischen dem Stein und den gelben Blumen?','Welches Blatt liegt rechts von den gelben Blumen?'];
     let leaves=[],stone,seed;
     function search(){
-      hideFriend();fly(51,41);
+      hideFriend();fly(81,35);state.leaf??=Math.floor(gameRandom()*3);
       if(!stone){
         stone=prop(3,'Stein',49,76,11,3);
-        for(const [i,x] of [34,62,81].entries()){
+        for(const [i,[x,y]] of spots.entries()){
           const b=button('',()=>pick(i),'leafTarget',landscape);
-          b.style.left=x+'%';b.style.top=[75,77,62][i]+'%';
+          b.style.left=x+'%';b.style.top=y+'%';
           b.setAttribute('aria-label',['Linkes Blatt','Mittleres Blatt','Rechtes Blatt'][i]);b.append(tile(1,'Blatt'));leaves.push(b);
         }
       }
       leaves.forEach(b=>b.disabled=true);
-      story('Der Schmetterling flattert über drei grüne Blätter.',()=>{
-        spirit.hidden=false;spirit.style.left='43%';spirit.style.height='39%';spirit.style.bottom='29%';
-        next('Schau zwischen dem Stein und den gelben Blumen nach!',()=>chooseLeaf(),'derwisch')
-      })
+      story('Unter einem der drei Blätter glitzert etwas.',()=>chooseLeaf())
     }
     function chooseLeaf(note=''){
       hideFriend();leaves.forEach(b=>b.disabled=false);
-      say('Welches Blatt liegt zwischen dem Stein und den gelben Blumen?','',note);
-      button('Flitzi fragen',()=>{
-        leaves.forEach(b=>b.disabled=true);spirit.hidden=false;
-        next('Fang beim Stein an und schau nach rechts bis zu den gelben Blumen.',()=>chooseLeaf(),'derwisch')
+      say(clues[state.leaf],'',note);
+      button('Den Häkelgeist fragen',()=>{
+        leaves.forEach(b=>b.disabled=true);perch(81,35);spirit.hidden=false;
+        spirit.style.left='43%';spirit.style.height='39%';spirit.style.bottom='29%';
+        askForHelp(['Suche den Stein und schau nach links.','Schau rechts vom Stein und links von den gelben Blumen.','Suche die gelben Blumen und schau nach rechts.'][state.leaf],
+          'Hast du dich auch schon mal unter einem Blatt versteckt?','Ja, aber meine Mütze hat oben rausgeguckt!',()=>chooseLeaf())
       });
       button('Zur Weggabelung',showFork)
     }
     async function pick(i){
-      if(i!==1){
+      if(i!==state.leaf){
         if(!motionReduced())leaves[i].animate([{rotate:'0deg'},{rotate:'-9deg'},{rotate:'8deg'},{rotate:'0deg'}],{duration:420});
-        return chooseLeaf(i===0?'Dieses Blatt liegt links vom Stein.':'Dieses Blatt liegt rechts von den gelben Blumen.')
+        return chooseLeaf(['Dieses Blatt liegt links vom Stein.','Dieses Blatt liegt zwischen dem Stein und den gelben Blumen.','Dieses Blatt liegt rechts von den gelben Blumen.'][i])
       }
       leaves.forEach(b=>b.disabled=true);actions.replaceChildren();say('','');
-      seed=prop(2,'Goldener Leuchtsamen',62,77,7,3);seed.classList.add('seedGlow');
-      fly(56,66);
+      const [x,y]=spots[i];seed=prop(2,'Goldener Leuchtsamen',x,y,7,3);seed.classList.add('seedGlow');
+      fly(i===0?x+5:x-6,y-11);
       if(!motionReduced())await new Promise(r=>setTimeout(r,900));if(!stillHere())return;
-      fly(58,44);leaves[1].style.transformOrigin='94% 50%';leaves[1].style.rotate='59deg';
+      fly(i===0?49:14,44);leaves[i].style.transformOrigin='94% 50%';leaves[i].style.rotate='59deg';
       state.foundSeed=true;
       story('Der Schmetterling hebt das Blatt mit seinen Flügeln an.',()=>{
         next('Da glitzert doch etwas!',()=>{
           say('Tippe auf den goldenen Samen.','');
           const collect=button('',takeSeed,'leafTarget collectSeed',landscape);
-          collect.setAttribute('aria-label','Leuchtsamen aufheben');collect.style.left='62%';collect.style.top='77%';
+          collect.setAttribute('aria-label','Leuchtsamen aufheben');collect.style.left=x+'%';collect.style.top=y+'%';
         })
       })
     }
-    function takeSeed(){
+    async function takeSeed(){
       landscape.querySelector('.collectSeed')?.remove();
       const actor=root.querySelector('.hero-shell');
       say('Das kleine Würstchen geht zu dem goldenen Samen.','');
-      walker.move(actor.querySelector('canvas'),21,56,{groundAt:(el,x)=>el.style.bottom=(7+(x-21)*.21)+'%',onArrival:()=>{
+      const [sx,sy]=spots[state.leaf];
+      // The butterfly must clear the landing spot even after two quick taps.
+      if(flight?.playState==='running'){
+        try{await flight.finished}catch{return}
+        if(!stillHere())return
+      }
+      walker.move(actor.querySelector('canvas'),21,sx-6,{groundAt:(el,x)=>el.style.bottom=(7+(x-21)/(sx-27)*(85-sy))+'%',onArrival:()=>{
         if(!stillHere())return;
         button('Weiter',()=>{
           seed?.remove();state.hasSeed=true;
-          prop(2,'Leuchtsamen',59.9,74,6,9).classList.add('seedGlow');
-          fly(37,39);
-          spirit.style.left='78%';spirit.style.bottom='21%';
+          prop(2,'Leuchtsamen',sx-2,sy-3,6,9).classList.add('seedGlow');
+          fly(sx<40?49:14,54);
+          spirit.style.left=(sx>70?43:sx<40?69:82)+'%';spirit.style.bottom='27%';spirit.style.height='39%';
           speakSeed()
         },'action')
       }})
@@ -2041,18 +2158,19 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       story('Das kleine Würstchen klettert die Leiter hinunter und läuft zurück zum Fluss.',()=>{
         landscape.replaceChildren();const bank=new Image();bank.className='layer';bank.src=riverBackground;landscape.append(bank);
         Object.assign(root.querySelector('.hero-shell').style,{left:'22%',bottom:'15%',height:'32%'});
-        prop(2,'Goldener Leuchtsamen',26,75,6,9).classList.add('seedGlow');
-        story('Die Fledermaus bringt das kleine Würstchen mit dem Samen ans andere Ufer.',()=>{
+        faceTravel(root.querySelector('.hero-shell'),1);
+        const passenger=prop(2,'Goldener Leuchtsamen',26,75,6,9);passenger.classList.add('seedGlow');
+        story('Die Fledermaus bringt das kleine Würstchen mit dem Samen ans andere Ufer.',()=>carryAcross(root.querySelector('.hero-shell'),passenger,true,()=>{
         landscape.replaceChildren();root.classList.add('river');root.dataset.by='46';
         const bg=new Image();bg.className='layer';bg.src=riverBackground;bg.alt='Der Fluss vor der dunklen Höhle';landscape.append(bg);
-        const actor=root.querySelector('.hero-shell');actor.style.left='73%';actor.style.bottom='19%';actor.style.height='32%';
-        prop(2,'Goldener Leuchtsamen',77,72,6,9).classList.add('seedGlow');
+        const actor=root.querySelector('.hero-shell');actor.style.left='68%';actor.style.bottom='19%';actor.style.height='32%';faceTravel(actor,1);
+        prop(2,'Goldener Leuchtsamen',72,72,6,9).classList.add('seedGlow');
         const eyes=document.createElement('div');eyes.className='seedEyes';landscape.append(eyes);
         next('Bist du noch da?',()=>next('Nein, ich bin schon längst zu Hause.',()=>next('Wer hat denn dann gerade geantwortet?',()=>next('Na gut, du hast mich erwischt!',()=>{
-          say('','Ich habe den Leuchtsamen dabei!');
+          faceTravel(actor,1);say('','Ich habe den Leuchtsamen dabei!');
           button('Weiter',()=>adventure(),'action')
         },'eyes')),'eyes'))
-      })})
+      }))})
     }
     function finish(){
       hideFriend();
@@ -2067,8 +2185,78 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   }
 
   if(!well)return meadow();
+  if(state.invited&&!freed){
+    ball.hidden=true;paint(1);
+    say('Vom Rankengarten her ruft jemand.','Hilfe!');
+    button('Weiter',()=>{
+      say('','Das ist doch die Stimme vom Häkelgeist!');
+      button('Ich gehe in den Rankengarten.',()=>adventure(true),'action');
+      button('Zur Weggabelung',showFork)
+    },'action');
+    return
+  }
   ball.onclick=ask;
   board();if($('#story').textContent===place.story)confirmStory();
+}
+function faceTravel(actor,dir){
+  const person=actor.querySelector('canvas');
+  delete person.dataset.talking;
+  walker.face(person,dir)
+}
+function departWithGhost(friend,action,go){
+  say('','Ich fliege schon mal vor!','','','derwisch');
+  const button=document.createElement('button');
+  button.className='action';button.textContent='Zurück in den Garten';
+  action.replaceChildren(button);
+  button.onclick=async()=>{
+    if(button.disabled)return;
+    button.disabled=true;
+    if(!motionReduced()){
+      const motion=friend.animate([{translate:'0 0'},{translate:'-45% -85%',offset:.55},{translate:'-70% -230%',opacity:0}],{duration:1000,easing:'ease-in',fill:'forwards'});
+      try{await motion.finished}catch{return}
+    }
+    if(!button.isConnected||!friend.isConnected)return;
+    friend.hidden=true;go()
+  }
+}
+async function carryAcross(actor, cargo, toRight, landed){
+  faceTravel(actor,toRight?1:-1);
+  say('','');
+  const source=new Image();source.src=magic.bat;
+  const bat=document.createElement('canvas');
+  bat.width=320;bat.height=282;bat.className='carrier';
+  bat.style.cssText='position:absolute;width:22%;translate:-50% -50%;pointer-events:none;z-index:4';
+  bat.setAttribute('aria-label','Die Fledermaus trägt das kleine Würstchen.');
+  landscape.append(bat);
+  const g=bat.getContext('2d'),from=parseFloat(actor.style.left),to=toRight?(cargo.classList.contains('meadowProp')?68:73):22;
+  const base=parseFloat(actor.style.bottom),height=parseFloat(actor.style.height);
+  const dx=parseFloat(cargo.style.left)-from,dy=parseFloat(cargo.style.top)+base;
+  await source.decode();
+  if(!bat.isConnected)return;
+  function paint(p,t){
+    const u=p*p*(3-2*p),x=from+(to-from)*u;
+    const bottom=base+((toRight?19:15)-base)*u+21*Math.sin(Math.PI*p);
+    actor.style.left=x+'%';actor.style.bottom=bottom+'%';
+    bat.style.left=x+(toRight?-3.3:3.3)+'%';bat.style.top=104-bottom-height+'%';
+    g.clearRect(0,0,320,282);
+    g.drawImage(source,Math.cos(t*.018)>0?0:628,0,626,555,0,0,320,282);
+    cargo.style.left=x+dx+'%';cargo.style.top=dy-bottom+'%';
+  }
+  function finish(){paint(1,0);bat.remove();landed()}
+  if(rewindRunning)return finish();
+  if(motionReduced()){
+    paint(.5,0);
+    setTimeout(()=>{if(bat.isConnected)finish()},1050);
+    return
+  }
+  const start=performance.now();
+  function frame(t){
+    if(!bat.isConnected)return;
+    const p=Math.max(0,(t-start)/3100);
+    if(p>=1)return finish();
+    paint(p,t);requestAnimationFrame(frame)
+  }
+  requestAnimationFrame(frame)
 }
 const magic={bat:'@@23.png@@',cast:'@@24.png@@',items:'@@25.png@@',garden:'@@26.png@@',hill:'@@27.png@@',places:'@@28.png@@',};
 let freed=false;
@@ -2078,7 +2266,7 @@ function adventure(early=false,resume={}){
  const cast=new Image(),items=new Image(),places=new Image(),kernel=new Image();
  cast.src=magic.cast;items.src=magic.items;places.src=magic.places;kernel.src=seedArt;
  function add(el,style){el.style.cssText=style;landscape.append(el);return el}
- function scene(key,x=23){
+ function scene(key,x=23,direction=1){
   landscape.replaceChildren();
   const img=new Image();img.className='layer';img.alt='';
   if(typeof key==='number'){
@@ -2086,10 +2274,11 @@ function adventure(early=false,resume={}){
    add(img,'position:absolute;width:200%;height:355.5%;left:'+(-100*(key%2))+'%;top:'+(-177.75*Math.floor(key/2)-[58,29,25,61][key])+'%')
   }else{img.src=key==='river'?riverBackground:magic[key];landscape.append(img)}
   delete person.dataset.talking;actor.style.cssText='left:'+x+'%;height:36%;bottom:9%;z-index:5;opacity:1;visibility:visible';
-  person.style.transform='';person.style.scale='1';walker.move(person,x,x,{direction:1})
+  person.style.transform='';person.style.scale='1';walker.move(person,x,x,{direction})
  }
  function piece(sheet,i,x,y,w,z=4){
   const c=add(document.createElement('canvas'),'position:absolute;left:'+x+'%;top:'+y+'%;width:'+w+'%;translate:-50% -50%;pointer-events:none;filter:drop-shadow(1px 3px 2px #30201066);z-index:'+z);
+  if(sheet===cast&&i===1)c.setAttribute('aria-label','Tüdelino');
   c.width=c.height=420;
   const draw=()=>{const a=sheet.naturalWidth/2,h=sheet.naturalHeight/2;
    let sy=i>1?h:0,sh=h;
@@ -2098,7 +2287,7 @@ function adventure(early=false,resume={}){
   if(sheet.naturalWidth)draw();else sheet.addEventListener('load',draw,{once:true});return c
  }
  function spirit(x=70){
-  const f=new Image();f.src=derwischConversationPoses[1].src;f.className='friend derwisch-layer';f.alt='Flitzi';
+  const f=new Image();f.src=derwischConversationPoses[1].src;f.className='friend derwisch-layer';f.alt='Häkelgeist';
   return add(f,'left:'+x+'%;height:49%;bottom:19%;z-index:6')
  }
  function btn(label,fn,cl='choice question'){
@@ -2115,16 +2304,25 @@ function adventure(early=false,resume={}){
   if(!motionReduced())return el.animate(frames,{duration,easing:'ease-in-out',fill:'forwards'})
  }
  let pot=!!resume.pot;
- function mark(step,extra=0){checkpoint={step,early,pot,extra};saveGame()}
+ function mark(step,extra=0){
+  checkpoint={step,early,pot,extra};
+  // Round zero shares its save format with the opening garden dialogue.
+  if(step!=='garden'||extra!==0||arguments.length===1)anchorRewind();
+  saveGame()
+ }
  function help(hint,x=85,y=74){
    const b=add(document.createElement('button'),'left:'+x+'%;top:'+y+'%;z-index:15');
-   b.className='thread';b.setAttribute('aria-label','Flitzi fragen');
+   b.className='thread';b.setAttribute('aria-label','Den Häkelgeist fragen');
    const c=document.createElement('canvas');c.width=c.height=216;windBall(c.getContext('2d'),108,108,100,.3);b.append(c);
    b.onclick=()=>{
     b.hidden=true;const f=spirit(parseFloat(actor.style.left)>70?53:76);f.style.zIndex=16;
     const actions=$('#actions'),old=[...actions.childNodes],story=$('#story').textContent,msg=$('#feedback').textContent;
-    const thought=floating.isConnected?floating.textContent:'';
-    lines([['derwisch',hint]],()=>{f.remove();b.hidden=false;say(story,thought,msg);actions.replaceChildren(...old)})
+    const thought=floating.isConnected?floating.textContent:$('#bubble').textContent;
+    const speaker=floating.isConnected?floating.dataset.speaker:null;
+    const zones=[...landscape.querySelectorAll('.terrain')];zones.forEach(el=>el.disabled=true);
+    askForHelp(hint,'Kannst du auch zaubern?','Klar, ich kann eine ganze Socke in einen langen Faden verwandeln!',()=>{
+      zones.forEach(el=>el.disabled=false);f.remove();b.hidden=false;say(story,thought,msg,'',speaker);actions.replaceChildren(...old)
+    })
    }
  }
  function carry(x,y,w){
@@ -2159,17 +2357,19 @@ function adventure(early=false,resume={}){
   },['Da rieselt die Erde durch die Löcher!','','Die brauchen wir noch zum Gießen.'])})
  }
  function planting(){
-  scene('river',73);actor.style.bottom='19%';actor.style.height='32%';piece(kernel,2,77,72,6,8);const friend=spirit(89);
+  scene('river',73);actor.style.bottom='19%';actor.style.height='32%';const passenger=piece(kernel,2,77,72,6,8);const friend=spirit(46);
   const needs=[['Wasser','Dann kann ich ihn doch gleich hier einpflanzen!'],['Licht','Für die Leuchtblume ist es hier zu dunkel.'],['Erde','Hier gibt es ja nur Steine.']];
   const seen=new Set(resume.step==='planting'?resume.extra:[]);
   function ask(){
     mark('planting',[...seen]);
-    if(seen.size===3)return lines([['derwisch','Dann lass uns draußen suchen!']],()=>{
-      friend.remove();lines([['n','Die Fledermaus bringt das kleine Würstchen und den Samen zurück ans andere Ufer.']],()=>{
-        scene('river',22);piece(kernel,2,26,79,6,8);
+    if(seen.size===3)return lines([['derwisch','Dann lass uns draußen suchen!'],['hero','Auf in den Garten!']],()=>departWithGhost(friend,$('#actions'),()=>{
+      friend.remove();faceTravel(actor,-1);lines([['n','Die Fledermaus bringt das kleine Würstchen und den Samen zurück ans andere Ufer.']],()=>carryAcross(actor,passenger,false,()=>{
+        const cave=visits.get(destinations.brunnen)?.cave;
+        if(cave)cave.river='bank';
+        scene('river',22,-1);piece(kernel,2,26,79,6,8);
         lines([['n','Das kleine Würstchen klettert die Leiter hinauf.']],outside)
-      })
-    });
+      }))
+    }));
     say('',seen.size?'Und was braucht sie noch?':'Was braucht die Leuchtblume, damit sie wächst und blüht?','','','derwisch');
     needs.forEach(([word,answer],i)=>{if(!seen.has(i))btn(word,()=>{
       seen.add(i);lines([['hero',word+'!'],['hero',i===0&&seen.size>1?'Wasser gäbe es hier genug.':answer]],ask)
@@ -2181,10 +2381,7 @@ function adventure(early=false,resume={}){
   say('Das kleine Würstchen ist wieder draußen.','Wo pflanze ich den Leuchtsamen ein?');
   btn('Im Garten.',toolshed);btn('Oben auf dem Hügel.',()=>{
     landscape.querySelector('.thread')?.remove();
-    if(freed)return lines([['n','Der Weg zum Hügel führt durch den Rankengarten.rewindtest.']],garden);
-    lines([['n','Der Weg zum Hügel führt durch den Rankengarten.rewindtest.'],['n','Das kleine Würstchen ruft Flitzi.']],()=>{
-      spirit(70);lines([['derwisch','Ich fliege schon mal voraus!']],garden)
-    })
+    lines([['n','Das kleine Würstchen steigt auf den Hügel.']],hill)
   })
  }
  function garden(){mark('garden');
@@ -2193,7 +2390,7 @@ function adventure(early=false,resume={}){
   const vines=[[53,55,22,-12],[68,56,22,12],[55,64,26,-9],[65,68,24,10]].map(([x,y,w,r],i)=>{
     const v=piece(cast,0,x,y,w,7+i);v.style.rotate=r+'deg';if(i%2)v.style.scale='-1 1';return v
   });
-  const script=[['n','Zwischen den Ranken zappelt etwas Buntes.'],['hero','Flitzi?'],['derwisch','Ja.'],['hero','Was machst du denn da?'],['derwisch','Ich hänge hier so rum.'],['hero','Das sehe ich.'],['derwisch','Könntest du mich vielleicht befreien?'],['derwisch','Je mehr ich ziehe, desto fester sitzen die Dinger!'],['hero','Dann versuch doch mal das Gegenteil!']];
+  const script=[['n','Zwischen den Ranken zappelt etwas Buntes.'],['hero','Häkelgeist?'],['derwisch','Ja.'],['hero','Was machst du denn da?'],['derwisch','Ich hänge hier so rum.'],['hero','Das sehe ich.'],['derwisch','Könntest du mich vielleicht befreien?'],['derwisch','Je mehr ich ziehe, desto fester sitzen die Dinger!'],['hero','Dann versuch doch mal das Gegenteil!']];
   script.splice(6,0,['derwisch','Ich wollte eine Abkürzung nehmen.'],['hero','Das hat ja prima geklappt!']);
   if(!motionReduced())f.animate([{rotate:'-5deg'},{rotate:'5deg'},{rotate:'-5deg'}],{iterations:3,duration:770});
   const rounds=[['fest',['laut','locker','lang'],1],['eng',['weit','weich','warm'],0],['oben',['vorn','hinten','unten'],2],['kurz',['lang','leicht','lose'],0]];
@@ -2209,6 +2406,7 @@ function adventure(early=false,resume={}){
   if(resume.step==='garden'&&resume.extra){vines.slice(0,resume.extra).forEach(v=>v.remove());round(resume.extra)}else lines(script,()=>round(0))
  }
  function after(){
+  if(early&&visits.get(destinations.brunnen)?.invited)return stroll();
   if(early){say('','Dann kann ich jetzt den anderen Weg erkunden.');btn('Zurück zur Weggabelung',showFork,'action');return}
   lines([['n','Das kleine Würstchen steigt auf den Hügel.']],hill)
  }
@@ -2245,8 +2443,10 @@ function adventure(early=false,resume={}){
     const rows=document.createElement('div');rows.className='doorChoices';$('#actions').append(rows);
     labels.forEach((label,i)=>rows.append(btn(label,()=>{
      if(code[i]!==chosen){$('#feedback').textContent='Der Schlüssel lässt sich nicht drehen. Lies die Zettel noch einmal.';return}
+     landscape.querySelectorAll('.terrain,.thread').forEach(el=>el.remove());
      lines([['n','Der Schlüssel passt!'],['n','Hinter der Tür plätschert der Fluss.']],brook)
     })));
+    ;[15,52,90].forEach((x,i)=>terrain(['Linke Tür','Mittlere Tür','Rechte Tür'][i],x-11,16,22,60,rows.children[i]));
     btn('Anhänger ansehen',()=>{$('#feedback').textContent='Auf dem Anhänger steht „'+chosen.toUpperCase()+'“.'},'choice')
    })
   })
@@ -2287,31 +2487,21 @@ function adventure(early=false,resume={}){
  }
  function flight(){mark('flight');
    scene('river',21);root.classList.add('river');
-   const bat=add(document.createElement('canvas'),'position:absolute;left:42%;top:45%;width:21%;translate:-50% -50%;z-index:4');
-   bat.width=320;bat.height=282;const source=new Image();source.src=magic.bat;
    const flowers=carry(28,74,16);
-   function flap(t){if(!bat.isConnected)return;if(source.naturalWidth){let g=bat.getContext('2d');g.clearRect(0,0,320,282);g.drawImage(source,motionReduced()||Math.sin(t*.018)>0?0:628,0,626,555,0,0,320,282)}requestAnimationFrame(flap)}requestAnimationFrame(flap);
-   root.dataset.bx=42;root.dataset.by=45;
    lines([['n','Die Fledermaus trägt das kleine Würstchen und '+(pot?'den Blumentopf':'den Strauß')+' über den Fluss.']],()=>{
-    say('','');
-    const start=performance.now();
-    function glide(t){
-      if(!bat.isConnected)return;
-      const p=motionReduced()?1:Math.min(1,(t-start)/3100),x=21+52*p*p*(3-2*p),h=26*Math.sin(Math.PI*p)+9*p;
-      actor.style.left=x+'%';actor.style.bottom=9+h+'%';bat.style.left=x-3+24*(1-p)**14+'%';bat.style.top=52-h-7*(1-p)**14+'%';flowers.style.left=x+7+'%';flowers.style.top=74-h+'%';
-      if(p<1)requestAnimationFrame(glide);else lines([['n','Das kleine Würstchen trägt die Blumen in die dunkle Höhle.']],finale)
-    }requestAnimationFrame(glide)
+     carryAcross(actor,flowers,true,()=>lines([['n','Das kleine Würstchen trägt die Blumen in die dunkle Höhle.']],finale))
    })
  }
  function finale(){mark('finale');
   root.classList.remove('river');scene(3,29);const gift=carry(38,77,18);
   const dragon=piece(cast,1,72,61,31,4);dragon.style.scale='-1 1';
   const darkness=add(document.createElement('div'),'position:absolute;inset:0;background:#100d23f5;z-index:4;pointer-events:none');
+  dragon.hidden=true;
   const eyes=add(document.createElement('div'),'position:absolute;left:67%;top:47%;z-index:5;width:10%;height:7%');eyes.className='seedEyes';
   root.dataset.by=68;
   lines([['eyes','Endlich bist du wieder da!'],['n','Im Licht der Blumen erkennt das kleine Würstchen, wer da vor ihm sitzt.']],()=>{
-   eyes.remove();if(motionReduced())darkness.remove();else move(darkness,[{opacity:1},{opacity:0}],1300);
-   lines([['hero','Du bist ein DRACHE und brauchst Licht?!'],['eyes','Ich heiße Flämmchen.'],['eyes','Und ich habe mein Feuer verloren.'],['hero','Wo hast du es denn zuletzt gesehen?'],['eyes','Na, hier!'],['eyes','Dann war es plötzlich dunkel.'],['hero','Und seitdem suchst du es im Dunkeln?'],['eyes','Deshalb habe ich doch um Hilfe gerufen!'],['n','Das kleine Würstchen schenkt Flämmchen '+(pot?'den Blumentopf':'den Strauß')+'.']],()=>{
+   eyes.remove();dragon.hidden=false;if(motionReduced())darkness.remove();else move(darkness,[{opacity:1},{opacity:0}],1300);
+   lines([['hero','Du bist ein DRACHE und brauchst Licht?!'],['eyes','Ich heiße Tüdelino.'],['eyes','Und ich habe mein Feuer verloren.'],['hero','Wo hast du es denn zuletzt gesehen?'],['eyes','Na, hier!'],['eyes','Dann war es plötzlich dunkel.'],['hero','Und seitdem suchst du es im Dunkeln?'],['eyes','Deshalb habe ich doch um Hilfe gerufen!'],['n','Das kleine Würstchen schenkt Tüdelino '+(pot?'den Blumentopf':'den Strauß')+'.']],()=>{
     gift.remove();carry(59,76,20);
     lines([['eyes','Danke!'],['eyes','Huch, die Blumen kitzeln in der Nase!'],['eyes','Ha … ha … HATSCHI!']],()=>{
       const sparks=[];for(let i=0;i<24;i++){
@@ -2352,10 +2542,10 @@ function adventure(early=false,resume={}){
         if(!motionReduced())requestAnimationFrame(breathe)
        }
        breathe(start);
-       lines([['n','Flämmchen speit eine lange Flamme bis fast an die Höhlendecke.']],()=>{
+       lines([['n','Tüdelino speit eine lange Flamme bis fast an die Höhlendecke.']],()=>{
         fire.remove();
         add(document.createElement('div'),'position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 38% 25%,#ffb43285,transparent 80%);mix-blend-mode:screen;z-index:4');
-        lines([['eyes','Da ist ja mein Feuer!'],['n','Von nun an leuchtet Flämmchen jedem den Weg, der sich in der Höhle verirrt.']],()=>{
+        lines([['eyes','Da ist ja mein Feuer!'],['n','Von nun an leuchtet Tüdelino jedem den Weg, der sich in der Höhle verirrt.']],()=>{
          review()
         })
        })
@@ -2364,47 +2554,153 @@ function adventure(early=false,resume={}){
    })
   })
  }
+ function stroll(){
+   mark('stroll');scene('garden',23);
+   const friend=spirit(31);friend.style.height='38%';friend.style.bottom='7%';
+   const hands=add(document.createElement('canvas'),'position:absolute;left:23%;bottom:18%;width:8%;z-index:8;pointer-events:none');
+   hands.width=140;hands.height=70;
+   const thread=hands.getContext('2d');
+   thread.lineCap='round';
+   for(let j=0;j<=16;j++){
+     const x=22+5*j,y=26+Math.sin(j*.19)*14;
+     thread.beginPath();thread.moveTo(x,y-6);thread.lineTo(x+2,y+7);
+     thread.lineWidth=9;thread.strokeStyle=j<6?(j%3?'#fff5d5':'#58759b'):j<11?'#c86c30':'#f2b27a';thread.stroke();
+     thread.lineWidth=2;thread.strokeStyle='#7b3b3044';thread.stroke()
+   }
+   lines([['hero','Kommst du mit zu Tüdelino?'],['derwisch','Ja, aber diesmal nehme ich keine Abkürzung!'],
+     ['n','Hand in Hand gehen die beiden zum Brunnen.']],()=>{
+     say('','');
+     walker.move(person,23,71,{groundAt:(_,x)=>{friend.style.left=(x+8)+'%';hands.style.left=x+'%'},onArrival:()=>{
+       lines([['n','Sie klettern die Leiter hinunter.']],()=>{
+         scene('river',22);actor.style.bottom='15%';actor.style.height='32%';
+         const pal=spirit(37);Object.assign(pal.style,{height:'34%',bottom:'auto',top:'43%'});
+         lines([['n','Die Fledermaus trägt das kleine Würstchen über den Fluss.'],['n','Der Häkelgeist fliegt nebenher.']],()=>{
+           carryAcross(actor,pal,true,tea)
+         })
+       })
+     }})
+   })
+ }
+ function tea(){
+   mark(resume.step==='teaEnd'?'teaEnd':'tea');scene(3,19);actor.style.bottom='16%';actor.style.height='39%';
+   const pal=spirit(36);pal.style.bottom='19%';pal.style.height='43%';
+   piece(cast,1,77,59,32,4).style.scale='-1 1';
+   const cloth=add(document.createElement('canvas'),'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:9');
+   cloth.width=1440;cloth.height=810;cloth.setAttribute('aria-label','Drei Becher Tee und Brot auf einer karierten Decke');
+   const g=cloth.getContext('2d');g.scale(2,2);
+   function oval(x,y,w,h,color){
+     g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);g.fillStyle=color;g.fill()
+   }
+   function table(stage){
+     g.clearRect(0,0,720,405);g.save();
+     oval(350,350,195,46,'#29111f66');
+     oval(350,344,187,45,'#f8deb4');g.clip();
+     g.fillStyle='#ab354451';
+     for(let i=150;i<560;i+=22)g.fillRect(i,294,11,101);
+     for(let i=300;i<390;i+=11)g.fillRect(150,i,400,5);
+     g.restore();
+     for(const [x,y,tint] of [[214,345,'#267f86'],[302,326,'#a04c73'],[486,343,'#42764a']]){
+       oval(x,y+5,28,6,'#48201952');
+       g.strokeStyle=tint;g.lineWidth=6;g.beginPath();g.arc(x+19,y-14,10,0,7);g.stroke();
+       for(let j=0;j<7;j++){
+         oval(x,y-j*4,15+Math.sqrt(j)*2,7,tint);
+         oval(x-8,y-j*4,7,1,'#ffffff50')
+       }
+       oval(x,y-25,21,7,'#fff2cb');oval(x,y-24,18,5,'#863e1a');
+       g.strokeStyle='#fff9e0aa';g.lineWidth=2;g.beginPath();g.moveTo(x,y-36);g.bezierCurveTo(x-12,y-44,x+9,y-50,x,y-60);g.stroke()
+     }
+     oval(385,349,69,20,'#346963');oval(385,346,66,18,'#fff1c8');
+     if(stage===1){
+       for(let i=0;i<3;i++){
+         g.fillStyle=['#e64513','#ff941b','#ffea67'][i];
+         g.fill(new Path2D('M 515 230 Q 485 '+(204+i*11)+' 460 226 Q 443 237 '+(392+i*18)+' 210 Q 414 258 515 230'))
+       }
+     }
+     for(let i=0;i<3;i++){
+       g.save();g.translate(stage===1?413+i*13:348+36*i,stage===1?229+i*10:344);g.rotate(i*.23-.25);
+       g.scale(1,stage===1?1:.64);
+       for(const [pad,color] of [[0,'#8a401b'],[4,stage?'#e7a14e':'#ffdf95']]){
+         g.fillStyle=color;g.beginPath();g.roundRect(-22+pad,-23+pad,44-2*pad,46-2*pad,8);g.fill();
+         oval(0,-16,25-pad,13-pad,color)
+       }
+       for(let j=0;j<14;j++)oval(j*13%31-15,j*17%32-16,1.4,1.8,'#89451769');
+       g.restore()
+     }
+   }
+   if(resume.step==='teaEnd'){
+     table(2);say('Ende','');btn('Spiel beenden',home,'action');return
+   }
+   table(0);
+   lines([['eyes','Schön, dass ihr da seid!'],['eyes','Möchtet ihr eine Tasse Tee?'],['hero','Und ein Stück geröstetes Brot!'],['derwisch','Wo ist denn dein Toaster?'],['eyes','Der sitzt vor dir!']],()=>{
+     table(1);
+     lines([['n','Tüdelino röstet das Brot über seiner kleinen Flamme.']],()=>{
+       table(2);
+       lines([['derwisch','Zum Glück hast du dein Feuer wieder!'],['n','Die drei trinken Tee und essen das knusprige Brot.']],()=>{
+         mark('teaEnd');say('Ende','');btn('Spiel beenden',home,'action')
+       })
+     })
+   })
+ }
  function review(){
   mark('review');
-  say('Warum hat Flämmchen am Anfang um Hilfe gerufen?','');
-  const answers=['Weil es Angst vor der Fledermaus hatte.','Weil es sein Feuer verloren hatte.','Weil es einen Blumenstrauß wollte.'];
+  say('Warum hat Tüdelino am Anfang um Hilfe gerufen?','');
+  const answers=['Weil er Angst vor der Fledermaus hatte.','Weil er sein Feuer verloren hatte.','Weil er einen Blumenstrauß wollte.'];
   answers.forEach((a,i)=>btn(a,()=>{
-   if(i!==1){$('#feedback').textContent=i===0?'Die Fledermaus hat geholfen. Was hat Flämmchen im Dunkeln gesucht?':'Die Blumen haben Flämmchen geholfen. Was fehlte ihm vorher?';return}
-   mark('finishLine');say('Genau! Jetzt kann Flämmchen wieder Feuer speien.','');btn('Ende',finished,'action')
+   if(i!==1){$('#feedback').textContent=i===0?'Die Fledermaus hat geholfen. Warum hat er wirklich um Hilfe gerufen?':'Die Blumen haben Tüdelino geholfen. Warum hat er im Dunkeln gesessen?';return}
+   mark('finishLine');say('Genau! Jetzt kann Tüdelino wieder Feuer speien.','');btn('Ende',finished,'action')
   }))
  }
  function finished(){
-   mark('finished');say('Das kleine Würstchen hat Flämmchen geholfen!','');
+   mark('finished');say('Das kleine Würstchen hat Tüdelino geholfen!','');
    const menu=document.createElement('div');menu.style.cssText='display:grid;gap:8px;max-width:23rem;margin:auto';
-   const fork=btn('Zur Weggabelung',showFork,'action');
+   const fork=btn('Zur Weggabelung',()=>{
+     const well=visits.get(destinations.brunnen);
+     if(well&&!freed){well.invited=true;well.route=''}
+     showFork()
+   },'action');
    const quit=btn('Spiel beenden',()=>{
      saveGame();say('Bis zum nächsten Mal!','');
      btn('Zurück zum Start',home,'action')
    },'action');
    menu.append(fork,quit);$('#actions').append(menu);btn('Neu spielen',restartGame)
  }
+ if(resume.step==='teaEnd')return tea();
  if(['finished','review','finishLine'].includes(resume.step)){
   scene(3,29);piece(cast,1,72,61,31).style.scale='-1 1';carry(59,76,20);
   if(resume.step==='review')return review();
-  if(resume.step==='finishLine'){say('Genau! Jetzt kann Flämmchen wieder Feuer speien.','');btn('Ende',finished,'action');return}
+  if(resume.step==='finishLine'){say('Genau! Jetzt kann Tüdelino wieder Feuer speien.','');btn('Ende',finished,'action');return}
   return finished()
  }
- const stages={garden,hill,planting,outside,toolshed,shed,wall,brook,water,flight,finale};
+ const stages={stroll,tea,garden,hill,planting,outside,toolshed,shed,wall,brook,water,flight,finale};
  if(Object.hasOwn(stages,resume.step))stages[resume.step]();else if(early)garden();else planting()
 }
 
 let meetings=0;
 
 let checkpoint=null;
+function gameState(){
+ return {checkpoint,chosen,order,selected,seedQuest,freed,meetings,places:Object.entries(destinations).map(([id,d])=>[id,visits.get(d)])}
+}
+function serializeState(data){
+ return JSON.stringify(data,(k,v)=>v instanceof Node?undefined:v)
+}
+// Begin a short replay segment at a resumable scene. Retain the previous
+// segment for a second Back across its boundary, including the original RNG.
+function anchorRewind(){
+ if(!playing||rewindRunning||!rewindJournal.length)return;
+ const base=JSON.parse(serializeState(gameState()));
+ priorRewind=previousStep();
+ rewindJournal=[];rewindBase=base;rewindSeed=gameRandomState;rewindResume=true
+}
 function saveGame(){
  if(!checkpoint||!playing||rewindRunning)return;
  try{
-  const data={pages:pages.slice(-80),checkpoint,chosen,order,selected,seedQuest,freed,meetings,places:Object.entries(destinations).map(([id,d])=>[id,visits.get(d)])};
-  writeLocal(saveKey,JSON.stringify(data,(k,v)=>v instanceof Node?undefined:v))
+  writeLocal(saveKey,serializeState({...gameState(),previousStep:previousStep(),pages:pages.slice(-80)}))
  }catch{}
 }
 function begin(data=readJson(saveKey)){
  reset(true);
+ if(rewindRunning)gameRandomState=rewindSeed;
  if(!data?.checkpoint)return;
    root.inert=false;$('#feedback').hidden=false;
    pages=Array.isArray(data.pages)?data.pages.slice(-80):[];
@@ -2425,7 +2721,7 @@ window.addEventListener('pagehide',saveGame);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});
 let pages=[];
 function rememberPage(){
- if(!playing||mainGame.hidden)return;
+ if(!playing||mainGame.hidden||rewindRunning)return;
  const bubble=root.querySelector(':scope > .dialogue-balloon:not(.measure)');
  const page={n:$('#story').textContent,w:bubble?.dataset.speaker||'',q:bubble?.textContent||$('#bubble').textContent};
  if(page.n||page.q){
@@ -2438,9 +2734,11 @@ function rememberPage(){
  saveGame()
 }
 new MutationObserver(rememberPage).observe($('#actions'),{childList:true,subtree:true});
-function reset(initial=false){pages=[];$('#readBack').disabled=true;checkpoint=null;if(initial!==true&&!rewindRunning)writeLocal(saveKey,null);freed=false;seedQuest=false;$('#feedback').hidden=false;root.inert=false;meetings=0;visits.clear();cancelAnimationFrame(departureFrame);clearDialogue();releaseDialogueSpace();$('#derwisch-video')?.pause();phase='intro';selected=-1;chosen='';order=shuffle();render()}
-let audio;function chime(){try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();[660,880,1100].forEach((f,i)=>{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.07;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.26)})}catch(e){}}
-root.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(phase==='intro'&&b.dataset.chest!==undefined){selected=+b.dataset.chest;chosen=order[selected];phase='key';chime();render()}else if(phase==='door'&&b.dataset.door){if(b.dataset.door!==chosen){$('#feedback').textContent='Schau noch einmal auf das Schild am Schlüssel.';return}phase='opened';chime();b.classList.add('open');root.querySelectorAll('.door').forEach(x=>x.disabled=true);say('Die '+adj[chosen]+' Tür öffnet sich!','Was ist wohl dahinter?','Gut gemacht!','Weiter')}});
+function reset(initial=false){pages=[];updateRewindButton();checkpoint=null;if(initial!==true&&!rewindRunning)writeLocal(saveKey,null);freed=false;seedQuest=false;$('#feedback').hidden=false;root.inert=false;meetings=0;visits.clear();cancelAnimationFrame(departureFrame);clearDialogue();releaseDialogueSpace();$('#derwisch-video')?.pause();phase='intro';selected=-1;chosen='';order=shuffle();render()}
+let audio;function chime(){if(rewindRunning)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();[660,880,1100].forEach((f,i)=>{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.07;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.26)})}catch(e){}}
+root.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(phase==='intro'&&b.dataset.chest!==undefined){selected=+b.dataset.chest;chosen=order[selected];phase='key';chime();render()}else if(phase==='door'&&b.dataset.door){if(b.dataset.door!==chosen){$('#feedback').textContent='Schau noch einmal auf das Schild am Schlüssel.';return}phase='opened';chime();b.classList.add('open');root.querySelectorAll('.door').forEach(x=>x.disabled=true);say('Die '+adj[chosen]+' Tür öffnet sich!','Was ist wohl dahinter?','Gut gemacht!','Weiter');
+ const d=pos[chosen];terrain('Durch die offene Tür gehen',d.x/16.72,d.y/9.41,d.width/16.72,d.height/9.41,$('#next'))
+ }});
 $('#actions').onclick = event => {
   if (event.target.closest('[data-restart]')) {
     restartGame();
@@ -2479,7 +2777,7 @@ $('#actions').onclick = event => {
   }
 };
 const settings=$('#fieldSettings'),range=$('#fieldRange'),displaySize=$('#fieldValue');
-const scaleKey='gartenprobe.rewindtest.spielfeld.v1';
+const scaleKey='gartenprobe.spielfeld.v1';
 let customWidth=0;
 try{customWidth=Number(localStorage.getItem(scaleKey))||0}catch{}
 function showScale(){
