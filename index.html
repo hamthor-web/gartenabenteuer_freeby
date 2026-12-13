@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Das kleine Würstchen und der geheimnisvolle Garten</title><style>body{margin:8vh auto;padding:20px;max-width:38em;font:20px/1.5 system-ui,sans-serif;background:#f1f0e5;color:#26382d}progress{width:100%;height:24px}button{font:inherit;padding:12px}</style></head><body><h1>Das kleine Würstchen und der geheimnisvolle Garten</h1><p id="status" role="status">Die Spielprobe wird geladen …</p><progress id="progress" max="10" value="0"></progress><button id="retry" hidden>Erneut versuchen</button>
+<script>
+(async()=>{
+ const status=document.getElementById('status'),progress=document.getElementById('progress'),retry=document.getElementById('retry');
+ retry.onclick=()=>location.reload();
+ async function load(path){const r=await fetch(path);if(!r.ok)throw Error(path+' ('+r.status+')');return r}
+ try{
+ const archive='prototypen/2026-12-12-spielende/';
+ const names=[...Array.from({length:9},(_,i)=>'spiel-0'+i),'voll'];
+ let count=0;
+ const parts=await Promise.all(names.map(async name=>{const b=await (await load(archive+name)).arrayBuffer();progress.value=++count;status.textContent='Spielmedien werden geladen ('+count+' von 10) …';return b}));
+ const original=await new Blob(parts).arrayBuffer();
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',original)),b=>b.toString(16).padStart(2,'0')).join('');
+ if(digest!=='e275b4a1f77005c6903801235aa389ff7d897980c98501fcab9883daff1b9588')throw Error('Prüfsumme der Spielmedien stimmt nicht.');
+ const media=Array.from(new TextDecoder().decode(original).matchAll(/data:(?:image|video)\/([a-z0-9]+);base64,([A-Za-z0-9+/=]+)/g));
+ if(media.length!==29)throw Error('Unvollständige Spielmedien.');
+ const data=new Map(media.map((m,i)=>[String(i).padStart(2,'0')+'.'+m[1],m[0]]));
+ const files=['index.html','start.css','start.html','start.js'];
+ const texts=await Promise.all(files.map(async f=>(await load('garden/'+f)).text()));
+ let source=texts[0];
+ for(let i=1;i<files.length;i++)source=source.replaceAll('@@'+files[i]+'@@',()=>texts[i]);
+ source=source.replace(/@@([0-9]+\.[a-z0-9]+)@@/g,(_,name)=>{if(!data.has(name))throw Error('Fehlendes Medium: '+name);return data.get(name)});
+ if(source.includes('@@'))throw Error('Unvollständiger Spielaufbau.');
+ status.textContent='Spiel wird geöffnet …';
+ document.open();document.write(source);document.close();
+ }catch(e){status.textContent='Die Spielprobe konnte nicht geladen werden: '+e.message;retry.hidden=false}
+})();
+</script></body></html>
