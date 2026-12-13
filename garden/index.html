@@ -216,6 +216,8 @@ main{display:flex;flex-direction:column}
 @@start.css@@
 </style></head><body>@@start.html@@<main hidden><header><h1>Das kleine Würstchen und der geheimnisvolle Garten</h1><div><button id="readBack" title="Vorige Seite nachlesen" disabled>Zurück</button><button id="goHome" aria-label="Zur Startseite">Start</button><details id="fieldSettings"><summary>Spielfeld</summary><section><label for="fieldRange">Spielfeldgröße</label><output id="fieldValue" for="fieldRange"></output><input type="range" min="55" max="100" step="1" id="fieldRange"><button id="fieldAuto">Automatisch</button><button id="fieldDone">Fertig</button></section></details><button id="size" aria-label="Schriftgröße ändern">Aa</button><button id="restart">Neu</button><button class="infoBtn" aria-label="Informationen und Kontakt" aria-haspopup="dialog">i</button></div></header><div class="game"><div class="scene" id="scene" aria-label="Gartenlandschaft"><div id="landscape"></div></div><section class="copy"><p class="story" id="story"></p><p class="bubble" id="bubble"></p><p class="feedback" id="feedback" role="status" aria-live="polite"></p><div id="actions"></div></section></div></main><script>
 const A={"wall":"@@00.webp@@","garden":"@@01.webp@@","rot":"@@02.webp@@","gelb":"@@03.webp@@","blau":"@@04.webp@@","closed":"@@05.webp@@","open":"@@06.webp@@","key":"@@07.webp@@","hero":"@@08.webp@@"}; const C=['rot','gelb','blau'];const pos={"rot": {"x": 356, "y": 322, "width": 266, "height": 371, "file": "filztuer-rot.png"}, "gelb": {"x": 716, "y": 322, "width": 269, "height": 371, "file": "filztuer-gelb.png"}, "blau": {"x": 1077, "y": 322, "width": 265, "height": 371, "file": "filztuer-blau.png"}};const $=s=>document.querySelector(s);let phase='intro',selected=-1,chosen='',order=[],font=0;
+let rewindRunning=false;
+function motionReduced(){return rewindRunning||matchMedia('(prefers-reduced-motion: reduce)').matches}
 let gameRandomState=1;function gameRandom(){gameRandomState=(Math.imul(gameRandomState,1664525)+1013904223)>>>0;return gameRandomState/4294967296}
 const adj={rot:'rote',gelb:'gelbe',blau:'blaue'};const root=$('#scene');
 const landscape=$('#landscape');
@@ -233,7 +235,7 @@ const walker = (() => {
   const cycleDistance = 195;
   const atlas = new Image();
   atlas.src = '@@09.webp@@';
-  const reduceMotion = {get matches(){return rewindRunning||matchMedia('(prefers-reduced-motion: reduce)').matches}};
+  const reduceMotion = {get matches(){return motionReduced()}};
   let animation = 0;
   let active;
 
@@ -822,11 +824,11 @@ function finishConversation() {
   phase='derwisch-leaving';
   say('','','');
   const figure=$('#derwisch-figure'), film=yarnCanvas();
-  const reduced=rewindRunning||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  
   const start=performance.now();
   function frame(now){
     if (!film.isConnected || phase!=='derwisch-leaving') return;
-    const ms=reduced || !figure ? 3800 : now-start;
+    const ms=motionReduced() || !figure ? 3800 : now-start;
     if(ms<1300){
       const t=ms/1300, u=t*t*(3-2*t);
       const x=1103-160*u, y=476-26*u-76*Math.sin(Math.PI*u);
@@ -981,7 +983,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   spirit.alt='Flitzi';
   spirit.hidden=true;
   landscape.append(ball,spirit);
-  const reduced=rewindRunning||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  
   function button(label,fn,style='choice',parent=actions){
     const b=document.createElement('button');
     b.className=style;b.textContent=wholeWords(label);b.onclick=fn;parent.append(b);return b;
@@ -1089,7 +1091,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     const start=performance.now();
     function frame(now){
       if(!film.isConnected)return;
-      const t=reduced?1:Math.min(1,Math.max(0,(now-start)/3000));
+      const t=motionReduced()?1:Math.min(1,Math.max(0,(now-start)/3000));
       paint(t*t*(3-2*t));
       if(t<1)return requestAnimationFrame(frame);
       state.raised=true;speak('hero','Was hängt denn da am Eimer?');weiter().then(()=>{ball.disabled=false;board()});
@@ -1108,7 +1110,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         if(!film.isConnected)return;
         hero.style.transformOrigin='50% 95%';
         say('Das kleine Würstchen hüpft auf den Brunnenrand.','');
-        if(!reduced){
+        if(!motionReduced()){
           const frames=[];
           for(let n=0;n<=36;n++){
             const t=n/36,h=35-6*t;
@@ -1121,7 +1123,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         }
         if(!film.isConnected)return;
         hero.style.bottom='43.6%';hero.style.height='29%';
-        if(!reduced)hero.animate([{scale:'1.05 .89',rotate:'0deg'},{scale:'1',rotate:'0deg',offset:.27},{scale:'1',rotate:'10deg'}],{duration:660,fill:'forwards'});
+        if(!motionReduced())hero.animate([{scale:'1.05 .89',rotate:'0deg'},{scale:'1',rotate:'0deg',offset:.27},{scale:'1',rotate:'10deg'}],{duration:660,fill:'forwards'});
         await weiter();say('Das kleine Würstchen schaut in den Brunnen hinein.','');
         button('Weiter',()=>{
           inside(false);
@@ -1145,7 +1147,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       else c.drawImage(shaft,386,6,900,506,0,0,1672,941);
     };
     if(shaft.naturalWidth)renderView();else shaft.onload=renderView;
-    if(!reduced)film.animate([{transform:ladder?'scale(1.09)':'scale(1.02)'},{transform:'scale(1)'}],{duration:500});
+    if(!motionReduced())film.animate([{transform:ladder?'scale(1.09)':'scale(1.02)'},{transform:'scale(1)'}],{duration:500});
   }
   function outside(){hero.style.opacity='';film.style.zIndex='4';
     hero.getAnimations().forEach(x=>x.cancel());
@@ -1203,7 +1205,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
           star.setAttribute('aria-hidden','true');
           star.innerHTML='<svg viewBox="0 0 1672 941" width="100%" height="100%" preserveAspectRatio="none"><defs><radialGradient id="lilac"><stop stop-color="#d887ff" stop-opacity=".85"/><stop offset="1" stop-color="#8500ff" stop-opacity="0"/></radialGradient></defs><ellipse cx="1260" cy="413" rx="97" ry="115" fill="url(#lilac)"/><g fill="#e1adff" opacity=".65"><path d="M1255 355 L1227 395 1244 399Z"/><path d="M1255 355 L1272 396 1289 386Z"/><path d="M1244 399 L1272 396 1257 483Z"/></g></svg>';
           const svg=star.firstChild;
-          if(!reduced)svg.querySelector('g').animate([{opacity:.06},{opacity:.95},{opacity:.15}],{duration:1700,iterations:Infinity});
+          if(!motionReduced())svg.querySelector('g').animate([{opacity:.06},{opacity:.95},{opacity:.15}],{duration:1700,iterations:Infinity});
           for(const [x,y,size,delay] of [[1255,355,41,0],[1272,396,28,410],[1233,421,21,790],[1261,453,19,1160]]){
             const glint=document.createElementNS(svg.namespaceURI,'path');
             glint.setAttribute('d','M0 -1 Q.06 -.09 .82 0 Q.06 .09 0 1 Q-.06 .09 -.82 0 Q-.06 -.09 0 -1');
@@ -1212,13 +1214,13 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             svg.append(glint);
             const pose=k=>'translate('+x+'px,'+y+'px) scale('+(size*k)+')';
             glint.style.transform=pose(.68);
-            if(!reduced)glint.animate([{opacity:0,transform:pose(.1)},{offset:.21,opacity:1,transform:pose(1)},{offset:.56,opacity:0,transform:pose(.1)},{opacity:0,transform:pose(.1)}],{delay,duration:1850,iterations:Infinity,fill:'backwards'});
+            if(!motionReduced())glint.animate([{opacity:0,transform:pose(.1)},{offset:.21,opacity:1,transform:pose(1)},{offset:.56,opacity:0,transform:pose(.1)},{opacity:0,transform:pose(.1)}],{delay,duration:1850,iterations:Infinity,fill:'backwards'});
           }
           landscape.append(star);
         }else{
         star.style.cssText='position:absolute;z-index:5;pointer-events:none;left:'+left+'%;top:'+top+'%;color:#fffddd;font-size:clamp(28px,6vw,80px);text-shadow:0 0 12px gold;transform:translate(-50%,-50%)';
         star.textContent='✦';landscape.append(star);
-        if(!reduced)star.animate([{opacity:0,scale:.4},{opacity:1,scale:1.2},{opacity:.75,scale:.8}],{duration:900});
+        if(!motionReduced())star.animate([{opacity:0,scale:.4},{opacity:1,scale:1.2},{opacity:.75,scale:.8}],{duration:900});
         }
         progress.n++;progress.order=null;
         button(progress.n===3?'Truhe öffnen':'Nächstes Rätsel',()=>{star.remove();if(progress.n===3)openBox();else clue()},'action');
@@ -1278,7 +1280,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       },onArrival:async()=>{
         await weiter();await next.decode();if(!thread.isConnected)return;root.classList.add("batroom");
         thread.remove();box.remove();bg.remove();next.style.zIndex='2';landscape.append(next);
-        if(!reduced)next.animate([{opacity:0},{opacity:1}],{duration:500});
+        if(!motionReduced())next.animate([{opacity:0},{opacity:1}],{duration:500});
         const stage=document.createElement('div');stage.style.cssText='position:absolute;inset:0;z-index:4';landscape.append(stage);
         const rope=document.createElement('canvas');rope.width=1672;rope.height=941;rope.className='layer';const home=hero.parentNode;
         stage.append(hero,rope);hero.style.zIndex='auto';rope.style.zIndex='auto';
@@ -1383,7 +1385,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
           }
           function frame(now){
             if(!stage.isConnected||!root.classList.contains('river'))return;
-            const t=reduced?0:now/1000;
+            const t=motionReduced()?0:now/1000;
             water.clearRect(0,0,1672,941);water.lineCap='round';
             if(open){
               const blink=t%3.8>3.64?3:33;
@@ -1421,7 +1423,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
           const live=()=>stage.isConnected&&root.classList.contains('river');
           async function tween(ms,fn){
             await new Promise(done=>{let start;function step(now){
-              if(!live())return done();start??=now;const p=reduced?1:Math.min(1,(now-start)/ms);
+              if(!live())return done();start??=now;const p=motionReduced()?1:Math.min(1,(now-start)/ms);
               fn(p);if(p<1)requestAnimationFrame(step);else done()
             }requestAnimationFrame(step)});
           }
@@ -1492,16 +1494,16 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             mode='play';say('Klopfe auf den Baumstamm.','',note||'Halte für „lang“ gedrückt oder nutze die Tasten.');
             const pad=button('',()=>{},'drum',stage);
             pad.setAttribute('aria-label','Auf den Baumstamm klopfen');
-            let start,stop,timer;
+            let start,stop,timer,knockSnapshot;
             function down(e){
-              if(start!=null||busy)return;e.preventDefault();sound();start=performance.now();hit=true;stop=knock();
+              if(start!=null||busy)return;e.preventDefault();knockSnapshot=rewindSnapshot();sound();start=performance.now();hit=true;stop=knock();
               if(e.pointerId!=null)pad.setPointerCapture(e.pointerId);
               timer=setTimeout(()=>{$('#feedback').textContent=dots([...seq,1])},300)
             }
             function up(e){
               if(start==null)return;clearTimeout(timer);stop();hit=false;
               const long=+(performance.now()-start>=300);start=null;if(e.type==='pointercancel')return;
-              record(long)
+              rememberKnock(long,knockSnapshot);record(long)
             }
             function record(long){
               seq.push(long);$('#feedback').textContent=dots(seq);
@@ -1620,7 +1622,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
                     talk([['hero','Auf in den Garten!'],['derwisch','Ich fliege schon mal vor!']],()=>{
                       button('Zurück in den Garten',async()=>{
                       const departureButton=actions.querySelector('button');if(departureButton)departureButton.disabled=true;
-                      if(!reduced&&!spirit.hidden){
+                      if(!motionReduced()&&!spirit.hidden){
                         const motion=spirit.animate([{translate:'0 0',opacity:1},{translate:'-45% -85%',opacity:1,offset:.55},{translate:'-70% -230%',opacity:0}],{duration:1000,easing:'ease-in',fill:'forwards'});
                         try{await motion.finished}catch{}if(!live())return;spirit.hidden=true;motion.cancel()
                       }
@@ -1640,7 +1642,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
               person.style.transformOrigin='50% 50%';
               Object.assign(spirit.style,{left:'15%',bottom:'12%',height:'43%',scale:'-1 1',transformOrigin:'0% 95%'});
               spirit.src=derwischConversationPoses[1].src;spirit.hidden=false;
-              if(!reduced)spirit.animate([{opacity:0,translate:'0 25%'},{opacity:1,translate:'0 0'}],{duration:420});
+              if(!motionReduced())spirit.animate([{opacity:0,translate:'0 25%'},{opacity:1,translate:'0 0'}],{duration:420});
               talk([['derwisch','Du hast doch bestimmt wieder eine Frage.'],['hero','Geht das auch ohne Leuchtsamen?'],['derwisch','Was fällt dir denn ein?']],choices)
             }
             ball.onclick=summon;
@@ -1680,7 +1682,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
           const start=performance.now();
           function pull(now){
             if(!stage.isConnected)return;
-            const t=reduced?1:Math.max(0,Math.min(1,(now-start)/1200));draw(0,t);
+            const t=motionReduced()?1:Math.max(0,Math.min(1,(now-start)/1200));draw(0,t);
             if(t<1)requestAnimationFrame(pull);else weiter().then(finished);
           }requestAnimationFrame(pull);
         }
@@ -1693,14 +1695,14 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
           const start=performance.now();
           function tug(now){
             if(!stage.isConnected)return;
-            const t=Math.min(1,(now-start)/1650);
-            const pull=reduced?1:Math.sin(Math.PI/2*Math.min(1,t/.36));
-            const recover=reduced?0:Math.min(1,Math.max(0,(t-.36)/.49));
+            const t=rewindRunning?1:Math.min(1,(now-start)/1650);
+            const pull=motionReduced()?1:Math.sin(Math.PI/2*Math.min(1,t/.36));
+            const recover=motionReduced()?0:Math.min(1,Math.max(0,(t-.36)/.49));
             const lift=pull*(1-recover);
             hero.style.left=(47+5*pull)+'%';
-            if(!reduced)person.style.transformOrigin='50% 95%';
-            person.style.transform=reduced?'':'translateY('+(-14*lift)+'%) rotate('+(17*lift-13*Math.sin(Math.PI*recover))+'deg)';
-            draw(reduced?1:lift);
+            if(!motionReduced())person.style.transformOrigin='50% 95%';
+            person.style.transform=motionReduced()?'':'translateY('+(-14*lift)+'%) rotate('+(17*lift-13*Math.sin(Math.PI*recover))+'deg)';
+            draw(motionReduced()?1:lift);
             if(t<1)return requestAnimationFrame(tug);
             person.style.transform='';
             weiter().then(()=>dialogue([['bat','Hilfe!'],['bat','Du trennst mir ja den ganzen Schal auf!'],['hero','Oh, Entschuldigung!'],['hero','Ich dachte, am anderen Ende hängt ein Schatz.'],['bat','Meine Oma nennt mich auch immer „Schatz“!'],['bat','Kannst du meinen Schal befreien?']],()=>task()));
@@ -1710,7 +1712,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     }
     function openBox(){
       ball.hidden=spirit.hidden=true;box.src=A.open;box.alt='Offene Schatztruhe';
-      if(!reduced)box.animate([{filter:'drop-shadow(0 0 2px gold)'},{filter:'drop-shadow(0 0 26px #ffff9a)'},{filter:'drop-shadow(0 0 5px gold)'}],{duration:1400});
+      if(!motionReduced())box.animate([{filter:'drop-shadow(0 0 2px gold)'},{filter:'drop-shadow(0 0 26px #ffff9a)'},{filter:'drop-shadow(0 0 5px gold)'}],{duration:1400});
       say('Der Deckel klappt auf. Die Truhe ist leer.','Na toll!');
       button('Weiter',()=>{
       say('','Drei Rätsel für eine leere Truhe?');
@@ -1831,13 +1833,13 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   }
   let lastMotion;
   function transformFriend(open){
-    spirit.dataset.leaving=open||reduced?'':'yes';
+    spirit.dataset.leaving=open||motionReduced()?'':'yes';
     if(well)walker.face(hero.querySelector('canvas'),open?1:-1);
     for(const animation of [...spirit.getAnimations(),...wool.getAnimations()])animation.cancel();
     spirit.hidden=false;ball.hidden=false;
     const a=ball.getBoundingClientRect(),b=spirit.getBoundingClientRect();
     const dx=a.x+a.width/2-b.x-b.width/2,dy=a.y+a.height/2-b.bottom;
-    if(reduced){spirit.hidden=!open;ball.hidden=open;ball.disabled=false;return}
+    if(motionReduced()){spirit.hidden=!open;ball.hidden=open;ball.disabled=false;return}
     const duration=750;
     const opts={duration,direction:open?'normal':'reverse',easing:'ease-in-out'};
     const frames=[{transform:'translateX(-50%) translate('+dx+'px,'+dy+'px) rotate(-300deg) scale(.05)',opacity:0},
@@ -1913,10 +1915,10 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       landscape.append(el);return el
     }
     const butterfly=prop(0,'Schmetterling',72,63,14,8);
-    if(!reduced)butterfly.animate([{scale:'1 1'},{scale:'.62 1'},{scale:'1 1'}],{duration:630,iterations:Infinity});
+    if(!motionReduced())butterfly.animate([{scale:'1 1'},{scale:'.62 1'},{scale:'1 1'}],{duration:630,iterations:Infinity});
     const stops=[[72,63],[53,44],[37,58],[59,43]];
     function fly(x,y){
-      if(!reduced)butterfly.animate([{left:butterfly.style.left,top:butterfly.style.top},{top:Math.min(y,parseFloat(butterfly.style.top))-14+'%',offset:.47},{left:x+'%',top:y+'%'}],{duration:900,easing:'ease-in-out'});
+      if(!motionReduced())butterfly.animate([{left:butterfly.style.left,top:butterfly.style.top},{top:Math.min(y,parseFloat(butterfly.style.top))-14+'%',offset:.47},{left:x+'%',top:y+'%'}],{duration:900,easing:'ease-in-out'});
       butterfly.style.left=x+'%';butterfly.style.top=y+'%'
     }
     function hideFriend(){
@@ -1997,13 +1999,13 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     }
     async function pick(i){
       if(i!==1){
-        if(!reduced)leaves[i].animate([{rotate:'0deg'},{rotate:'-9deg'},{rotate:'8deg'},{rotate:'0deg'}],{duration:420});
+        if(!motionReduced())leaves[i].animate([{rotate:'0deg'},{rotate:'-9deg'},{rotate:'8deg'},{rotate:'0deg'}],{duration:420});
         return chooseLeaf(i===0?'Dieses Blatt liegt links vom Stein.':'Dieses Blatt liegt rechts von den gelben Blumen.')
       }
       leaves.forEach(b=>b.disabled=true);actions.replaceChildren();say('','');
       seed=prop(2,'Goldener Leuchtsamen',62,77,7,3);seed.classList.add('seedGlow');
       fly(56,66);
-      if(!reduced)await new Promise(r=>setTimeout(r,900));if(!stillHere())return;
+      if(!motionReduced())await new Promise(r=>setTimeout(r,900));if(!stillHere())return;
       fly(58,44);leaves[1].style.transformOrigin='94% 50%';leaves[1].style.rotate='59deg';
       state.foundSeed=true;
       story('Der Schmetterling hebt das Blatt mit seinen Flügeln an.',()=>{
@@ -2072,7 +2074,7 @@ const magic={bat:'@@23.png@@',cast:'@@24.png@@',items:'@@25.png@@',garden:'@@26.
 let freed=false;
 function adventure(early=false,resume={}){
  phase='destination';root.classList.remove('river','batroom');root.inert=false;
- const actor=root.querySelector('.hero-shell'),person=actor.querySelector('canvas'),slow=rewindRunning||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const actor=root.querySelector('.hero-shell'),person=actor.querySelector('canvas');
  const cast=new Image(),items=new Image(),places=new Image(),kernel=new Image();
  cast.src=magic.cast;items.src=magic.items;places.src=magic.places;kernel.src=seedArt;
  function add(el,style){el.style.cssText=style;landscape.append(el);return el}
@@ -2110,7 +2112,7 @@ function adventure(early=false,resume={}){
   say(text,'');options.forEach((v,i)=>btn(v,()=>{if(i===good)return go();$('#feedback').textContent=errors[i]}))
  }
  function move(el,frames,duration=700){
-  if(!slow)return el.animate(frames,{duration,easing:'ease-in-out',fill:'forwards'})
+  if(!motionReduced())return el.animate(frames,{duration,easing:'ease-in-out',fill:'forwards'})
  }
  let pot=!!resume.pot;
  function mark(step,extra=0){checkpoint={step,early,pot,extra};saveGame()}
@@ -2151,7 +2153,7 @@ function adventure(early=false,resume={}){
    pot=true;scene('garden',33);piece(items,2,54,79,22);help('Denk an das Wasser für den Samen.',84,68);
    const seed=piece(kernel,2,39,73,6,8);
    lines([['n','Das kleine Würstchen stellt den Blumentopf in die Sonne.']],()=>{soil();lines([['n','Mit beiden Händen füllt es lockere Erde aus dem Beet in den Topf.']],()=>{
-    if(slow)seed.remove();else move(seed,[{left:'39%',top:'73%'},{left:'54%',top:'52%'},{left:'54%',top:'75%',opacity:0}],960);
+    if(motionReduced())seed.remove();else move(seed,[{left:'39%',top:'73%'},{left:'54%',top:'52%'},{left:'54%',top:'75%',opacity:0}],960);
     lines([['n','Das kleine Würstchen steckt den Leuchtsamen in die Erde.'],['hero','Und jetzt?'],['hero','Jetzt fehlt noch Wasser!'],['hero','Dann muss ich noch mal ins Gartenhäuschen.']],shed)})
    })
   },['Da rieselt die Erde durch die Löcher!','','Die brauchen wir noch zum Gießen.'])})
@@ -2193,13 +2195,13 @@ function adventure(early=false,resume={}){
   });
   const script=[['n','Zwischen den Ranken zappelt etwas Buntes.'],['hero','Flitzi?'],['derwisch','Ja.'],['hero','Was machst du denn da?'],['derwisch','Ich hänge hier so rum.'],['hero','Das sehe ich.'],['derwisch','Könntest du mich vielleicht befreien?'],['derwisch','Je mehr ich ziehe, desto fester sitzen die Dinger!'],['hero','Dann versuch doch mal das Gegenteil!']];
   script.splice(6,0,['derwisch','Ich wollte eine Abkürzung nehmen.'],['hero','Das hat ja prima geklappt!']);
-  if(!slow)f.animate([{rotate:'-5deg'},{rotate:'5deg'},{rotate:'-5deg'}],{iterations:3,duration:770});
+  if(!motionReduced())f.animate([{rotate:'-5deg'},{rotate:'5deg'},{rotate:'-5deg'}],{iterations:3,duration:770});
   const rounds=[['fest',['laut','locker','lang'],1],['eng',['weit','weich','warm'],0],['oben',['vorn','hinten','unten'],2],['kurz',['lang','leicht','lose'],0]];
   function round(n){
    mark('garden',n);const [word,options,k]=rounds[n];say('Was ist das Gegenteil von „'+word+'“?','');
    options.forEach((o,i)=>btn(o,()=>{
     if(i!==k){$('#feedback').textContent=['Der Knoten soll nicht mehr fest sitzen.','Wenn ein Ärmel nicht eng ist, ist er …','Schau zum Boden statt nach oben.','Eine kurze Schnur reicht nicht. Du brauchst eine … Schnur.'][n];move(vines[n],[{translate:'-50% -50%'},{translate:'-45% -50%'},{translate:'-50% -50%'}],260);return}
-    const v=vines[n];if(slow)v.remove();else move(v,[{opacity:1},{translate:(n%2?'85%':'-185%')+' -80%',opacity:0}]);
+    const v=vines[n];if(motionReduced())v.remove();else move(v,[{opacity:1},{translate:(n%2?'85%':'-185%')+' -80%',opacity:0}]);
     if(n<3)return round(n+1);
     freed=true;f.style.bottom='12%';lines([['derwisch','Puh, endlich frei!'],['hero','Und wer hilft hier eigentlich wem?'],['derwisch','Heute hatte ich wohl Glück, dass du vorbeigekommen bist.']],after)
    }))
@@ -2213,7 +2215,7 @@ function adventure(early=false,resume={}){
  function hill(){mark('hill');
   scene('hill');help('Wo scheint die Sonne auf die lockere Erde?');const seed=piece(kernel,2,27,79,6,8);
   task('Wo gibt es Sonne und lockere Erde?',['Unter den Baum.','In die Erde mitten in der Sonne.','Zwischen die Steine.'],1,()=>{
-    if(slow)seed.remove();else move(seed,[{left:'27%',top:'79%'},{left:'44%',top:'49%'},{left:'54%',top:'77%',opacity:0}],1100);
+    if(motionReduced())seed.remove();else move(seed,[{left:'27%',top:'79%'},{left:'44%',top:'49%'},{left:'54%',top:'77%',opacity:0}],1100);
     lines([['n','Das kleine Würstchen pflanzt den Samen ein.'],['n','Es wartet.'],['n','Und wartet.'],['hero','Ist der kaputt?'],['hero','Ach, ich habe das Wasser vergessen!'],['hero','Womit kann ich ihn gießen?'],['hero','Ich schaue mal im Gartenhäuschen nach.']],shed)
   },['Unter dem Baum ist es schattig.','','Die Steine sind viel zu hart.'])
  }
@@ -2229,10 +2231,10 @@ function adventure(early=false,resume={}){
   const bg=landscape.querySelector('img');bg.style.transformOrigin='65% 43%';
   lines([['hero','Die Mauer kenne ich doch!'],['hero','Von hier sehen alle Türen gleich aus.']],()=>{
    actor.style.height='31%';actor.style.left='10%';
-   bg.style.transition=slow?'none':'transform 1.1s';bg.style.transform='scale(1.13)';
+   bg.style.transition=motionReduced()?'none':'transform 1.1s';bg.style.transform='scale(1.13)';
    for(const x of [19,60,92]){
     const note=add(document.createElement('span'),'left:'+x+'%');note.className='noteDoor';
-    if(!slow)note.animate([{opacity:0},{opacity:1}],{delay:500,duration:600,fill:'both'})
+    if(!motionReduced())note.animate([{opacity:0},{opacity:1}],{delay:500,duration:600,fill:'both'})
    }
    landscape.querySelector('canvas').style.left='21%';
    lines([['hero','Da hängen ja Zettel an den Türen!']],()=>{
@@ -2257,7 +2259,7 @@ function adventure(early=false,resume={}){
    [2,0,1].filter(i=>i>=n).forEach(i=>btn(order[i],()=>{
      if(i!==n){$('#feedback').textContent=n?'Die Gießkanne ist noch im Fluss.':'Die Gießkanne ist noch leer.';return}
      if(n===2)return water();
-     can.style.transition=slow?'none':'left .6s,top .6s';can.style.left=n?'76%':'57%';can.style.top=n?'75%':'83%';step(n+1)
+     can.style.transition=motionReduced()?'none':'left .6s,top .6s';can.style.left=n?'76%':'57%';can.style.top=n?'75%':'83%';step(n+1)
    }))
   }if(resume.step==='brook'&&resume.extra===1){can.style.left='57%';can.style.top='83%'}step(resume.step==='brook'?resume.extra:0)
  }
@@ -2267,12 +2269,12 @@ function adventure(early=false,resume={}){
     can.style.rotate='34deg';
     for(let i=0;i<12;i++){
       const d=add(document.createElement('i'),'position:absolute;left:50%;top:66%;width:.8%;aspect-ratio:1;border-radius:50%;background:#76e4ff;z-index:8');
-      if(!slow)d.animate([{opacity:1},{left:(52+i%4)+'%',top:'78%',opacity:0}],{delay:i*65,duration:530,fill:'both'});else d.remove()
+      if(!motionReduced())d.animate([{opacity:1},{left:(52+i%4)+'%',top:'78%',opacity:0}],{delay:i*65,duration:530,fill:'both'});else d.remove()
     }
-    if(slow)can.remove();else can.animate([{opacity:1},{opacity:0}],{delay:1070,duration:350,fill:'forwards'});const flowers=pot?[[54,52,22],[48,58,18],[60,58,18],[54,62,17]]:[[55,65,21],[70,72,17],[48,79,16],[86,69,22],[16,71,20],[62,84,17],[79,83,16]];
+    if(motionReduced())can.remove();else can.animate([{opacity:1},{opacity:0}],{delay:1070,duration:350,fill:'forwards'});const flowers=pot?[[54,52,22],[48,58,18],[60,58,18],[54,62,17]]:[[55,65,21],[70,72,17],[48,79,16],[86,69,22],[16,71,20],[62,84,17],[79,83,16]];
     flowers.forEach(([x,y,w],i)=>{
       const bloom=piece(cast,3,x,y,w,7);if(pot)bloom.classList.add('potBloom');bloom.classList.add('seedGlow');bloom.style.transformOrigin='50% 95%';
-      if(!slow)bloom.animate([{scale:'0'},{scale:'1.1',offset:.8},{scale:'1'}],{duration:940,delay:930+i*270,fill:'both'})
+      if(!motionReduced())bloom.animate([{scale:'0'},{scale:'1.1',offset:.8},{scale:'1'}],{duration:940,delay:930+i*270,fill:'both'})
     });
     help(pot?'Du kannst den ganzen Topf mitnehmen.':'Du kannst einen Strauß pflücken.');lines([['n','Aus der Erde wachsen immer mehr Leuchtblumen.'],['hero','Ich habe doch nur einen Samen eingepflanzt!'],['hero','Und jetzt sind es so viele!']],()=>{
       say('',pot?'Ich nehme den ganzen Topf mit!':'Jetzt brauche ich einen Strauß für die Höhle.');
@@ -2288,14 +2290,14 @@ function adventure(early=false,resume={}){
    const bat=add(document.createElement('canvas'),'position:absolute;left:42%;top:45%;width:21%;translate:-50% -50%;z-index:4');
    bat.width=320;bat.height=282;const source=new Image();source.src=magic.bat;
    const flowers=carry(28,74,16);
-   function flap(t){if(!bat.isConnected)return;if(source.naturalWidth){let g=bat.getContext('2d');g.clearRect(0,0,320,282);g.drawImage(source,slow||Math.sin(t*.018)>0?0:628,0,626,555,0,0,320,282)}requestAnimationFrame(flap)}requestAnimationFrame(flap);
+   function flap(t){if(!bat.isConnected)return;if(source.naturalWidth){let g=bat.getContext('2d');g.clearRect(0,0,320,282);g.drawImage(source,motionReduced()||Math.sin(t*.018)>0?0:628,0,626,555,0,0,320,282)}requestAnimationFrame(flap)}requestAnimationFrame(flap);
    root.dataset.bx=42;root.dataset.by=45;
    lines([['n','Die Fledermaus trägt das kleine Würstchen und '+(pot?'den Blumentopf':'den Strauß')+' über den Fluss.']],()=>{
     say('','');
     const start=performance.now();
     function glide(t){
       if(!bat.isConnected)return;
-      const p=slow?1:Math.min(1,(t-start)/3100),x=21+52*p*p*(3-2*p),h=26*Math.sin(Math.PI*p)+9*p;
+      const p=motionReduced()?1:Math.min(1,(t-start)/3100),x=21+52*p*p*(3-2*p),h=26*Math.sin(Math.PI*p)+9*p;
       actor.style.left=x+'%';actor.style.bottom=9+h+'%';bat.style.left=x-3+24*(1-p)**14+'%';bat.style.top=52-h-7*(1-p)**14+'%';flowers.style.left=x+7+'%';flowers.style.top=74-h+'%';
       if(p<1)requestAnimationFrame(glide);else lines([['n','Das kleine Würstchen trägt die Blumen in die dunkle Höhle.']],finale)
     }requestAnimationFrame(glide)
@@ -2308,14 +2310,14 @@ function adventure(early=false,resume={}){
   const eyes=add(document.createElement('div'),'position:absolute;left:67%;top:47%;z-index:5;width:10%;height:7%');eyes.className='seedEyes';
   root.dataset.by=68;
   lines([['eyes','Endlich bist du wieder da!'],['n','Im Licht der Blumen erkennt das kleine Würstchen, wer da vor ihm sitzt.']],()=>{
-   eyes.remove();if(slow)darkness.remove();else move(darkness,[{opacity:1},{opacity:0}],1300);
+   eyes.remove();if(motionReduced())darkness.remove();else move(darkness,[{opacity:1},{opacity:0}],1300);
    lines([['hero','Du bist ein DRACHE und brauchst Licht?!'],['eyes','Ich heiße Flämmchen.'],['eyes','Und ich habe mein Feuer verloren.'],['hero','Wo hast du es denn zuletzt gesehen?'],['eyes','Na, hier!'],['eyes','Dann war es plötzlich dunkel.'],['hero','Und seitdem suchst du es im Dunkeln?'],['eyes','Deshalb habe ich doch um Hilfe gerufen!'],['n','Das kleine Würstchen schenkt Flämmchen '+(pot?'den Blumentopf':'den Strauß')+'.']],()=>{
     gift.remove();carry(59,76,20);
     lines([['eyes','Danke!'],['eyes','Huch, die Blumen kitzeln in der Nase!'],['eyes','Ha … ha … HATSCHI!']],()=>{
       const sparks=[];for(let i=0;i<24;i++){
         const spark=add(document.createElement('span'),'position:absolute;left:68%;top:53%;width:1%;aspect-ratio:1;border-radius:50%;background:#fffad2;box-shadow:0 0 5px 2px gold,0 0 13px 4px orange;z-index:6');
         sparks.push(spark);const end={left:(10+i*17%52)+'%',top:(10+i*29%36)+'%'};
-        if(slow)Object.assign(spark.style,end);else spark.animate([{opacity:0},{opacity:1,offset:.12},{...end,opacity:.8}],{duration:1600+i*50,delay:i*21,fill:'both'})
+        if(motionReduced())Object.assign(spark.style,end);else spark.animate([{opacity:0},{opacity:1,offset:.12},{...end,opacity:.8}],{duration:1600+i*50,delay:i*21,fill:'both'})
       }
       lines([['n','Ein ganzer Schwarm goldener Funken tanzt durch die Höhle.'],['hero','Gesundheit!'],['eyes','Oh, da kommt noch was!']],()=>{
        sparks.forEach(el=>el.remove());
@@ -2325,7 +2327,7 @@ function adventure(early=false,resume={}){
        const start=performance.now();
        function breathe(now){
         if(!fire.isConnected)return;
-        const t=slow?1.5:(now-start)/1000,L=Math.min(1,t*1.65);
+        const t=motionReduced()?1.5:(now-start)/1000,L=Math.min(1,t*1.65);
         g.clearRect(0,0,720,405);
         const light=g.createRadialGradient(361,157,6,361,157,400);
         light.addColorStop(0,'#ffb11b');light.addColorStop(.56,'#ec650c73');light.addColorStop(1,'#ff851400');
@@ -2347,7 +2349,7 @@ function adventure(early=false,resume={}){
         tongue(0,1,'#ff570b',1.18,30);
         for(let i=1;i<8;i++)tongue(i,.8+.15*Math.sin(i+t*4),'#ff8518',.63,9);
         tongue(0,.92,'#ffbd19',.9,6);tongue(3,.81,'#ffe74e',.65,7);tongue(0,.63,'#fffada',.52,10);
-        if(!slow)requestAnimationFrame(breathe)
+        if(!motionReduced())requestAnimationFrame(breathe)
        }
        breathe(start);
        lines([['n','Flämmchen speit eine lange Flamme bis fast an die Höhlendecke.']],()=>{
