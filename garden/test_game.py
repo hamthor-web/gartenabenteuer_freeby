@@ -3,7 +3,7 @@ import os,sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 base=Path(__file__).resolve().parent/'out'
-def run(browser,route,bonus=False):
+def run(browser,route,bonus=False,return_test=False):
  t=browser.new_page(viewport={'width':412,'height':915} if route else {'width':960,'height':720},reduced_motion='reduce',has_touch=True)
  errors=[]
  t.on('pageerror',lambda e: (errors.append(str(e)[:150]),print('JS',str(e)[:135])))
@@ -165,7 +165,29 @@ def run(browser,route,bonus=False):
   advance('Kannst du mich hinüberfliegen?');advance('Wo bekomme ich Licht her?')
   if route:advance('Den Häkelgeist fragen')
   else:
-   advance('Den Häkelgeist rufen');advance('Den Häkelgeist fragen, ob er ein Feuerzeug hat');advance('Was heißt „versengen“?');advance('Den Leuchtsamen aus dem Garten holen');advance('Zurück in den Garten');meadow()
+   advance('Den Häkelgeist rufen');advance('Den Häkelgeist fragen, ob er ein Feuerzeug hat');advance('Was heißt „versengen“?');advance('Den Leuchtsamen aus dem Garten holen');advance('Zurück in den Garten')
+   if return_test:
+    t.wait_for_function("phase==='fork' && !freed && seedQuest")
+    assert t.evaluate("visits.get(destinations.brunnen).route===''")
+    t.evaluate("window.forkCopy=serializeState(gameState())")
+    advance('Linker Weg zum Brunnen')
+    advance('Ich steige in den Brunnen.')
+    advance('Kannst du mich hinüberfliegen?')
+    assert t.evaluate("visits.get(destinations.brunnen).cave.n===3")
+    t.evaluate("""()=>{
+     const legacy=JSON.parse(window.forkCopy);
+     legacy.places.find(([id])=>id==='brunnen')[1].route='down';
+     begin(legacy)
+    }""")
+    advance('Linker Weg zum Brunnen')
+    advance('Ich gehe in den Rankengarten.')
+    advance('locker');hit('weit');hit('unten');hit('lang')
+    assert t.evaluate("freed && seedQuest && visits.get(destinations.brunnen).cave.river==='bank'")
+    advance('Zurück zur Weggabelung')
+    assert not errors,errors
+    print('PASS Brunnen und Rankengarten nach Höhlenbesuch mit altem Spielstand',flush=True)
+    return
+   meadow()
   advance('Wasser');advance('Licht');advance('Erde');advance('Zurück in den Garten')
   if route:
    advance('Oben auf dem Hügel.');advance('In die Erde mitten in der Sonne.');assert not t.evaluate('freed')
@@ -242,4 +264,4 @@ def run(browser,route,bonus=False):
 if __name__=='__main__':
  with sync_playwright() as pw:
   b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM'),args=['--no-sandbox'])
-  for arg in sys.argv[1:] or ['0','1','2']:run(b,int(arg in ['1','3']),arg in ['2','3'])
+  for arg in sys.argv[1:] or ['0','1','2']:run(b,int(arg in ['1','3']),arg in ['2','3','4'],arg=='4')
