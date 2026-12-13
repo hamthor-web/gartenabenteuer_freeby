@@ -52,3 +52,7 @@ Für ein eigenes Chromium kann CHROMIUM gesetzt werden. Weitere Prüfungen umfas
 Die Bedienleiste bleibt oben. Im Hochformat misst reserveGame vor der Anzeige die Sprechblasen sowie die Kombinationen aus Erzähltexten und Bedienelementen. Neue lange Texte und Aufgaben auch in measurementLines und layoutCases aufnehmen. Bei wenig Höhe bleibt der Inhalt scrollbar.
 
 Nach dem Build prüft python test_dialogue.py beide Wege in Chromium mit Playwright, einschließlich Flitzis Blickrichtung, Nachlesen und konstanter Position des Spielfelds. Echte Android-Geräte gesondert testen. Die Test-App „Garten · Blicktest“ ist wegen des neuen Testschlüssels separat installierbar und übernimmt keine früheren Spielstände.
+
+## Höhlenecho
+
+Die reine Jemand-Aufnahme wird einmal beim Erscheinen der Frage „Ist hier unten jemand?“ automatisch über die bestehende Weiter-Bestätigung abgespielt. Beim nächsten Textwechsel und beim Verlassen der Seite stoppt der Ton. Der Build bettet die MP3-Datei in beide Offline-Ausgaben ein. Keine zusätzliche Schaltfläche. Die tatsächliche Tonwiedergabe und Klangqualität auf Geräten sind noch zu prüfen.

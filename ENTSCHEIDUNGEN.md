@@ -98,3 +98,9 @@ Der bisherige Drachenname Flämmchen soll wegen einer auffälligen Übereinstimm
 Heike bestätigt **Tüdelino** als neuen Namen des kleinen Drachen (bisher Flämmchen). Der Name verweist liebevoll auf seine Schusseligkeit: Er hat sogar sein eigenes Feuer verloren. Aussehen, Charakter und bestehende Handlung bleiben unverändert. Die bisherige öffentliche Vorrecherche zu Tüdelino, Tuedelino und Tudelino ergab laut Gespräch keine offensichtlichen Konflikte; eine vollständige amtliche Markenregister- und Ähnlichkeitsprüfung steht noch aus.
 
 **Offener Arbeitsauftrag:** Zusammen mit der Umbenennung Flitzi → Häkelgeist alle aktuellen sichtbaren Spieltexte, Dialoge, Menüs, Dokumentationen und Tests auf Flämmchen → Tüdelino abstimmen. Aktive Vorschauvarianten konsistent halten, historische Stände unverändert bewahren; interne IDs, Assetpfade und Speicherkompatibilität berücksichtigen. Umsetzung, Build und Tests noch offen. Keine Veröffentlichung beauftragt.
+
+## 13.12.2026 · Brunnenhöhle: Text und Echo
+
+Heike bestätigt die reine Jemand-Aufnahme (Jemand_Hoehlenecho.wav, 4,5 s), nicht die Varianten mit dem ganzen Fragesatz. Die Sprechblase bleibt „Ist hier unten jemand?“. Das Echo wird beim Erscheinen der Sprechblase über die bestehende Weiter-Bestätigung einmal automatisch gestartet; keine zusätzliche Schaltfläche, kein gesprochenes Wiederholen der gesamten Frage. Beim Wechsel zur nächsten Textseite wird die Wiedergabe beendet. „Kurz über dem Wasser …“ bleibt bestehen.
+
+Umsetzung: garden/index.html, garden/jemand-echo.mp3 (komprimierte Mono-Fassung der ausgewählten Originalaufnahme), garden/build.py (Einbettung in beide Offline-Ausgaben). Technische Prüfung des übertragenen Audio-Blobs und der Quelländerungen; Build sowie akustischer Browser-/Gerätetest noch offen. Keine Freigabe zur Store-Veröffentlichung.

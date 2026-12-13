@@ -465,12 +465,12 @@ function setupTalk(){
   return active;
 }
 // Lesepause: Nur die bewusste Bestätigung gibt den Folgeschritt frei.
-function weiter(){
+function weiter(onConfirm){
   const target=$('#actions');
   return new Promise(resolve=>{
     const b=document.createElement('button');b.textContent='Weiter';b.className='action';
     target.replaceChildren(b);
-    b.onclick=e=>{e.stopPropagation();b.remove();resolve()};
+    b.onclick=e=>{e.stopPropagation();b.remove();if(onConfirm)onConfirm();resolve()};
   })
 }
 function confirmStory(){
@@ -508,7 +508,21 @@ function lookAtPartner(speaker){
  canvas.dataset.talking=String(dir);
  walker.face(canvas,dir);
 }
+let caveEcho=null;
+function prepareCaveEcho(){
+ if(!caveEcho){caveEcho=new Audio('@@cave-echo@@');caveEcho.preload='auto'}
+ return caveEcho;
+}
+function stopCaveEcho(){
+ if(caveEcho){caveEcho.pause();try{caveEcho.currentTime=0}catch{}}
+}
+function playCaveEcho(){
+ try{const sound=prepareCaveEcho();sound.currentTime=0;sound.play().catch(()=>{})}catch{}
+}
+window.addEventListener('pagehide',stopCaveEcho);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCaveEcho()});
 function say(story,bubble,feedback='',action='',speaker='hero'){
+ stopCaveEcho();
  story=wholeWords(story);bubble=wholeWords(bubble);feedback=wholeWords(feedback);
  const active=setupTalk();
  if(phase==='destination'||phase==='derwisch-dialogue'||phase==='derwisch-arrived')lookAtPartner(speaker);
@@ -1159,6 +1173,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     button('Zur Weggabelung',showFork);confirmStory();
   }
   function descend(){
+    prepareCaveEcho();
     const person=hero.querySelector('canvas');
     const box=new Image();
     box.src=A.closed;box.alt='Schatztruhe';
@@ -1729,7 +1744,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       spirit.src=derwischConversationPoses[1].src;spirit.style.left='51%';
       if(progress.orderRocks)return followYarn(yarnCanvas());if(progress.n===3)return openBox();
       if(progress.n)return clue();
-      say('','Ist hier unten jemand?');button('Weiter',()=>{say('','Da steht ja eine Truhe!');button('Weiter',()=>{say('Auf der Truhe steht etwas geschrieben.','Drei Wörter öffnen meinen Deckel.','','',null);
+      say('','Ist hier unten jemand?');playCaveEcho();button('Weiter',()=>{say('','Da steht ja eine Truhe!');button('Weiter',()=>{say('Auf der Truhe steht etwas geschrieben.','Drei Wörter öffnen meinen Deckel.','','',null);
       button('Erstes Rätsel lesen',clue,'action');back();confirmStory()},'action')},'action');
     }
     function land(){
@@ -1738,7 +1753,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       landscape.insertBefore(bg,film);bg.style.zIndex='2';landscape.append(box);
       hero.style.opacity='1';hero.style.left='13.5%';
       say('Kurz über dem Wasser entdeckt das kleine Würstchen einen Eingang in der Brunnenwand.','');
-      walker.away(person,()=>{if(film.isConnected)walker.move(person,13.5,35,{groundAt:(el,x)=>el.style.bottom=(25-(x-13.5)*.51)+'%',onArrival:()=>weiter().then(arrive)})},{startBottom:96,endBottom:25,startHeight:38,endHeight:38,cycles:3});
+      walker.away(person,()=>{if(film.isConnected)walker.move(person,13.5,35,{groundAt:(el,x)=>el.style.bottom=(25-(x-13.5)*.51)+'%',onArrival:()=>weiter(arrive)})},{startBottom:96,endBottom:25,startHeight:38,endHeight:38,cycles:3});
     }
     say('Das kleine Würstchen klettert die Leiter hinunter.','');
     weiter().then(()=>bg.decode()).then(land).catch(()=>{if(film.isConnected)exitCave()});
