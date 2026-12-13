@@ -1,0 +1,170 @@
+- navigation "Kurznavigation":
+  - generic: "Kurznavigation:"
+  - list:
+    - link "Inhalt":
+      - /url: "#inhaltscontainer"
+  - link "Gehe nach oben":
+    - /url: "#oben"
+- banner:
+  - link "Zur Startseite des DPMA":
+    - /url: http://www.dpma.de
+    - img "Zur Startseite des DPMA"
+  - navigation "Servicenavigation":
+    - generic: "Servicenavigation:"
+    - list:
+      - link "Switch to the English user interface":
+        - /url: https://register.dpma.de/DPMAregister/marke/register/3020262540252/DE?lang=en
+        - text: English
+      - link "Kontakt":
+        - /url: /DPMAregister/service/KontaktPage
+      - 'link "Öffnet PDF in neuem Fenster: Hilfe"':
+        - /url: https://register.dpma.de/prod/de/register_hilfe.pdf
+        - text: Hilfe
+      - 'link "Öffnet Link in neuem Fenster: Gebärdensprache"':
+        - /url: https://www.dpma.de/service/gebaerdensprache/dienste/dpmaregister/index.html
+        - text: Gebärdensprache
+      - 'link "Öffnet Link in neuem Fenster: Leichte Sprache"':
+        - /url: https://www.dpma.de/service/leichte_sprache/dienste/dpmaregister/index.html
+        - text: Leichte Sprache
+      - link "Login":
+        - /url: /DPMAregister/konto/KontoLogin
+        - text: Login
+    - paragraph:
+      - link "DPMAregister":
+        - /url: https://register.dpma.de/DPMAregister/uebersicht
+    - search:
+      - generic: Einfach suchen
+      - textbox "Einfach suchen":
+        - /placeholder: Namen/Nummern/Suchbegriffe
+      - button "Recherche starten"
+- navigation "Hauptnavigation":
+  - generic: "Hauptnavigation:"
+  - navigation:
+    - list:
+      - button "Patente und Gebrauchsmuster einschl. Topografien und Ergänzende Schutzzertifikate": Patente und Gebrauchsmuster
+      - generic: "Ausgewaehlt:"
+      - button "Marken"
+      - button "Designs"
+      - button "Geografische Angaben"
+      - button "Service"
+      - button "Lieferdienste des Deutschen Patent- und Markenamtes": DPMAkurier
+- paragraph
+- main:
+  - button [disabled]:
+    - status
+  - heading "Auskunft zu einer Markenanmeldung" [level=1]
+  - paragraph: Aktenzeichen 3020262540252 (Anmeldung eingegangen, Stand am 13.12.2026)
+  - generic: Treffer 1/1
+  - group "Navigationsmöglichkeiten":
+    - button "Gehe zum ersten Treffer" [disabled]: "|<"
+    - button "Gehe zum vorherigen Treffer" [disabled]: <
+    - button "Gehe zum nächsten Treffer" [disabled]: ">"
+    - button "Gehe zum letzten Treffer" [disabled]: ">|"
+    - button "Zurück zur Recherche": ↩ Recherche
+    - button "Zurück zur letzten Trefferlistenseite": ↩ Trefferliste
+  - button "Aktionsmenü":
+  - table "Stammdaten":
+    - caption: Stammdaten
+    - rowgroup:
+      - row "INID Kriterium Feld Inhalt":
+        - columnheader "INID"
+        - columnheader "Kriterium"
+        - columnheader "Feld"
+        - columnheader "Inhalt"
+    - rowgroup:
+      - row "Datenbestand DB DE":
+        - cell
+        - cell "Datenbestand"
+        - cell "DB"
+        - cell "DE"
+      - row "210 Aktenzeichen AKZ 3020262540252":
+        - cell "210"
+        - cell "Aktenzeichen"
+        - cell "AKZ"
+        - cell "3020262540252"
+      - row "540 Markendarstellung MD Tüdelü":
+        - cell "540"
+        - cell "Markendarstellung"
+        - cell "MD"
+        - cell "Tüdelü"
+      - row "550 Markenform MF Wortmarke":
+        - cell "550"
+        - cell "Markenform"
+        - cell "MF"
+        - cell "Wortmarke"
+      - row "551 Markenkategorie MK Individualmarke":
+        - cell "551"
+        - cell "Markenkategorie"
+        - cell "MK"
+        - cell "Individualmarke"
+      - row "220 Anmeldetag AT 28.09.2026":
+        - cell "220"
+        - cell "Anmeldetag"
+        - cell "AT"
+        - cell "28.09.2026"
+      - row "730 Anmelder ANM Ettig, Alexander, 39387 Oschersleben, DE":
+        - cell "730"
+        - cell "Anmelder"
+        - cell "ANM"
+        - cell "Ettig, Alexander, 39387 Oschersleben, DE"
+      - row "750 Zustellanschrift ZAN Herrn Alexander Ettig, Berliner Str. 46, 39387 Oschersleben":
+        - cell "750"
+        - cell "Zustellanschrift"
+        - cell "ZAN"
+        - cell "Herrn Alexander Ettig, Berliner Str. 46, 39387 Oschersleben"
+      - row "Version der Nizza-Klassifikation NCL13":
+        - cell
+        - cell "Version der Nizza-Klassifikation"
+        - cell
+        - cell "NCL13"
+      - row "511 Klasse(n) KL 16, 9":
+        - cell "511"
+        - cell "Klasse(n)"
+        - cell "KL"
+        - cell "16, 9":
+          - emphasis: "16"
+          - text: ", 9"
+      - row "Aktenzustand AST Anmeldung eingegangen":
+        - cell
+        - cell "Aktenzustand"
+        - cell "AST"
+        - cell "Anmeldung eingegangen"
+      - row "Erstmalige Übernahme in DPMAregister EREGT 04.10.2026":
+        - cell
+        - cell "Erstmalige Übernahme in DPMAregister"
+        - cell "EREGT"
+        - cell "04.10.2026"
+      - row "Tag der (letzten) Aktualisierung in DPMAregister REGT 04.10.2026 (alle Aktualisierungstage einblenden)":
+        - cell
+        - cell "Tag der (letzten) Aktualisierung in DPMAregister"
+        - cell "REGT"
+        - cell "04.10.2026 (alle Aktualisierungstage einblenden)":
+          - text: 04.10.2026
+          - link "(alle Aktualisierungstage einblenden)":
+            - /url: "#a_alleAktualisierungstage_ausblenden"
+- navigation "Standort":
+  - paragraph:
+    - text: Sie sind hier >
+    - link "DPMAregister-Startseite":
+      - /url: https://register.dpma.de/DPMAregister/uebersicht
+    - text: ">"
+    - link "Marken":
+      - /url: https://register.dpma.de/DPMAregister/marke/uebersicht
+    - text: ">"
+    - link "Basisrecherche":
+      - /url: https://register.dpma.de/DPMAregister/marke/basis
+    - text: ">"
+    - link "Trefferliste":
+      - /url: https://register.dpma.de/DPMAregister/marke/trefferliste
+    - text: "> Detailansicht"
+- contentinfo "Fußbereich mit Linklisten":
+  - list:
+    - link "Impressum":
+      - /url: https://register.dpma.de/DPMAregister/impressum
+    - 'link "Öffnet Link in neuem Fenster: Datenschutz"':
+      - /url: https://www.dpma.de/dpma/recht_und_gesetz/datenschutzerklaerung/index.html
+      - text: Datenschutz
+    - 'link "Öffnet Link in neuem Fenster: Erklärung zur Barrierefreiheit"':
+      - /url: https://www.dpma.de/dpma/recht_und_gesetz/erklaerung_barrierefreiheit/index.html
+      - text: Erklärung zur Barrierefreiheit
+  - generic: © 2026 Deutsches Patent- und Markenamt | Version 8.28.0-b07-p2 vom 24. November 2026

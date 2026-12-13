@@ -1,0 +1,280 @@
+- navigation "Kurznavigation":
+  - generic: "Kurznavigation:"
+  - list:
+    - link "Inhalt":
+      - /url: "#inhaltscontainer"
+  - link "Gehe nach oben":
+    - /url: "#oben"
+- banner:
+  - link "Zur Startseite des DPMA":
+    - /url: http://www.dpma.de
+    - img "Zur Startseite des DPMA"
+  - navigation "Servicenavigation":
+    - generic: "Servicenavigation:"
+    - list:
+      - link "Switch to the English user interface":
+        - /url: https://register.dpma.de/DPMAregister/marke/trefferliste?lang=en
+        - text: English
+      - link "Kontakt":
+        - /url: /DPMAregister/service/KontaktPage
+      - 'link "Öffnet PDF in neuem Fenster: Hilfe"':
+        - /url: https://register.dpma.de/prod/de/register_hilfe.pdf
+        - text: Hilfe
+      - 'link "Öffnet Link in neuem Fenster: Gebärdensprache"':
+        - /url: https://www.dpma.de/service/gebaerdensprache/dienste/dpmaregister/index.html
+        - text: Gebärdensprache
+      - 'link "Öffnet Link in neuem Fenster: Leichte Sprache"':
+        - /url: https://www.dpma.de/service/leichte_sprache/dienste/dpmaregister/index.html
+        - text: Leichte Sprache
+      - link "Login":
+        - /url: /DPMAregister/konto/KontoLogin
+        - text: Login
+    - paragraph:
+      - link "DPMAregister":
+        - /url: https://register.dpma.de/DPMAregister/uebersicht
+    - search:
+      - generic: Einfach suchen
+      - textbox "Einfach suchen":
+        - /placeholder: Namen/Nummern/Suchbegriffe
+      - button "Recherche starten"
+- navigation "Hauptnavigation":
+  - generic: "Hauptnavigation:"
+  - navigation:
+    - list:
+      - button "Patente und Gebrauchsmuster einschl. Topografien und Ergänzende Schutzzertifikate": Patente und Gebrauchsmuster
+      - generic: "Ausgewaehlt:"
+      - button "Marken"
+      - button "Designs"
+      - button "Geografische Angaben"
+      - button "Service"
+      - button "Lieferdienste des Deutschen Patent- und Markenamtes": DPMAkurier
+- paragraph
+- main:
+  - button [disabled]:
+    - status
+  - heading "Suchergebnis" [level=1]
+  - button "↑"
+  - paragraph: "Suchanfrage:"
+  - generic: (marke="Tüdel?")
+  - paragraph: "Trefferliste: 37 Treffer"
+  - group "Filterkonfiguration ausblenden":
+    - button "Filterkonfiguration ausblenden"
+    - generic: Filterauswahl
+    - button "Hilfe zur Definition von Filtern für die Trefferliste. Durch Klicken auf eines der Kriterien in der Liste Filterauswahl wird ein neuer Filter vorbereitet. Der neue Filter ist zunächst noch inaktiv. Zum Aktivieren des Filters dient seine Werteliste im Bereich ausgewählte Filter. Die Zahl neben einem Wert gibt jeweils die dazu ermittelte Treffermenge an. Nach Ankreuzen eines oder mehrerer Werte wird der Filter mit einem abschließenden Klick auf Filter anwenden wirksam. Ein Klick auf Filter zurücksetzen deaktiviert den Filter wieder.": "?"
+    - button "Filter definieren"
+  - group "Trefferlistenkonfiguration einblenden":
+    - button "Trefferlistenkonfiguration einblenden"
+  - generic: Seite 2/2
+  - group "Navigationsmöglichkeiten":
+    - button "Gehe zum ersten Treffer": "|<"
+    - button "Gehe zum vorherigen Treffer": <
+    - button "Gehe zum nächsten Treffer" [disabled]: ">"
+    - button "Gehe zum letzten Treffer" [disabled]: ">|"
+    - button "Zurück zur Recherche": ↩ Recherche
+  - button "Aktionsmenü":
+  - table:
+    - rowgroup:
+      - row "Nr. Alles auswählen/abwählen Datenbestand aufsteigend sortieren Aktenzeichen/Registernummer absteigend sortieren Aktenzeichen/Registernummer aufsteigend sortiert Markendarstellung aufsteigend sortieren Aktenzustand aufsteigend sortieren":
+        - columnheader "Nr."
+        - columnheader "Alles auswählen/abwählen":
+          - checkbox "Alles auswählen/abwählen"
+        - columnheader "Datenbestand aufsteigend sortieren":
+          - link "Datenbestand aufsteigend sortieren":
+            - /url: ./trefferliste:sortierespalte/Datenbestand/true
+            - text: Datenbestand
+        - columnheader "Aktenzeichen/Registernummer absteigend sortieren Aktenzeichen/Registernummer aufsteigend sortiert":
+          - link "Aktenzeichen/Registernummer absteigend sortieren":
+            - /url: ./trefferliste:sortierespalte/MarkenIdentifikation/false
+            - text: Aktenzeichen/Registernummer
+          - img "Aktenzeichen/Registernummer aufsteigend sortiert"
+        - columnheader "Markendarstellung aufsteigend sortieren":
+          - link "Markendarstellung aufsteigend sortieren":
+            - /url: ./trefferliste:sortierespalte/MarkenWiedergabe/true
+            - text: Markendarstellung
+        - columnheader "Aktenzustand aufsteigend sortieren":
+          - link "Aktenzustand aufsteigend sortieren":
+            - /url: ./trefferliste:sortierespalte/Aktenzustand/true
+            - text: Aktenzustand
+    - rowgroup:
+      - row "26 3020180302005 in Auswahl übernehmen DE Registerauskunft Marke 3020180302005 anzeigen Der Jung mit n Tüdelband Marke eingetragen":
+        - cell "26"
+        - cell "3020180302005 in Auswahl übernehmen":
+          - generic: 3020180302005 in Auswahl übernehmen
+          - checkbox "3020180302005 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020180302005 anzeigen":
+          - link "Registerauskunft Marke 3020180302005 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020180302005/DE
+            - text: "3020180302005"
+        - cell "Der Jung mit n Tüdelband":
+          - text: Der Jung mit n
+          - strong: Tüdelband
+        - cell "Marke eingetragen"
+      - row "27 3020180309670 in Auswahl übernehmen DE Registerauskunft Marke 3020180309670 anzeigen Darstellung der Marke 3020180309670 (DER JUNG MIT'N TÜDELBAND HAMBURG) Marke eingetragen":
+        - cell "27"
+        - cell "3020180309670 in Auswahl übernehmen":
+          - generic: 3020180309670 in Auswahl übernehmen
+          - checkbox "3020180309670 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020180309670 anzeigen":
+          - link "Registerauskunft Marke 3020180309670 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020180309670/DE
+            - text: "3020180309670"
+        - cell "Darstellung der Marke 3020180309670 (DER JUNG MIT'N TÜDELBAND HAMBURG)":
+          - img "Darstellung der Marke 3020180309670 (DER JUNG MIT'N TÜDELBAND HAMBURG)"
+        - cell "Marke eingetragen"
+      - row "28 3020180309689 in Auswahl übernehmen DE Registerauskunft Marke 3020180309689 anzeigen Darstellung der Marke 3020180309689 (DER JUNG MIT'N TÜDELBAND HAMBURG) Marke eingetragen":
+        - cell "28"
+        - cell "3020180309689 in Auswahl übernehmen":
+          - generic: 3020180309689 in Auswahl übernehmen
+          - checkbox "3020180309689 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020180309689 anzeigen":
+          - link "Registerauskunft Marke 3020180309689 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020180309689/DE
+            - text: "3020180309689"
+        - cell "Darstellung der Marke 3020180309689 (DER JUNG MIT'N TÜDELBAND HAMBURG)":
+          - img "Darstellung der Marke 3020180309689 (DER JUNG MIT'N TÜDELBAND HAMBURG)"
+        - cell "Marke eingetragen"
+      - row "29 3020180309697 in Auswahl übernehmen DE Registerauskunft Marke 3020180309697 anzeigen Darstellung der Marke 3020180309697 (DER JUNG MIT'N TÜDELBAND) Marke eingetragen":
+        - cell "29"
+        - cell "3020180309697 in Auswahl übernehmen":
+          - generic: 3020180309697 in Auswahl übernehmen
+          - checkbox "3020180309697 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020180309697 anzeigen":
+          - link "Registerauskunft Marke 3020180309697 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020180309697/DE
+            - text: "3020180309697"
+        - cell "Darstellung der Marke 3020180309697 (DER JUNG MIT'N TÜDELBAND)":
+          - img "Darstellung der Marke 3020180309697 (DER JUNG MIT'N TÜDELBAND)"
+        - cell "Marke eingetragen"
+      - row "30 3020210114317 in Auswahl übernehmen DE Registerauskunft Marke 3020210114317 anzeigen tüdelü Marke nicht eingetragen":
+        - cell "30"
+        - cell "3020210114317 in Auswahl übernehmen":
+          - generic: 3020210114317 in Auswahl übernehmen
+          - checkbox "3020210114317 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020210114317 anzeigen":
+          - link "Registerauskunft Marke 3020210114317 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020210114317/DE
+            - text: "3020210114317"
+        - cell "tüdelü":
+          - strong: tüdelü
+        - cell "Marke nicht eingetragen"
+      - row "31 3020210114325 in Auswahl übernehmen DE Registerauskunft Marke 3020210114325 anzeigen tüdelü Marke eingetragen":
+        - cell "31"
+        - cell "3020210114325 in Auswahl übernehmen":
+          - generic: 3020210114325 in Auswahl übernehmen
+          - checkbox "3020210114325 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020210114325 anzeigen":
+          - link "Registerauskunft Marke 3020210114325 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020210114325/DE
+            - text: "3020210114325"
+        - cell "tüdelü":
+          - strong: tüdelü
+        - cell "Marke eingetragen"
+      - row "32 3020212028140 in Auswahl übernehmen DE Registerauskunft Marke 3020212028140 anzeigen Lütken Tüdel Marke eingetragen":
+        - cell "32"
+        - cell "3020212028140 in Auswahl übernehmen":
+          - generic: 3020212028140 in Auswahl übernehmen
+          - checkbox "3020212028140 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020212028140 anzeigen":
+          - link "Registerauskunft Marke 3020212028140 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020212028140/DE
+            - text: "3020212028140"
+        - cell "Lütken Tüdel":
+          - text: Lütken
+          - strong: Tüdel
+        - cell "Marke eingetragen"
+      - row "33 3020222236617 in Auswahl übernehmen DE Registerauskunft Marke 3020222236617 anzeigen Tüdelbräu Marke eingetragen":
+        - cell "33"
+        - cell "3020222236617 in Auswahl übernehmen":
+          - generic: 3020222236617 in Auswahl übernehmen
+          - checkbox "3020222236617 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020222236617 anzeigen":
+          - link "Registerauskunft Marke 3020222236617 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020222236617/DE
+            - text: "3020222236617"
+        - cell "Tüdelbräu":
+          - strong: Tüdelbräu
+        - cell "Marke eingetragen"
+      - row "34 3020232021656 in Auswahl übernehmen DE Registerauskunft Marke 3020232021656 anzeigen Darstellung der Marke 3020232021656 (Tüdelüüü aus Monheim) Marke eingetragen":
+        - cell "34"
+        - cell "3020232021656 in Auswahl übernehmen":
+          - generic: 3020232021656 in Auswahl übernehmen
+          - checkbox "3020232021656 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020232021656 anzeigen":
+          - link "Registerauskunft Marke 3020232021656 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020232021656/DE
+            - text: "3020232021656"
+        - cell "Darstellung der Marke 3020232021656 (Tüdelüüü aus Monheim)":
+          - img "Darstellung der Marke 3020232021656 (Tüdelüüü aus Monheim)"
+        - cell "Marke eingetragen"
+      - row "35 3020262369227 in Auswahl übernehmen DE Registerauskunft Marke 3020262369227 anzeigen Ohne Tüdelü Marke nicht eingetragen":
+        - cell "35"
+        - cell "3020262369227 in Auswahl übernehmen":
+          - generic: 3020262369227 in Auswahl übernehmen
+          - checkbox "3020262369227 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020262369227 anzeigen":
+          - link "Registerauskunft Marke 3020262369227 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020262369227/DE
+            - text: "3020262369227"
+        - cell "Ohne Tüdelü":
+          - text: Ohne
+          - strong: Tüdelü
+        - cell "Marke nicht eingetragen"
+      - row "36 3020262540252 in Auswahl übernehmen DE Registerauskunft Marke 3020262540252 anzeigen Tüdelü Anmeldung eingegangen":
+        - cell "36"
+        - cell "3020262540252 in Auswahl übernehmen":
+          - generic: 3020262540252 in Auswahl übernehmen
+          - checkbox "3020262540252 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020262540252 anzeigen":
+          - link "Registerauskunft Marke 3020262540252 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020262540252/DE
+            - text: "3020262540252"
+        - cell "Tüdelü":
+          - strong: Tüdelü
+        - cell "Anmeldung eingegangen"
+      - row "37 3020262555039 in Auswahl übernehmen DE Registerauskunft Marke 3020262555039 anzeigen Tüdelthron Marke eingetragen, Widerspruchsfrist läuft":
+        - cell "37"
+        - cell "3020262555039 in Auswahl übernehmen":
+          - generic: 3020262555039 in Auswahl übernehmen
+          - checkbox "3020262555039 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020262555039 anzeigen":
+          - link "Registerauskunft Marke 3020262555039 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020262555039/DE
+            - text: "3020262555039"
+        - cell "Tüdelthron":
+          - strong: Tüdelthron
+        - cell "Marke eingetragen, Widerspruchsfrist läuft"
+- navigation "Standort":
+  - paragraph:
+    - text: Sie sind hier >
+    - link "DPMAregister-Startseite":
+      - /url: https://register.dpma.de/DPMAregister/uebersicht
+    - text: ">"
+    - link "Marken":
+      - /url: https://register.dpma.de/DPMAregister/marke/uebersicht
+    - text: ">"
+    - link "Basisrecherche":
+      - /url: https://register.dpma.de/DPMAregister/marke/basis
+    - text: "> Trefferliste"
+- contentinfo "Fußbereich mit Linklisten":
+  - list:
+    - link "Impressum":
+      - /url: https://register.dpma.de/DPMAregister/impressum
+    - 'link "Öffnet Link in neuem Fenster: Datenschutz"':
+      - /url: https://www.dpma.de/dpma/recht_und_gesetz/datenschutzerklaerung/index.html
+      - text: Datenschutz
+    - 'link "Öffnet Link in neuem Fenster: Erklärung zur Barrierefreiheit"':
+      - /url: https://www.dpma.de/dpma/recht_und_gesetz/erklaerung_barrierefreiheit/index.html
+      - text: Erklärung zur Barrierefreiheit
+  - generic: © 2026 Deutsches Patent- und Markenamt | Version 8.28.0-b07-p2 vom 24. November 2026

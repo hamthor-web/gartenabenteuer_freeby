@@ -1,0 +1,259 @@
+- link "WIPO":
+  - /url: https://www.wipo.int/portal/en/
+- text: Help
+- text: English
+- generic: IP Portal login
+- generic "Collapse navigation":
+  - generic: Collapse navigation
+- navigation:
+  - list:
+    - link "BRAND NAME":
+      - /url: /en/similarname
+    - link "BRAND LOGO":
+      - /url: /en/similarlogo
+    - link "ADVANCED SEARCH":
+      - /url: /en/advancedsearch
+    - link "Explore":
+      - /url: /en/explore/visu
+    - link "↗Vienna assistant":
+      - /url: /en/vienna
+    - link "↗G&S Explorer":
+      - /url: /en/gs
+    - link "Reports":
+      - /url: /en/reports
+  - list
+- heading "Hubelino" [level=1]
+- button "Return to results":
+  - generic: Return to results
+- button "Download PDF":
+  - generic: Download PDF
+- button "Open in a new tab":
+  - generic: Open in a new tab
+- button "←":
+  - generic: ←
+- generic: 4 / 50
+- button "→":
+  - generic: →
+- heading "REGISTERED TRADEMARK - EUIPO (European Union)" [level=3]
+- list:
+  - generic: "210"
+  - text: Serial number
+  - generic: "006871131"
+  - generic: "111"
+  - text: Registration number
+  - generic: "006871131"
+  - generic: "551"
+  - text: Kind of mark
+  - generic: Individual
+  - generic: "550"
+  - text: Type of mark
+  - generic: Word
+  - generic: "511"
+  - text: Nice classification - NCL
+  - generic: 9, 16, 24, 25, 28, 38, 41, 42
+  - generic: "220"
+  - text: Application date
+  - generic: April 18, 2008
+  - generic: "151"
+  - text: Registration date
+  - generic: April 9, 2009
+  - generic: "180"
+  - text: Expiry date
+  - generic: April 18, 2028
+  - generic: "540"
+  - text: Reproduction of the mark
+  - generic: Hubelino
+- heading "NAMES AND ADDRESSES" [level=3]
+- list:
+  - heading "730 NAME AND ADDRESS OF THE APPLICANT OR THE HOLDER" [level=4]
+  - generic: "-"
+  - text: Name
+  - generic: Hubelino GmbH
+  - generic: "-"
+  - text: Kind
+  - generic: Legal Entity
+  - generic: "-"
+  - text: Address
+  - generic: "-"
+  - text: Country
+  - generic: Germany
+  - heading "740 NAME AND ADDRESS OF THE REPRESENTATIVE" [level=4]
+  - generic: "-"
+  - text: Name
+  - generic: Klaus Castell
+  - generic: "-"
+  - text: Kind
+  - generic: Natural Person
+  - generic: "-"
+  - text: Address
+  - generic: "-"
+  - text: Country
+  - generic: Germany
+  - heading "750 ADDRESS FOR CORRESPONDENCE" [level=4]
+  - generic: "-"
+  - text: Name
+  - generic: Klaus Castell
+  - generic: "-"
+  - text: Address
+  - generic: "-"
+  - text: Country
+  - generic: Germany
+- heading "CLASSIFICATION" [level=3]
+- heading "511 THE INTERNATIONAL CLASSIFICATION OF GOODS AND SERVICES FOR THE PURPOSES OF THE REGISTRATION OF MARKS (NICE CLASSIFICATION)" [level=4]
+- list:
+  - generic: "-"
+  - text: "9"
+  - generic: Data processing apparatus and computers, peripheral equipment and components therefor • games consoles for connecting to televisions or monitors, computer software • computer games • software for internet access • software for providing Internet access
+  - generic: "-"
+  - text: "16"
+  - generic: Paper, cardboard and goods made from these materials, included class 16 • printed matter, in particular maps, plans, books, newspapers, periodicals, magazines, comics, postcards, stickers, posters, calendars • stationery • instructional and teaching material (except apparatus)
+  - generic: "-"
+  - text: "24"
+  - generic: Textiles and textile goods (included in class 24) • bed and table covers
+  - generic: "-"
+  - text: "25"
+  - generic: Clothing, footwear, headgear
+  - generic: "-"
+  - text: "28"
+  - generic: games, playthings, in particular building and construction toys and parts therefor • gymnastic and sporting articles, included in class 28 • games consoles being hand-held apparatus
+  - generic: "-"
+  - text: "38"
+  - generic: Providing access to information on the Internet, to internet chatrooms and to portals on the Internet
+  - generic: "-"
+  - text: "41"
+  - generic: Conducting of games on the Internet, publication of printed matter in electronic form, including on the Internet
+  - generic: "-"
+  - text: "42"
+  - generic: Planning, development and commercial computer programming for data processing (software), creation of network-based software systems, in particular Internet, intranet and extranet solutions, of multimedia applications, of interactive multimedia systems, of multimedia content (content creation), of Internet homepages (net design), of Internet portals and of computer games • providing platforms on the Internet
+- heading "IP OFFICE - EUIPO (European Union)" [level=3]
+- list:
+  - link:
+    - /url: https://www.tmdn.org/tmview/#/tmview/detail/EM500000006871131
+  - generic: "-"
+  - text: Official status
+  - generic: Registered
+  - generic: "-"
+  - text: Status date
+  - generic: April 20, 2009
+  - generic: "-"
+  - text: Region of filing
+  - generic: European Union
+- paragraph:
+  - text: "Disclaimer: Global Brand Database does not ensure the correctness nor the completeness of the information."
+  - link "Click here to see the record in office of origin.":
+    - /url: https://www.tmdn.org/tmview/#/tmview/detail/EM500000006871131
+- heading "FURTHER INFORMATION" [level=3]
+- list:
+  - heading "Publication information" [level=4]
+  - generic: "-"
+  - text: Identifier
+  - generic: 2008/041
+  - generic: "-"
+  - text: Date
+  - generic: October 13, 2008
+  - generic: "-"
+  - text: Section
+  - generic: A.1
+  - generic: "-"
+  - text: Identifier
+  - generic: 2009/014
+  - generic: "-"
+  - text: Date
+  - generic: April 20, 2009
+  - generic: "-"
+  - text: Section
+  - generic: B.1
+  - generic: "-"
+  - text: Identifier
+  - generic: 2010/131
+  - generic: "-"
+  - text: Date
+  - generic: July 19, 2010
+  - generic: "-"
+  - text: Section
+  - generic: C.2.1
+  - generic: "-"
+  - text: Identifier
+  - generic: 2011/029
+  - generic: "-"
+  - text: Date
+  - generic: February 11, 2011
+  - generic: "-"
+  - text: Section
+  - generic: C.2.1
+  - generic: "-"
+  - text: Identifier
+  - generic: 2012/106
+  - generic: "-"
+  - text: Date
+  - generic: June 7, 2012
+  - generic: "-"
+  - text: Section
+  - generic: C.2.1
+  - generic: "-"
+  - text: Identifier
+  - generic: 2014/067
+  - generic: "-"
+  - text: Date
+  - generic: April 9, 2014
+  - generic: "-"
+  - text: Section
+  - generic: C.2.1
+  - generic: "-"
+  - text: Identifier
+  - generic: 2014/187
+  - generic: "-"
+  - text: Date
+  - generic: October 6, 2014
+  - generic: "-"
+  - text: Section
+  - generic: C.2.2
+  - generic: "-"
+  - text: Identifier
+  - generic: 2015/024
+  - generic: "-"
+  - text: Date
+  - generic: February 5, 2015
+  - generic: "-"
+  - text: Section
+  - generic: C.1.1
+  - generic: "-"
+  - text: Identifier
+  - generic: 2016/037
+  - generic: "-"
+  - text: Date
+  - generic: February 24, 2016
+  - generic: "-"
+  - text: Section
+  - generic: C.1.3
+  - generic: "-"
+  - text: Identifier
+  - generic: 2017/089
+  - generic: "-"
+  - text: Date
+  - generic: May 15, 2017
+  - generic: "-"
+  - text: Section
+  - generic: C.3.6
+  - generic: "-"
+  - text: Identifier
+  - generic: 2018/014
+  - generic: "-"
+  - text: Date
+  - generic: January 22, 2018
+  - generic: "-"
+  - text: Section
+  - generic: D.1
+  - generic: "-"
+  - text: Identifier
+  - generic: 2022/229
+  - generic: "-"
+  - text: Date
+  - generic: December 2, 2022
+  - generic: "-"
+  - text: Section
+  - generic: C.2.1
+  - generic: "270"
+  - text: Application language
+  - generic: de
+- generic "Processing"

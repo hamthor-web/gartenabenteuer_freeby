@@ -1,0 +1,63 @@
+- link "WIPO":
+  - /url: https://www.wipo.int/portal/en/
+- text: Help
+- text: English
+- generic: IP Portal login
+- generic "Collapse navigation":
+  - generic: Collapse navigation
+- navigation:
+  - list:
+    - link "BRAND NAME":
+      - /url: /en/similarname
+    - link "BRAND LOGO":
+      - /url: /en/similarlogo
+    - link "ADVANCED SEARCH":
+      - /url: /en/advancedsearch
+    - link "Explore":
+      - /url: /en/explore/visu
+    - link "↗Vienna assistant":
+      - /url: /en/vienna
+    - link "↗G&S Explorer":
+      - /url: /en/gs
+    - link "Reports":
+      - /url: /en/reports
+  - list
+- list:
+  - generic: "Brand name:"
+  - text: contains the word 'Tüdelino'
+- button "Edit your search":
+  - generic: Edit your search
+- button "TMview":
+  - generic: TMview
+- generic: Displaying 1-1 of 1 results (Most relevant first)
+- list:
+  - listitem: Results view
+  - listitem: Statistics view
+  - generic: table_view
+- list:
+  - listitem: Change layout
+  - listitem: Sort results
+  - listitem: Results per page
+  - listitem: Download results
+- banner:
+  - generic: arrow_back
+  - generic: Filters
+- checkbox "Select all"
+- text: Select all
+- list:
+  - checkbox
+  - generic: توسيل كلوراميد صوديوم
+  - generic: IPR
+  - generic: International INN Registration
+  - generic: Designation country
+  - generic: International
+  - generic: Status
+  - generic: Registered
+  - generic: Number
+  - generic: R3E105P4E118
+- button "«" [disabled]
+- button "‹" [disabled]
+- generic: Page 1 / 1
+- button "›" [disabled]
+- button "»" [disabled]
+- generic "Processing"

@@ -1,0 +1,140 @@
+- link "WIPO":
+  - /url: https://www.wipo.int/portal/en/
+- text: Help
+- text: English
+- generic: IP Portal login
+- generic "Collapse navigation":
+  - generic: Collapse navigation
+- navigation:
+  - list:
+    - link "BRAND NAME":
+      - /url: /en/similarname
+    - link "BRAND LOGO":
+      - /url: /en/similarlogo
+    - link "ADVANCED SEARCH":
+      - /url: /en/advancedsearch
+    - link "Explore":
+      - /url: /en/explore/visu
+    - link "↗Vienna assistant":
+      - /url: /en/vienna
+    - link "↗G&S Explorer":
+      - /url: /en/gs
+    - link "Reports":
+      - /url: /en/reports
+  - list
+- list:
+  - generic: "Brand name:"
+  - text: contains word that resembles 'Tudelino'
+  - heading "and:" [level=6]
+  - generic: "Nice classification:"
+  - text: all of 16
+- button "Edit your search":
+  - generic: Edit your search
+- button "TMview":
+  - generic: TMview
+- generic: Displaying 1-19 of 19 results (Most relevant first)
+- list:
+  - listitem: Results view
+  - listitem: Statistics view
+  - generic: table_view
+- list:
+  - listitem: Change layout
+  - listitem: Sort results
+  - listitem: Results per page
+  - listitem: Download results
+- banner:
+  - generic: arrow_back
+  - generic: Filters
+- checkbox "Select all"
+- text: Select all
+- list:
+  - checkbox
+  - generic: KUGELINO
+  - generic: Owner
+  - generic: Biazeck, Gisela (Germany)
+  - generic: Nice class
+  - generic: "16"
+  - generic: IPR
+  - generic: National Trademark Registration
+  - generic: Country of filing
+  - generic: Germany
+  - generic: Status
+  - generic: Expired (July 31, 2001)
+  - generic: Number
+  - generic: "2020894"
+  - checkbox
+  - generic: Fädelino
+  - generic: Owner
+  - generic: Schmetterline GmbH (Germany)
+  - generic: Nice class
+  - generic: 28, 16, 23
+  - generic: IPR
+  - generic: National Trademark Registration
+  - generic: Country of filing
+  - generic: Germany
+  - generic: Status
+  - generic: Registered (April 15, 2024)
+  - generic: Number
+  - generic: "302024208635"
+  - checkbox
+  - generic: Hubelino
+  - generic: Owner
+  - generic: Hubelino GmbH (Germany)
+  - generic: Nice class
+  - generic: 9, 16, 24, 25, 28, 38, 41, 42
+  - generic: IPR
+  - generic: Regional Trademark Registration
+  - generic: Region of filing
+  - generic: European Union
+  - generic: Status
+  - generic: Registered (April 9, 2009)
+  - generic: Number
+  - generic: "006871131"
+  - checkbox
+  - generic: MODELINO
+  - generic: Owner
+  - generic: FLEURUS EDITIONS, Société Anonyme (France)
+  - generic: Nice class
+  - generic: 9, 16, 28, 35, 38, 40, 41, 42
+  - generic: IPR
+  - generic: National Trademark Registration
+  - generic: Country of filing
+  - generic: France
+  - generic: Status
+  - generic: Registered (July 11, 2008)
+  - generic: Number
+  - generic: "3554424"
+  - checkbox
+  - generic: Hubelino
+  - generic: Owner
+  - generic: Hubelino GmbH (Germany)
+  - generic: Nice class
+  - generic: 9, 16, 24, 25, 28, 38, 41, 42
+  - generic: IPR
+  - generic: National Trademark Registration
+  - generic: Country of filing
+  - generic: UK
+  - generic: Status
+  - generic: Registered (April 9, 2009)
+  - generic: Number
+  - generic: UK00906871131
+  - checkbox
+  - generic: HUBELINO
+  - generic: Owner
+  - generic: Hubelino GmbH (Germany)
+  - generic: Nice class
+  - generic: 28, 9, 16, 24, 25, 38, 41, 42
+  - generic: IPR
+  - generic: National Trademark Registration
+  - generic: Country of filing
+  - generic: Germany
+  - generic: Status
+  - generic: Expired (May 31, 2016)
+  - generic: Number
+  - generic: "30631666"
+- button "«" [disabled]
+- button "‹" [disabled]
+- generic: Page 1 / 1
+- button "›" [disabled]
+- button "»" [disabled]
+- generic "Processing"

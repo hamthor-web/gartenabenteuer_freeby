@@ -1,0 +1,357 @@
+- navigation "Kurznavigation":
+  - generic: "Kurznavigation:"
+  - list:
+    - link "Inhalt":
+      - /url: "#inhaltscontainer"
+  - link "Gehe nach oben":
+    - /url: "#oben"
+- banner:
+  - link "Zur Startseite des DPMA":
+    - /url: http://www.dpma.de
+    - img "Zur Startseite des DPMA"
+  - navigation "Servicenavigation":
+    - generic: "Servicenavigation:"
+    - list:
+      - link "Switch to the English user interface":
+        - /url: https://register.dpma.de/DPMAregister/marke/trefferliste?lang=en
+        - text: English
+      - link "Kontakt":
+        - /url: /DPMAregister/service/KontaktPage
+      - 'link "Öffnet PDF in neuem Fenster: Hilfe"':
+        - /url: https://register.dpma.de/prod/de/register_hilfe.pdf
+        - text: Hilfe
+      - 'link "Öffnet Link in neuem Fenster: Gebärdensprache"':
+        - /url: https://www.dpma.de/service/gebaerdensprache/dienste/dpmaregister/index.html
+        - text: Gebärdensprache
+      - 'link "Öffnet Link in neuem Fenster: Leichte Sprache"':
+        - /url: https://www.dpma.de/service/leichte_sprache/dienste/dpmaregister/index.html
+        - text: Leichte Sprache
+      - link "Login":
+        - /url: /DPMAregister/konto/KontoLogin
+        - text: Login
+    - paragraph:
+      - link "DPMAregister":
+        - /url: https://register.dpma.de/DPMAregister/uebersicht
+    - search:
+      - generic: Einfach suchen
+      - textbox "Einfach suchen":
+        - /placeholder: Namen/Nummern/Suchbegriffe
+      - button "Recherche starten"
+- navigation "Hauptnavigation":
+  - generic: "Hauptnavigation:"
+  - navigation:
+    - list:
+      - button "Patente und Gebrauchsmuster einschl. Topografien und Ergänzende Schutzzertifikate": Patente und Gebrauchsmuster
+      - generic: "Ausgewaehlt:"
+      - button "Marken"
+      - button "Designs"
+      - button "Geografische Angaben"
+      - button "Service"
+      - button "Lieferdienste des Deutschen Patent- und Markenamtes": DPMAkurier
+- paragraph
+- main:
+  - button [disabled]:
+    - status
+  - heading "Suchergebnis" [level=1]
+  - button "↑"
+  - paragraph: "Suchanfrage:"
+  - generic: (marke="Tüdel?") and (kl=9 or kl=16 or kl=28 or kl=41)
+  - paragraph: "Trefferliste: 18 Treffer"
+  - group "Filterkonfiguration ausblenden":
+    - button "Filterkonfiguration ausblenden"
+    - generic: Filterauswahl
+    - button "Hilfe zur Definition von Filtern für die Trefferliste. Durch Klicken auf eines der Kriterien in der Liste Filterauswahl wird ein neuer Filter vorbereitet. Der neue Filter ist zunächst noch inaktiv. Zum Aktivieren des Filters dient seine Werteliste im Bereich ausgewählte Filter. Die Zahl neben einem Wert gibt jeweils die dazu ermittelte Treffermenge an. Nach Ankreuzen eines oder mehrerer Werte wird der Filter mit einem abschließenden Klick auf Filter anwenden wirksam. Ein Klick auf Filter zurücksetzen deaktiviert den Filter wieder.": "?"
+    - button "Filter definieren"
+  - group "Trefferlistenkonfiguration einblenden":
+    - button "Trefferlistenkonfiguration einblenden"
+  - generic: Seite 1/1
+  - group "Navigationsmöglichkeiten":
+    - button "Gehe zum ersten Treffer" [disabled]: "|<"
+    - button "Gehe zum vorherigen Treffer" [disabled]: <
+    - button "Gehe zum nächsten Treffer" [disabled]: ">"
+    - button "Gehe zum letzten Treffer" [disabled]: ">|"
+    - button "Zurück zur Recherche": ↩ Recherche
+  - button "Aktionsmenü":
+  - table:
+    - rowgroup:
+      - row "Nr. Alles auswählen/abwählen Datenbestand aufsteigend sortieren Aktenzeichen/Registernummer absteigend sortieren Aktenzeichen/Registernummer aufsteigend sortiert Markendarstellung aufsteigend sortieren Aktenzustand aufsteigend sortieren":
+        - columnheader "Nr."
+        - columnheader "Alles auswählen/abwählen":
+          - checkbox "Alles auswählen/abwählen"
+        - columnheader "Datenbestand aufsteigend sortieren":
+          - link "Datenbestand aufsteigend sortieren":
+            - /url: ./trefferliste:sortierespalte/Datenbestand/true
+            - text: Datenbestand
+        - columnheader "Aktenzeichen/Registernummer absteigend sortieren Aktenzeichen/Registernummer aufsteigend sortiert":
+          - link "Aktenzeichen/Registernummer absteigend sortieren":
+            - /url: ./trefferliste:sortierespalte/MarkenIdentifikation/false
+            - text: Aktenzeichen/Registernummer
+          - img "Aktenzeichen/Registernummer aufsteigend sortiert"
+        - columnheader "Markendarstellung aufsteigend sortieren":
+          - link "Markendarstellung aufsteigend sortieren":
+            - /url: ./trefferliste:sortierespalte/MarkenWiedergabe/true
+            - text: Markendarstellung
+        - columnheader "Aktenzustand aufsteigend sortieren":
+          - link "Aktenzustand aufsteigend sortieren":
+            - /url: ./trefferliste:sortierespalte/Aktenzustand/true
+            - text: Aktenzustand
+    - rowgroup:
+      - row "1 1090382 in Auswahl übernehmen IR Informationen internationale Marke 1090382 anzeigen TU DELFT Marke eingetragen/Schutz bewilligt":
+        - cell "1"
+        - cell "1090382 in Auswahl übernehmen":
+          - generic: 1090382 in Auswahl übernehmen
+          - checkbox "1090382 in Auswahl übernehmen"
+        - cell "IR"
+        - cell "Informationen internationale Marke 1090382 anzeigen":
+          - link "Informationen internationale Marke 1090382 anzeigen":
+            - /url: registerIR?AKZ=1090382&CURSOR=0
+            - text: "1090382"
+        - cell "TU DELFT"
+        - cell "Marke eingetragen/Schutz bewilligt"
+      - row "2 1090914 in Auswahl übernehmen IR Informationen internationale Marke 1090914 anzeigen Darstellung der Marke 1090914 (TU Delft) Marke eingetragen/Schutz bewilligt":
+        - cell "2"
+        - cell "1090914 in Auswahl übernehmen":
+          - generic: 1090914 in Auswahl übernehmen
+          - checkbox "1090914 in Auswahl übernehmen"
+        - cell "IR"
+        - cell "Informationen internationale Marke 1090914 anzeigen":
+          - link "Informationen internationale Marke 1090914 anzeigen":
+            - /url: registerIR?AKZ=1090914&CURSOR=1
+            - text: "1090914"
+        - cell "Darstellung der Marke 1090914 (TU Delft)":
+          - img "Darstellung der Marke 1090914 (TU Delft)"
+        - cell "Marke eingetragen/Schutz bewilligt"
+      - row "3 000462192 in Auswahl übernehmen EM Auskunft Unionsmarke 000462192 anzeigen Darstellung der Marke 000462192 (IT IMPORTADORA TUDELANA, S.A.) Eintragung abgelaufen":
+        - cell "3"
+        - cell "000462192 in Auswahl übernehmen":
+          - generic: 000462192 in Auswahl übernehmen
+          - checkbox "000462192 in Auswahl übernehmen"
+        - cell "EM"
+        - cell "Auskunft Unionsmarke 000462192 anzeigen":
+          - link "Auskunft Unionsmarke 000462192 anzeigen":
+            - /url: registerHABM?AKZ=000462192&CURSOR=2
+            - text: "000462192"
+        - cell "Darstellung der Marke 000462192 (IT IMPORTADORA TUDELANA, S.A.)":
+          - img "Darstellung der Marke 000462192 (IT IMPORTADORA TUDELANA, S.A.)"
+        - cell "Eintragung abgelaufen"
+      - row "4 005085881 in Auswahl übernehmen EM Auskunft Unionsmarke 005085881 anzeigen Darstellung der Marke 005085881 (IT IMPORTADORA TUDELANA IMPOTUSA) Marke eingetragen":
+        - cell "4"
+        - cell "005085881 in Auswahl übernehmen":
+          - generic: 005085881 in Auswahl übernehmen
+          - checkbox "005085881 in Auswahl übernehmen"
+        - cell "EM"
+        - cell "Auskunft Unionsmarke 005085881 anzeigen":
+          - link "Auskunft Unionsmarke 005085881 anzeigen":
+            - /url: registerHABM?AKZ=005085881&CURSOR=3
+            - text: "005085881"
+        - cell "Darstellung der Marke 005085881 (IT IMPORTADORA TUDELANA IMPOTUSA)":
+          - img "Darstellung der Marke 005085881 (IT IMPORTADORA TUDELANA IMPOTUSA)"
+        - cell "Marke eingetragen"
+      - row "5 008371452 in Auswahl übernehmen EM Auskunft Unionsmarke 008371452 anzeigen Darstellung der Marke 008371452 (IT IMPORTADORA TUDELANA IMPOTUSA) Marke eingetragen":
+        - cell "5"
+        - cell "008371452 in Auswahl übernehmen":
+          - generic: 008371452 in Auswahl übernehmen
+          - checkbox "008371452 in Auswahl übernehmen"
+        - cell "EM"
+        - cell "Auskunft Unionsmarke 008371452 anzeigen":
+          - link "Auskunft Unionsmarke 008371452 anzeigen":
+            - /url: registerHABM?AKZ=008371452&CURSOR=4
+            - text: "008371452"
+        - cell "Darstellung der Marke 008371452 (IT IMPORTADORA TUDELANA IMPOTUSA)":
+          - img "Darstellung der Marke 008371452 (IT IMPORTADORA TUDELANA IMPOTUSA)"
+        - cell "Marke eingetragen"
+      - row "6 012111712 in Auswahl übernehmen EM Auskunft Unionsmarke 012111712 anzeigen TUDELOO Eintragung abgelaufen":
+        - cell "6"
+        - cell "012111712 in Auswahl übernehmen":
+          - generic: 012111712 in Auswahl übernehmen
+          - checkbox "012111712 in Auswahl übernehmen"
+        - cell "EM"
+        - cell "Auskunft Unionsmarke 012111712 anzeigen":
+          - link "Auskunft Unionsmarke 012111712 anzeigen":
+            - /url: registerHABM?AKZ=012111712&CURSOR=5
+            - text: "012111712"
+        - cell "TUDELOO":
+          - strong: TUDELOO
+        - cell "Eintragung abgelaufen"
+      - row "7 019069965 in Auswahl übernehmen EM Auskunft Unionsmarke 019069965 anzeigen Darstellung der Marke 019069965 (IT IMPOTUSA IMPORTADORA TUDELANA , S.A. DESDE 1972) Marke eingetragen":
+        - cell "7"
+        - cell "019069965 in Auswahl übernehmen":
+          - generic: 019069965 in Auswahl übernehmen
+          - checkbox "019069965 in Auswahl übernehmen"
+        - cell "EM"
+        - cell "Auskunft Unionsmarke 019069965 anzeigen":
+          - link "Auskunft Unionsmarke 019069965 anzeigen":
+            - /url: registerHABM?AKZ=019069965&CURSOR=6
+            - text: "019069965"
+        - cell "Darstellung der Marke 019069965 (IT IMPOTUSA IMPORTADORA TUDELANA , S.A. DESDE 1972)":
+          - img "Darstellung der Marke 019069965 (IT IMPOTUSA IMPORTADORA TUDELANA , S.A. DESDE 1972)"
+        - cell "Marke eingetragen"
+      - row "8 3020090470987 in Auswahl übernehmen DE Registerauskunft Marke 3020090470987 anzeigen TÜDELBAND-TOURS Marke gelöscht":
+        - cell "8"
+        - cell "3020090470987 in Auswahl übernehmen":
+          - generic: 3020090470987 in Auswahl übernehmen
+          - checkbox "3020090470987 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020090470987 anzeigen":
+          - link "Registerauskunft Marke 3020090470987 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020090470987/DE
+            - text: "3020090470987"
+        - cell "TÜDELBAND-TOURS":
+          - strong: TÜDELBAND
+          - text: "-TOURS"
+        - cell "Marke gelöscht"
+      - row "9 3020110415595 in Auswahl übernehmen DE Registerauskunft Marke 3020110415595 anzeigen Tüdel un Tampen Marke eingetragen":
+        - cell "9"
+        - cell "3020110415595 in Auswahl übernehmen":
+          - generic: 3020110415595 in Auswahl übernehmen
+          - checkbox "3020110415595 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020110415595 anzeigen":
+          - link "Registerauskunft Marke 3020110415595 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020110415595/DE
+            - text: "3020110415595"
+        - cell "Tüdel un Tampen":
+          - strong: Tüdel
+          - text: un Tampen
+        - cell "Marke eingetragen"
+      - row "10 3020120272185 in Auswahl übernehmen DE Registerauskunft Marke 3020120272185 anzeigen Tüdelü Marke eingetragen":
+        - cell "10"
+        - cell "3020120272185 in Auswahl übernehmen":
+          - generic: 3020120272185 in Auswahl übernehmen
+          - checkbox "3020120272185 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020120272185 anzeigen":
+          - link "Registerauskunft Marke 3020120272185 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020120272185/DE
+            - text: "3020120272185"
+        - cell "Tüdelü":
+          - strong: Tüdelü
+        - cell "Marke eingetragen"
+      - row "11 3020120650503 in Auswahl übernehmen DE Registerauskunft Marke 3020120650503 anzeigen Tüdelband Marke gelöscht":
+        - cell "11"
+        - cell "3020120650503 in Auswahl übernehmen":
+          - generic: 3020120650503 in Auswahl übernehmen
+          - checkbox "3020120650503 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020120650503 anzeigen":
+          - link "Registerauskunft Marke 3020120650503 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020120650503/DE
+            - text: "3020120650503"
+        - cell "Tüdelband":
+          - strong: Tüdelband
+        - cell "Marke gelöscht"
+      - row "12 3020180302005 in Auswahl übernehmen DE Registerauskunft Marke 3020180302005 anzeigen Der Jung mit n Tüdelband Marke eingetragen":
+        - cell "12"
+        - cell "3020180302005 in Auswahl übernehmen":
+          - generic: 3020180302005 in Auswahl übernehmen
+          - checkbox "3020180302005 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020180302005 anzeigen":
+          - link "Registerauskunft Marke 3020180302005 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020180302005/DE
+            - text: "3020180302005"
+        - cell "Der Jung mit n Tüdelband":
+          - text: Der Jung mit n
+          - strong: Tüdelband
+        - cell "Marke eingetragen"
+      - row "13 3020180309670 in Auswahl übernehmen DE Registerauskunft Marke 3020180309670 anzeigen Darstellung der Marke 3020180309670 (DER JUNG MIT'N TÜDELBAND HAMBURG) Marke eingetragen":
+        - cell "13"
+        - cell "3020180309670 in Auswahl übernehmen":
+          - generic: 3020180309670 in Auswahl übernehmen
+          - checkbox "3020180309670 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020180309670 anzeigen":
+          - link "Registerauskunft Marke 3020180309670 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020180309670/DE
+            - text: "3020180309670"
+        - cell "Darstellung der Marke 3020180309670 (DER JUNG MIT'N TÜDELBAND HAMBURG)":
+          - img "Darstellung der Marke 3020180309670 (DER JUNG MIT'N TÜDELBAND HAMBURG)"
+        - cell "Marke eingetragen"
+      - row "14 3020180309689 in Auswahl übernehmen DE Registerauskunft Marke 3020180309689 anzeigen Darstellung der Marke 3020180309689 (DER JUNG MIT'N TÜDELBAND HAMBURG) Marke eingetragen":
+        - cell "14"
+        - cell "3020180309689 in Auswahl übernehmen":
+          - generic: 3020180309689 in Auswahl übernehmen
+          - checkbox "3020180309689 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020180309689 anzeigen":
+          - link "Registerauskunft Marke 3020180309689 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020180309689/DE
+            - text: "3020180309689"
+        - cell "Darstellung der Marke 3020180309689 (DER JUNG MIT'N TÜDELBAND HAMBURG)":
+          - img "Darstellung der Marke 3020180309689 (DER JUNG MIT'N TÜDELBAND HAMBURG)"
+        - cell "Marke eingetragen"
+      - row "15 3020180309697 in Auswahl übernehmen DE Registerauskunft Marke 3020180309697 anzeigen Darstellung der Marke 3020180309697 (DER JUNG MIT'N TÜDELBAND) Marke eingetragen":
+        - cell "15"
+        - cell "3020180309697 in Auswahl übernehmen":
+          - generic: 3020180309697 in Auswahl übernehmen
+          - checkbox "3020180309697 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020180309697 anzeigen":
+          - link "Registerauskunft Marke 3020180309697 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020180309697/DE
+            - text: "3020180309697"
+        - cell "Darstellung der Marke 3020180309697 (DER JUNG MIT'N TÜDELBAND)":
+          - img "Darstellung der Marke 3020180309697 (DER JUNG MIT'N TÜDELBAND)"
+        - cell "Marke eingetragen"
+      - row "16 3020210114317 in Auswahl übernehmen DE Registerauskunft Marke 3020210114317 anzeigen tüdelü Marke nicht eingetragen":
+        - cell "16"
+        - cell "3020210114317 in Auswahl übernehmen":
+          - generic: 3020210114317 in Auswahl übernehmen
+          - checkbox "3020210114317 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020210114317 anzeigen":
+          - link "Registerauskunft Marke 3020210114317 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020210114317/DE
+            - text: "3020210114317"
+        - cell "tüdelü":
+          - strong: tüdelü
+        - cell "Marke nicht eingetragen"
+      - row "17 3020210114325 in Auswahl übernehmen DE Registerauskunft Marke 3020210114325 anzeigen tüdelü Marke eingetragen":
+        - cell "17"
+        - cell "3020210114325 in Auswahl übernehmen":
+          - generic: 3020210114325 in Auswahl übernehmen
+          - checkbox "3020210114325 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020210114325 anzeigen":
+          - link "Registerauskunft Marke 3020210114325 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020210114325/DE
+            - text: "3020210114325"
+        - cell "tüdelü":
+          - strong: tüdelü
+        - cell "Marke eingetragen"
+      - row "18 3020262540252 in Auswahl übernehmen DE Registerauskunft Marke 3020262540252 anzeigen Tüdelü Anmeldung eingegangen":
+        - cell "18"
+        - cell "3020262540252 in Auswahl übernehmen":
+          - generic: 3020262540252 in Auswahl übernehmen
+          - checkbox "3020262540252 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020262540252 anzeigen":
+          - link "Registerauskunft Marke 3020262540252 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020262540252/DE
+            - text: "3020262540252"
+        - cell "Tüdelü":
+          - strong: Tüdelü
+        - cell "Anmeldung eingegangen"
+- navigation "Standort":
+  - paragraph:
+    - text: Sie sind hier >
+    - link "DPMAregister-Startseite":
+      - /url: https://register.dpma.de/DPMAregister/uebersicht
+    - text: ">"
+    - link "Marken":
+      - /url: https://register.dpma.de/DPMAregister/marke/uebersicht
+    - text: ">"
+    - link "Basisrecherche":
+      - /url: https://register.dpma.de/DPMAregister/marke/basis
+    - text: "> Trefferliste"
+- contentinfo "Fußbereich mit Linklisten":
+  - list:
+    - link "Impressum":
+      - /url: https://register.dpma.de/DPMAregister/impressum
+    - 'link "Öffnet Link in neuem Fenster: Datenschutz"':
+      - /url: https://www.dpma.de/dpma/recht_und_gesetz/datenschutzerklaerung/index.html
+      - text: Datenschutz
+    - 'link "Öffnet Link in neuem Fenster: Erklärung zur Barrierefreiheit"':
+      - /url: https://www.dpma.de/dpma/recht_und_gesetz/erklaerung_barrierefreiheit/index.html
+      - text: Erklärung zur Barrierefreiheit
+  - generic: © 2026 Deutsches Patent- und Markenamt | Version 8.28.0-b07-p2 vom 24. November 2026

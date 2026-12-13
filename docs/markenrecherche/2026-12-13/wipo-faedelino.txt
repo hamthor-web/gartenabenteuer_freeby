@@ -1,0 +1,114 @@
+- link "WIPO":
+  - /url: https://www.wipo.int/portal/en/
+- text: Help
+- text: English
+- generic: IP Portal login
+- generic "Collapse navigation":
+  - generic: Collapse navigation
+- navigation:
+  - list:
+    - link "BRAND NAME":
+      - /url: /en/similarname
+    - link "BRAND LOGO":
+      - /url: /en/similarlogo
+    - link "ADVANCED SEARCH":
+      - /url: /en/advancedsearch
+    - link "Explore":
+      - /url: /en/explore/visu
+    - link "↗Vienna assistant":
+      - /url: /en/vienna
+    - link "↗G&S Explorer":
+      - /url: /en/gs
+    - link "Reports":
+      - /url: /en/reports
+  - list
+- heading "Fädelino" [level=1]
+- button "Return to results":
+  - generic: Return to results
+- button "Download PDF":
+  - generic: Download PDF
+- button "Open in a new tab":
+  - generic: Open in a new tab
+- button "←":
+  - generic: ←
+- generic: 2 / 19
+- button "→":
+  - generic: →
+- heading "REGISTERED TRADEMARK - DPMA (Germany)" [level=3]
+- list:
+  - generic: "210"
+  - text: Serial number
+  - generic: "3020242086351"
+  - generic: "111"
+  - text: Registration number
+  - generic: "302024208635"
+  - generic: "551"
+  - text: Kind of mark
+  - generic: Individual
+  - generic: "550"
+  - text: Type of mark
+  - generic: Word
+  - generic: "511"
+  - text: Nice classification - NCL
+  - generic: 28, 16, 23
+  - generic: "220"
+  - text: Application date
+  - generic: March 1, 2024
+  - generic: "450"
+  - text: Publication date
+  - generic: May 17, 2024
+  - generic: "151"
+  - text: Registration date
+  - generic: April 15, 2024
+  - generic: "540"
+  - text: Reproduction of the mark
+  - generic: Fädelino
+- heading "NAMES AND ADDRESSES" [level=3]
+- list:
+  - heading "730 NAME AND ADDRESS OF THE APPLICANT OR THE HOLDER" [level=4]
+  - generic: "-"
+  - text: Name
+  - generic: Schmetterline GmbH
+  - generic: "-"
+  - text: Address
+  - generic: "-"
+  - text: Country
+  - generic: Germany
+  - heading "750 ADDRESS FOR CORRESPONDENCE" [level=4]
+  - generic: "-"
+  - text: Address
+- heading "CLASSIFICATION" [level=3]
+- heading "511 THE INTERNATIONAL CLASSIFICATION OF GOODS AND SERVICES FOR THE PURPOSES OF THE REGISTRATION OF MARKS (NICE CLASSIFICATION)" [level=4]
+- list:
+  - generic: "-"
+  - text: "28"
+  - generic: Spielwaren, Spiele und Spielzeug
+  - generic: "-"
+  - text: "16"
+  - generic: Druckereierzeugnisse, Papier- und Schreibwaren sowie Lehr- und Unterrichtsmittel
+  - generic: "-"
+  - text: "23"
+  - generic: Garne und Fäden
+- heading "IP OFFICE - DPMA (Germany)" [level=3]
+- list:
+  - link:
+    - /url: https://register.dpma.de/DPMAregister/marke/register/3020242086351/DE
+  - generic: "-"
+  - text: Official status
+  - generic: Registered
+  - generic: "-"
+  - text: Status date
+  - generic: September 17, 2024
+  - generic: "-"
+  - text: Country of filing
+  - generic: Germany
+- paragraph:
+  - text: "Disclaimer: Global Brand Database does not ensure the correctness nor the completeness of the information."
+  - link "Click here to see the record in office of origin.":
+    - /url: https://register.dpma.de/DPMAregister/marke/register/3020242086351/DE
+- heading "FURTHER INFORMATION" [level=3]
+- list:
+  - generic: "270"
+  - text: Application language
+  - generic: de
+- generic "Processing"

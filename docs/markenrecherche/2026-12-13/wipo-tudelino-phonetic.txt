@@ -1,0 +1,135 @@
+- link "WIPO":
+  - /url: https://www.wipo.int/portal/en/
+- text: Help
+- text: English
+- generic: IP Portal login
+- generic "Collapse navigation":
+  - generic: Collapse navigation
+- navigation:
+  - list:
+    - link "BRAND NAME":
+      - /url: /en/similarname
+    - link "BRAND LOGO":
+      - /url: /en/similarlogo
+    - link "ADVANCED SEARCH":
+      - /url: /en/advancedsearch
+    - link "Explore":
+      - /url: /en/explore/visu
+    - link "↗Vienna assistant":
+      - /url: /en/vienna
+    - link "↗G&S Explorer":
+      - /url: /en/gs
+    - link "Reports":
+      - /url: /en/reports
+  - list
+- list:
+  - generic: "Brand name:"
+  - text: contains word that sounds like 'Tudelino'
+- button "Edit your search":
+  - generic: Edit your search
+- button "TMview":
+  - generic: TMview
+- generic: Displaying 1-30 of 2,002 results (Most relevant first)
+- list:
+  - listitem: Results view
+  - listitem: Statistics view
+  - generic: table_view
+- list:
+  - listitem: Change layout
+  - listitem: Sort results
+  - listitem: Results per page
+  - listitem: Download results
+- banner:
+  - generic: arrow_back
+  - generic: Filters
+- checkbox "Select all"
+- text: Select all
+- list:
+  - checkbox
+  - generic: TOTALINE
+  - generic: Owner
+  - generic: كارير كوربوريشن / ش. خاصه (USA)
+  - generic: Nice class
+  - generic: "11"
+  - generic: IPR
+  - generic: National Trademark Registration
+  - generic: Country of filing
+  - generic: Egypt
+  - generic: Status
+  - generic: Registered (October 11, 1993)
+  - generic: Number
+  - generic: "079857"
+  - checkbox
+  - generic: DUDALINA595
+  - generic: Owner
+  - generic: VESTE S.A. ESTILO (Brazil)
+  - generic: Nice class
+  - generic: "35"
+  - generic: IPR
+  - generic: National Trademark Registration
+  - generic: Country of filing
+  - generic: Brazil
+  - generic: Status
+  - generic: Registered (July 8, 2014)
+  - generic: Number
+  - generic: "903406365"
+  - checkbox
+  - generic: ДЕТЕЛИНА DETELINA
+  - generic: Owner
+  - generic: АД "ДЕТЕЛИНА" (Bulgaria)
+  - generic: Nice class
+  - generic: "24"
+  - generic: IPR
+  - generic: National Trademark Registration
+  - generic: Country of filing
+  - generic: Bulgaria
+  - generic: Status
+  - generic: Expired (February 18, 2008)
+  - generic: Number
+  - generic: "34193"
+  - checkbox
+  - generic: DUDALINA595
+  - generic: Owner
+  - generic: VESTE S.A. ESTILO (Brazil)
+  - generic: Nice class
+  - generic: "25"
+  - generic: IPR
+  - generic: National Trademark Registration
+  - generic: Country of filing
+  - generic: Brazil
+  - generic: Status
+  - generic: Expired (October 7, 2024)
+  - generic: Number
+  - generic: "903639041"
+  - checkbox
+  - generic: DATALEAN
+  - generic: Owner
+  - generic: DATALEAN ANALYTICS LTDA (Brazil)
+  - generic: Nice class
+  - generic: "42"
+  - generic: IPR
+  - generic: National Trademark Registration
+  - generic: Country of filing
+  - generic: Brazil
+  - generic: Status
+  - generic: Registered (March 15, 2022)
+  - generic: Number
+  - generic: "921844948"
+  - checkbox
+  - generic: DATALINE
+  - generic: Owner
+  - generic: DATALINE INFORMATICA LTDA (Brazil)
+  - generic: IPR
+  - generic: National Trademark Application
+  - generic: Country of filing
+  - generic: Brazil
+  - generic: Status
+  - generic: Ended (December 4, 1990)
+  - generic: Number
+  - generic: "812694830"
+- button "«" [disabled]
+- button "‹" [disabled]
+- generic: Page 1 / 67
+- button "›"
+- button "»"
+- generic "Processing"

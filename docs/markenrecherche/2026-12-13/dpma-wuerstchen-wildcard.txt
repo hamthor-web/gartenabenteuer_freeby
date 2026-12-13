@@ -1,0 +1,198 @@
+- navigation "Kurznavigation":
+  - generic: "Kurznavigation:"
+  - list:
+    - link "Inhalt":
+      - /url: "#inhaltscontainer"
+  - link "Gehe nach oben":
+    - /url: "#oben"
+- banner:
+  - link "Zur Startseite des DPMA":
+    - /url: http://www.dpma.de
+    - img "Zur Startseite des DPMA"
+  - navigation "Servicenavigation":
+    - generic: "Servicenavigation:"
+    - list:
+      - link "Switch to the English user interface":
+        - /url: https://register.dpma.de/DPMAregister/marke/trefferliste?lang=en
+        - text: English
+      - link "Kontakt":
+        - /url: /DPMAregister/service/KontaktPage
+      - 'link "Öffnet PDF in neuem Fenster: Hilfe"':
+        - /url: https://register.dpma.de/prod/de/register_hilfe.pdf
+        - text: Hilfe
+      - 'link "Öffnet Link in neuem Fenster: Gebärdensprache"':
+        - /url: https://www.dpma.de/service/gebaerdensprache/dienste/dpmaregister/index.html
+        - text: Gebärdensprache
+      - 'link "Öffnet Link in neuem Fenster: Leichte Sprache"':
+        - /url: https://www.dpma.de/service/leichte_sprache/dienste/dpmaregister/index.html
+        - text: Leichte Sprache
+      - link "Login":
+        - /url: /DPMAregister/konto/KontoLogin
+        - text: Login
+    - paragraph:
+      - link "DPMAregister":
+        - /url: https://register.dpma.de/DPMAregister/uebersicht
+    - search:
+      - generic: Einfach suchen
+      - textbox "Einfach suchen":
+        - /placeholder: Namen/Nummern/Suchbegriffe
+      - button "Recherche starten"
+- navigation "Hauptnavigation":
+  - generic: "Hauptnavigation:"
+  - navigation:
+    - list:
+      - button "Patente und Gebrauchsmuster einschl. Topografien und Ergänzende Schutzzertifikate": Patente und Gebrauchsmuster
+      - generic: "Ausgewaehlt:"
+      - button "Marken"
+      - button "Designs"
+      - button "Geografische Angaben"
+      - button "Service"
+      - button "Lieferdienste des Deutschen Patent- und Markenamtes": DPMAkurier
+- paragraph
+- main:
+  - button [disabled]:
+    - status
+  - heading "Suchergebnis" [level=1]
+  - paragraph: "Suchanfrage:"
+  - generic: (marke="?Würstchen?") and (kl=9 or kl=16 or kl=28 or kl=41)
+  - paragraph: "Trefferliste: 6 Treffer"
+  - group "Filterkonfiguration ausblenden":
+    - button "Filterkonfiguration ausblenden"
+    - generic: Filterauswahl
+    - button "Hilfe zur Definition von Filtern für die Trefferliste. Durch Klicken auf eines der Kriterien in der Liste Filterauswahl wird ein neuer Filter vorbereitet. Der neue Filter ist zunächst noch inaktiv. Zum Aktivieren des Filters dient seine Werteliste im Bereich ausgewählte Filter. Die Zahl neben einem Wert gibt jeweils die dazu ermittelte Treffermenge an. Nach Ankreuzen eines oder mehrerer Werte wird der Filter mit einem abschließenden Klick auf Filter anwenden wirksam. Ein Klick auf Filter zurücksetzen deaktiviert den Filter wieder.": "?"
+    - button "Filter definieren"
+  - group "Trefferlistenkonfiguration einblenden":
+    - button "Trefferlistenkonfiguration einblenden"
+  - generic: Seite 1/1
+  - group "Navigationsmöglichkeiten":
+    - button "Gehe zum ersten Treffer" [disabled]: "|<"
+    - button "Gehe zum vorherigen Treffer" [disabled]: <
+    - button "Gehe zum nächsten Treffer" [disabled]: ">"
+    - button "Gehe zum letzten Treffer" [disabled]: ">|"
+    - button "Zurück zur Recherche": ↩ Recherche
+  - button "Aktionsmenü":
+  - table:
+    - rowgroup:
+      - row "Nr. Alles auswählen/abwählen Datenbestand aufsteigend sortieren Aktenzeichen/Registernummer absteigend sortieren Aktenzeichen/Registernummer aufsteigend sortiert Markendarstellung aufsteigend sortieren Aktenzustand aufsteigend sortieren":
+        - columnheader "Nr."
+        - columnheader "Alles auswählen/abwählen":
+          - checkbox "Alles auswählen/abwählen"
+        - columnheader "Datenbestand aufsteigend sortieren":
+          - link "Datenbestand aufsteigend sortieren":
+            - /url: ./trefferliste:sortierespalte/Datenbestand/true
+            - text: Datenbestand
+        - columnheader "Aktenzeichen/Registernummer absteigend sortieren Aktenzeichen/Registernummer aufsteigend sortiert":
+          - link "Aktenzeichen/Registernummer absteigend sortieren":
+            - /url: ./trefferliste:sortierespalte/MarkenIdentifikation/false
+            - text: Aktenzeichen/Registernummer
+          - img "Aktenzeichen/Registernummer aufsteigend sortiert"
+        - columnheader "Markendarstellung aufsteigend sortieren":
+          - link "Markendarstellung aufsteigend sortieren":
+            - /url: ./trefferliste:sortierespalte/MarkenWiedergabe/true
+            - text: Markendarstellung
+        - columnheader "Aktenzustand aufsteigend sortieren":
+          - link "Aktenzustand aufsteigend sortieren":
+            - /url: ./trefferliste:sortierespalte/Aktenzustand/true
+            - text: Aktenzustand
+    - rowgroup:
+      - row "1 1111232 in Auswahl übernehmen DE Registerauskunft Marke 1111232 anzeigen Darstellung der Marke 1111232 (Fleischi & Würstchen) Akte vernichtet":
+        - cell "1"
+        - cell "1111232 in Auswahl übernehmen":
+          - generic: 1111232 in Auswahl übernehmen
+          - checkbox "1111232 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 1111232 anzeigen":
+          - link "Registerauskunft Marke 1111232 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/1111232/DE
+            - text: "1111232"
+        - cell "Darstellung der Marke 1111232 (Fleischi & Würstchen)":
+          - img "Darstellung der Marke 1111232 (Fleischi & Würstchen)"
+        - cell "Akte vernichtet"
+      - row "2 011143203 in Auswahl übernehmen EM Auskunft Unionsmarke 011143203 anzeigen Darstellung der Marke 011143203 (salzbrenner würstchen) Eintragung abgelaufen":
+        - cell "2"
+        - cell "011143203 in Auswahl übernehmen":
+          - generic: 011143203 in Auswahl übernehmen
+          - checkbox "011143203 in Auswahl übernehmen"
+        - cell "EM"
+        - cell "Auskunft Unionsmarke 011143203 anzeigen":
+          - link "Auskunft Unionsmarke 011143203 anzeigen":
+            - /url: registerHABM?AKZ=011143203&CURSOR=1
+            - text: "011143203"
+        - cell "Darstellung der Marke 011143203 (salzbrenner würstchen)":
+          - img "Darstellung der Marke 011143203 (salzbrenner würstchen)"
+        - cell "Eintragung abgelaufen"
+      - row "3 305480251 in Auswahl übernehmen DE Registerauskunft Marke 305480251 anzeigen Darstellung der Marke 305480251 (Böklunder DAS WÜRSTCHEN VOM LANDE) Akte vernichtet":
+        - cell "3"
+        - cell "305480251 in Auswahl übernehmen":
+          - generic: 305480251 in Auswahl übernehmen
+          - checkbox "305480251 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 305480251 anzeigen":
+          - link "Registerauskunft Marke 305480251 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/305480251/DE
+            - text: "305480251"
+        - cell "Darstellung der Marke 305480251 (Böklunder DAS WÜRSTCHEN VOM LANDE)":
+          - img "Darstellung der Marke 305480251 (Böklunder DAS WÜRSTCHEN VOM LANDE)"
+        - cell "Akte vernichtet"
+      - row "4 305650971 in Auswahl übernehmen DE Registerauskunft Marke 305650971 anzeigen Darstellung der Marke 305650971 (Rank & Schlank Premium Würstchen) Akte vernichtet":
+        - cell "4"
+        - cell "305650971 in Auswahl übernehmen":
+          - generic: 305650971 in Auswahl übernehmen
+          - checkbox "305650971 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 305650971 anzeigen":
+          - link "Registerauskunft Marke 305650971 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/305650971/DE
+            - text: "305650971"
+        - cell "Darstellung der Marke 305650971 (Rank & Schlank Premium Würstchen)":
+          - img "Darstellung der Marke 305650971 (Rank & Schlank Premium Würstchen)"
+        - cell "Akte vernichtet"
+      - row "5 306024101 in Auswahl übernehmen DE Registerauskunft Marke 306024101 anzeigen Darstellung der Marke 306024101 (Böklunder DAS WÜRSTCHEN VOM LANDE 10 SchlemmerFleischbällchen) Akte vernichtet":
+        - cell "5"
+        - cell "306024101 in Auswahl übernehmen":
+          - generic: 306024101 in Auswahl übernehmen
+          - checkbox "306024101 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 306024101 anzeigen":
+          - link "Registerauskunft Marke 306024101 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/306024101/DE
+            - text: "306024101"
+        - cell "Darstellung der Marke 306024101 (Böklunder DAS WÜRSTCHEN VOM LANDE 10 SchlemmerFleischbällchen)":
+          - img "Darstellung der Marke 306024101 (Böklunder DAS WÜRSTCHEN VOM LANDE 10 SchlemmerFleischbällchen)"
+        - cell "Akte vernichtet"
+      - row "6 3020100305282 in Auswahl übernehmen DE Registerauskunft Marke 3020100305282 anzeigen Darstellung der Marke 3020100305282 (DER WÜRSTCHEN-MILLIONÄR) Marke gelöscht":
+        - cell "6"
+        - cell "3020100305282 in Auswahl übernehmen":
+          - generic: 3020100305282 in Auswahl übernehmen
+          - checkbox "3020100305282 in Auswahl übernehmen"
+        - cell "DE"
+        - cell "Registerauskunft Marke 3020100305282 anzeigen":
+          - link "Registerauskunft Marke 3020100305282 anzeigen":
+            - /url: https://register.dpma.de/DPMAregister/marke/register/3020100305282/DE
+            - text: "3020100305282"
+        - cell "Darstellung der Marke 3020100305282 (DER WÜRSTCHEN-MILLIONÄR)":
+          - img "Darstellung der Marke 3020100305282 (DER WÜRSTCHEN-MILLIONÄR)"
+        - cell "Marke gelöscht"
+- navigation "Standort":
+  - paragraph:
+    - text: Sie sind hier >
+    - link "DPMAregister-Startseite":
+      - /url: https://register.dpma.de/DPMAregister/uebersicht
+    - text: ">"
+    - link "Marken":
+      - /url: https://register.dpma.de/DPMAregister/marke/uebersicht
+    - text: ">"
+    - link "Basisrecherche":
+      - /url: https://register.dpma.de/DPMAregister/marke/basis
+    - text: "> Trefferliste"
+- contentinfo "Fußbereich mit Linklisten":
+  - list:
+    - link "Impressum":
+      - /url: https://register.dpma.de/DPMAregister/impressum
+    - 'link "Öffnet Link in neuem Fenster: Datenschutz"':
+      - /url: https://www.dpma.de/dpma/recht_und_gesetz/datenschutzerklaerung/index.html
+      - text: Datenschutz
+    - 'link "Öffnet Link in neuem Fenster: Erklärung zur Barrierefreiheit"':
+      - /url: https://www.dpma.de/dpma/recht_und_gesetz/erklaerung_barrierefreiheit/index.html
+      - text: Erklärung zur Barrierefreiheit
+  - generic: © 2026 Deutsches Patent- und Markenamt | Version 8.28.0-b07-p2 vom 24. November 2026

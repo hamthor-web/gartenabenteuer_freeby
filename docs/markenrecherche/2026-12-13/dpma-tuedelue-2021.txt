@@ -1,0 +1,279 @@
+- navigation "Kurznavigation":
+  - generic: "Kurznavigation:"
+  - list:
+    - link "Inhalt":
+      - /url: "#inhaltscontainer"
+  - link "Gehe nach oben":
+    - /url: "#oben"
+- banner:
+  - link "Zur Startseite des DPMA":
+    - /url: http://www.dpma.de
+    - img "Zur Startseite des DPMA"
+  - navigation "Servicenavigation":
+    - generic: "Servicenavigation:"
+    - list:
+      - link "Switch to the English user interface":
+        - /url: https://register.dpma.de/DPMAregister/marke/register/3020210114325/DE?lang=en
+        - text: English
+      - link "Kontakt":
+        - /url: /DPMAregister/service/KontaktPage
+      - 'link "Öffnet PDF in neuem Fenster: Hilfe"':
+        - /url: https://register.dpma.de/prod/de/register_hilfe.pdf
+        - text: Hilfe
+      - 'link "Öffnet Link in neuem Fenster: Gebärdensprache"':
+        - /url: https://www.dpma.de/service/gebaerdensprache/dienste/dpmaregister/index.html
+        - text: Gebärdensprache
+      - 'link "Öffnet Link in neuem Fenster: Leichte Sprache"':
+        - /url: https://www.dpma.de/service/leichte_sprache/dienste/dpmaregister/index.html
+        - text: Leichte Sprache
+      - link "Login":
+        - /url: /DPMAregister/konto/KontoLogin
+        - text: Login
+    - paragraph:
+      - link "DPMAregister":
+        - /url: https://register.dpma.de/DPMAregister/uebersicht
+    - search:
+      - generic: Einfach suchen
+      - textbox "Einfach suchen":
+        - /placeholder: Namen/Nummern/Suchbegriffe
+      - button "Recherche starten"
+- navigation "Hauptnavigation":
+  - generic: "Hauptnavigation:"
+  - navigation:
+    - list:
+      - button "Patente und Gebrauchsmuster einschl. Topografien und Ergänzende Schutzzertifikate": Patente und Gebrauchsmuster
+      - generic: "Ausgewaehlt:"
+      - button "Marken"
+      - button "Designs"
+      - button "Geografische Angaben"
+      - button "Service"
+      - button "Lieferdienste des Deutschen Patent- und Markenamtes": DPMAkurier
+- paragraph
+- main:
+  - button [disabled]:
+    - status
+  - heading "Registerauskunft" [level=1]
+  - paragraph: Registernummer 302021011432 (Marke eingetragen, Stand am 13.12.2026)
+  - generic: Treffer 1/1
+  - group "Navigationsmöglichkeiten":
+    - button "Gehe zum ersten Treffer" [disabled]: "|<"
+    - button "Gehe zum vorherigen Treffer" [disabled]: <
+    - button "Gehe zum nächsten Treffer" [disabled]: ">"
+    - button "Gehe zum letzten Treffer" [disabled]: ">|"
+    - button "Zurück zur Recherche": ↩ Recherche
+    - button "Zurück zur letzten Trefferlistenseite": ↩ Trefferliste
+  - button "Aktionsmenü":
+  - table "Stammdaten":
+    - caption: Stammdaten
+    - rowgroup:
+      - row "INID Kriterium Feld Inhalt":
+        - columnheader "INID"
+        - columnheader "Kriterium"
+        - columnheader "Feld"
+        - columnheader "Inhalt"
+    - rowgroup:
+      - row "Datenbestand DB DE":
+        - cell
+        - cell "Datenbestand"
+        - cell "DB"
+        - cell "DE"
+      - row "111 Registernummer RN 302021011432":
+        - cell "111"
+        - cell "Registernummer"
+        - cell "RN"
+        - cell "302021011432"
+      - row "210 Aktenzeichen AKZ 3020210114325":
+        - cell "210"
+        - cell "Aktenzeichen"
+        - cell "AKZ"
+        - cell "3020210114325"
+      - row "540 Markendarstellung MD tüdelü":
+        - cell "540"
+        - cell "Markendarstellung"
+        - cell "MD"
+        - cell "tüdelü"
+      - row "550 Markenform MF Wortmarke":
+        - cell "550"
+        - cell "Markenform"
+        - cell "MF"
+        - cell "Wortmarke"
+      - row "551 Markenkategorie MK Individualmarke":
+        - cell "551"
+        - cell "Markenkategorie"
+        - cell "MK"
+        - cell "Individualmarke"
+      - row "220 Anmeldetag AT 22.05.2021":
+        - cell "220"
+        - cell "Anmeldetag"
+        - cell "AT"
+        - cell "22.05.2021"
+      - row "151 Tag der Eintragung im Register ET 23.11.2021":
+        - cell "151"
+        - cell "Tag der Eintragung im Register"
+        - cell "ET"
+        - cell "23.11.2021"
+      - row "730 Inhaber INH Körber, Sebastian, 68165 Mannheim, DE; Schönfleisch, Anne, 10557 Berlin, DE":
+        - cell "730"
+        - cell "Inhaber"
+        - cell "INH"
+        - cell "Körber, Sebastian, 68165 Mannheim, DE; Schönfleisch, Anne, 10557 Berlin, DE"
+      - row "750 Zustellanschrift ZAN Frau Anne Schönfleisch, Alt-Moabit 129, 10557 Berlin":
+        - cell "750"
+        - cell "Zustellanschrift"
+        - cell "ZAN"
+        - cell "Frau Anne Schönfleisch, Alt-Moabit 129, 10557 Berlin"
+      - row "Version der Nizza-Klassifikation NCL11":
+        - cell
+        - cell "Version der Nizza-Klassifikation"
+        - cell
+        - cell "NCL11"
+      - row "511 Klasse(n) KL 25, 16, 18, 21, 24, 28, 30, 35":
+        - cell "511"
+        - cell "Klasse(n)"
+        - cell "KL"
+        - cell "25, 16, 18, 21, 24, 28, 30, 35":
+          - emphasis: "25"
+          - text: ", 16, 18, 21, 24, 28, 30, 35"
+      - row "Aktenzustand AST Marke eingetragen":
+        - cell
+        - cell "Aktenzustand"
+        - cell "AST"
+        - cell "Marke eingetragen"
+      - 'row "180 Schutzendedatum VED 22.05.2031 Öffnet Link in neuem Fenster: Gebühren für Markenschutzrechte"':
+        - cell "180"
+        - cell "Schutzendedatum"
+        - cell "VED"
+        - 'cell "22.05.2031 Öffnet Link in neuem Fenster: Gebühren für Markenschutzrechte"':
+          - text: 22.05.2031
+          - 'link "Öffnet Link in neuem Fenster: Gebühren für Markenschutzrechte"':
+            - /url: https://www.dpma.de/service/gebuehren/marken/index.html
+            - text: Gebühren für Markenschutzrechte
+      - row "450 Tag der Veröffentlichung VT 24.12.2021":
+        - cell "450"
+        - cell "Tag der Veröffentlichung"
+        - cell "VT"
+        - cell "24.12.2021"
+      - row "Beginn Widerspruchsfrist BWT 24.12.2021":
+        - cell
+        - cell "Beginn Widerspruchsfrist"
+        - cell "BWT"
+        - cell "24.12.2021"
+      - row "Ablauf Widerspruchsfrist EWT 24.03.2022":
+        - cell
+        - cell "Ablauf Widerspruchsfrist"
+        - cell "EWT"
+        - cell "24.03.2022"
+      - row:
+        - cell "510"
+        - cell "Waren/Dienstleistungen"
+        - cell "WDV"
+        - cell:
+          - text: "Klasse(n) 16:"
+          - text: Lehr-, Ausbildungs- und Unterrichtsmittel [ausgenommen Apparate]; Druckereierzeugnisse; Bücher und Magazine; Fotografien; Aufkleber, auch selbstklebend; Bücher- und Lesezeichen; Schnittmuster und Zeichenschablonen; Rubbelbilder, Geschenkpapier, Geschenkanhänger aus Papier und Pappe; selbstklebende Kunststofffolien für Dekorationszwecke; Verpackungshüllen und -beutel aus Papier und Kunststoff; Schreibgeräte, insbesondere Kugelschreiber und Füller, Schüleretuis [ausgenommen aus Leder], Bleistiftdosen, Bleistifthalter, Bleistiftverlängerer, Bleistiftspitzer, Zeichen-, Mal- und Modellierwaren und -geräte, Pinsel; Künstlerbedarfsartikel, nämlich Farbstifte, Kreide, Malbretter und Malleinwand; bemalte Kunstgegenstände aus Papier, Pappe, Holz und Textilstoffen, Dekorationen für Partyzwecke aus Papier
+          - text: "Klasse(n) 18:"
+          - text: Waren aus gewirkten oder gewebten Naturfasern oder Kunstfasern, aus Leder oder Lederimitationen, aus textilem Material oder aus Kunststoffen bestehend, nämlich Taschen, Beutel, Rucksäcke, Packsäcke, Necessaires, Etuis, Geldbeutel, Brieftaschen, Schlüsseltaschen, Einkaufstaschen, Reisetaschen, Sporttaschen, Freizeittaschen, Badetaschen, Strandtaschen, Beuteltaschen, Umhängetaschen, Tragetaschen, Handtaschen, Schultaschen, Schulranzen, Kindertaschen, Aktentaschen, Aktenkoffer, Reisekoffer, Handkoffer, Einkaufskörbe, Kulturbeutel, Damentäschchen, Schminktäschchen und andere nicht an die aufzunehmenden Gegenstände angepasste Behältnisse; Kleinlederwaren, nämlich Geldbeutel, Brieftaschen, Schlüsseltaschen und Schüleretuis, ferner Schreibunterlagen, Schreibgeräte, -köcher und -schalen, Zettelhalter und -behälter; Umhängeriemen [Schulterriemen]; Häute und Felle; Sattlerwaren [soweit in Klasse 18 enthalten]; Regenschirme, Sonnenschirme und Spazierstöcke
+          - text: "Klasse(n) 21:"
+          - text: Geräte und Behälter für Haushalt und Küche; Glaswaren, Porzellan, Steingut, insbesondere Geschirr, Becher, Tassen, Teller, Flaschen, Aufbewahrungsbehältnisse; Pappteller, Pappbecher; Dosen aus Edelmetall für Süßigkeiten; Dosen aus Feinporzellan; Dosen aus Steingut; Dosen für den Haushalt aus Emaille; Eierbecher; Flache Schüsseln; Flaschen; Formen [Küchenartikel]; Gedenkteller; Gefäße für Haushalt oder Küche; Gefäße für Haushaltszwecke; Gefäße für Leckerbissen für Haustiere; Doppelwandige Isolierbehälter für Nahrungsmittel; Isolierflaschen; Isolierflaschen zur Aufbewahrung von Getränken; Isolierflaschen zur Aufbewahrung von Nahrungsmitteln; Isoliergefäße; Isoliergefäße für Getränke; Isoliergefäße für Nahrungsmittel; Isolierglocken zum Abdecken von Lebensmitteln; Isolierkannen [nicht elektrisch]; Isoliertaschen für Nahrungsmittel und Getränke; Isolierte Deckel für Teller und Schalen; Taschenflaschen; Tassen aus Edelmetall; Tassen, nicht aus Edelmetall; Toby-Krüge; Trinkbecher aus Edelmetall; Trinkflaschen für sportliche Aktivitäten; Trinkgefäße; Trinkglashalter; Trinkgläser; Trinkhalme; Isolierbehälter für Getränke
+          - text: "Klasse(n) 24:"
+          - text: Stoffe; Baumwollstoffe; Bettzeug [Bettwäsche]; Bettdecken; Bezüge für Kissen; Fahnen, Wimpel [nicht aus Papier]; Gewebe für textile Zwecke; Heimtextilien; Indiennes [bedruckte Baumwollstoffe]; Jerseystoffe; Möbelstoffe; Möbelüberzüge aus Textilien; Platzdeckchen [Sets], nicht aus Papier; Vorhänge; Textilstoffe; Vorhänge aus Textilien oder aus Kunststoff; Wäschestoffe; Wäschestoffe [verarbeitet]; Webstoffe; Wollstoffe; Banner aus Stoffe; bedruckte Textilwaren [Stoffe]; beschichtete Stoffe; Etiketten aus Stoff; Fähnchen aus Stoff oder Kunststoff; Gewebe [Stoffe] für die Herstellung von Bekleidung; Innendekorationstextilien [Stoffe]; Textile Etiketten für Bekleidungs- und Textilprodukte [auch zum Aufbügeln], Stoffabzeichen, Tapeten aus Textilstoffen; Bade- und Handtücher; Taschentücher aus textilem Material
+          - text: "Klasse(n) 25:"
+          - text: Bekleidungsstücke, einschließlich Sport- und Freizeitbekleidung; Trainingsanzüge, Turnhosen und -trikots, Fußballhosen und -trikots, Schienbeinschoner, Fußballstutzen und -handschuhe, Tennishemden und -shorts, Bade und Strandbekleidungsstücke, Badehosen und -anzüge, auch Bikinis; Miederwaren, Leibwäsche; Kinderbekleidung, Bekleidungs-Erstausstattungen für Babys; Spielanzüge; Schuhe, Schuhwaren und Stiefel, einschließlich Sport- und Freizeitschuhe und -stiefel; Gürtel; Strümpfe, Strumpfhosen, Socken; Krawatten, einschließlich Binder; Handschuhe; Kopfbedeckungen, einschließlich Stirn- und Schweißbänder, Baseball-Caps
+          - text: "Klasse(n) 28:"
+          - text: Spiele und Spielzeug [auch elektronisch]; Turn- und Sportartikel, soweit sie nicht in anderen Klassen enthalten sind; Musikspiele; körnergefüllte Stofftiere; Stoff-Spielzeugtiere; Stoffspielzeug; Stofftiere; elektronische Taschenspiele; Spielwaren, nämlich Schaukelgeräte, aufblasbare Schwimmbecken und Schwimmspielzeug, Rutschbahnen, Spielsandkasten, Skateboards, Surfbretter, Rollschuhe, Schlittschuhe; Plüsch- und Stoffpuppen und -tiere sowie Figuren aus Webstoffen, Pelz und anderen Materialien; Puppen und Puppenbekleidung; Luftballons; Christbaumschmuck
+          - text: "Klasse(n) 30:"
+          - text: Brot; Brötchen; Kuchen; Backwaren; feine Back- und Konditorwaren, insbesondere sahnegefüllte Backwaren sowie Stücke davon; Kuchen sowie Kuchenstücke; Strudel; Gebäck; Desserts auf der Basis von Weizen; Desserts auf der Basis von Grieß; Desserts auf der Basis von Stärke; Puddingdesserts; Fruchtsoßen; alle vorstehenden Waren auch in tiefgefrorener Form
+          - text: "Klasse(n) 35:"
+          - text: "Werbung; Werbung, Marketing und Verkaufsförderung; Marketing; Merchandising; Geschäftsführung; Unternehmensverwaltung; Büroarbeiten; Bestelldienste; Beschaffungsdienste für Dritte sowie Einzelhandelsdienstleistungen und Großhandelsdienstleistungen, insbesondere über das Internet, mit folgenden Waren: Lehr-, Ausbildungs- und Unterrichtsmittel [ausgenommen Apparate], Druckereierzeugnisse, Bücher und Magazine, Fotografien, Aufkleber, auch selbstklebend, Bücher- und Lesezeichen, Schnittmuster und Zeichenschablonen, Rubbelbilder, Geschenkpapier, Geschenkanhänger aus Papier und Pappe, selbstklebende Kunststofffolien für Dekorationszwecke, Verpackungshüllen und -beutel aus Papier und Kunststoff, Schreibgeräte, insbesondere Kugelschreiber und Füller, Schüleretuis [ausgenommen aus Leder], Bleistiftdosen, Bleistifthalter, Bleistiftverlängerer, Bleistiftspitzer, Zeichen-, Mal- und Modellierwaren und -geräte, Pinsel, Künstlerbedarfsartikel, nämlich Farbstifte, Kreide, Malbretter und Malleinwand, bemalte Kunstgegenstände aus Papier, Pappe, Holz und Textilstoffen, Dekorationen für Partyzwecke aus Papier, Waren aus Leder und Lederimitationen [soweit in Klasse 18 enthalten], Waren aus gewirkten oder gewebten Naturfasern oder Kunstfasern, aus Leder oder Lederimitationen, aus textilem Material oder aus Kunststoffen bestehende Taschen, Beutel, Rucksäcke, Packsäcke, Necessaires, Etuis, Geldbeutel, Brieftaschen, Schlüsseltaschen, Einkaufstaschen, Reisetaschen, Sporttaschen, Freizeittaschen, Badetaschen, Strandtaschen, Beuteltaschen, Umhängetaschen, Tragetaschen, Handtaschen, Schultaschen, Schulranzen, Kindertaschen, Aktentaschen, Aktenkoffer, Reisekoffer, Handkoffer, Einkaufskörbe, Kulturbeutel, Damentäschchen, Schminktäschchen und andere nicht an die aufzunehmenden Gegenstände angepasste Behältnisse, Kleinlederwaren, insbesondere Geldbeutel, Brieftaschen, Schlüsseltaschen und Schüleretuis, ferner Schreibunterlagen, Schreibgeräte, -köcher und -schalen, Zettelhalter und -behälter, Umhängeriemen [Schulterriemen], Häute und Felle, Sattlerwaren [soweit in Klasse 18 enthalten], Regenschirme, Sonnenschirme und Spazierstöcke, Geräte und Behälter für Haushalt und Küche, Glaswaren, Porzellan, Steingut, insbesondere Geschirr, Becher, Tassen, Teller, Flaschen, Aufbewahrungsbehältnisse, Pappteller, Pappbecher, Dosen aus Edelmetall für Süßigkeiten, Dosen aus Feinporzellan, Dosen aus Steingut, Dosen für den Haushalt aus Emaille, Eierbecher, Flache Schüsseln, Flaschen, Formen [Küchenartikel], Gedenkteller, Gefäße für Haushalt oder Küche, Gefäße für Haushaltszwecke, Gefäße für Leckerbissen für Haustiere, Doppelwandige Isolierbehälter für Nahrungsmittel, Isolierflaschen, Isolierflaschen zur Aufbewahrung von Getränken, Isolierflaschen zur Aufbewahrung von Nahrungsmitteln, lsoliergefäße, Isoliergefäße für Getränke, Isoliergefäße für Nahrungsmittel, Isolierglocken zum Abdecken von Lebensmitteln, Isolierkannen [nicht elektrisch], Isoliertaschen für Nahrungsmittel und Getränke, Isolierte Deckel für Teller und Schalen, Taschenflaschen, Tassen aus Edelmetall, Tassen, nicht aus Edelmetall, Toby-Krüge, Trinkbecher aus Edelmetall, Trinkflaschen für sportliche Aktivitäten, Trinkgefäße, Trinkglashalter, Trinkgläser, Trinkhalme, Isolierbehälter für Getränke, Stoffe, Baumwollstoffe, Bettzeug [Bettwäsche], Bettdecken, Bezüge für Kissen, Fahnen, Wimpel [nicht aus Papier], Gewebe für textile Zwecke, Heimtextilien, Indiennes [bedruckte Baumwollstoffe], Jerseystoffe, Möbelstoffe, Möbelüberzüge aus Textilien, Platzdeckchen [Sets], nicht aus Papier, Vorhänge, Textilstoffe, Vorhänge aus Textilien oder aus Kunststoff, Wäschestoffe, Wäschestoffe [verarbeitet], Webstoffe, Wollstoffe, Banner aus Stoffe, bedruckte Textilwaren [Stoffe], beschichtete Stoffe, Etiketten aus Stoff, Fähnchen aus Stoff oder Kunststoff, Gewebe [Stoffe], Innendekorationstextilien [Stoffe], Gewebe [Stoffe] für die Herstellung von Bekleidung, Webe-Etiketten für Bekleidungs- und Textilprodukte [auch zum Aufbügeln], Stoffabzeichen, Tapeten aus Textilstoffen, Bade- und Handtücher, Taschentücher aus textilem Material, Bekleidungsstücke, einschließlich Sport- und Freizeitbekleidung, Trainingsanzüge, Turnhosen und -trikots, Fußballhosen und -trikots, Schienbeinschoner, Fußballstutzen und -handschuhe, Tennishemden und -shorts, Bade und Strandbekleidungsstücke, Badehosen und -anzüge, auch Bikinis, Miederwaren, Leibwäsche, Kinderbekleidung, Bekleidungs-Erstausstattungen für Babys, Spielanzüge, Schuhe, Schuhwaren und Stiefel einschließlich Sport- und Freizeitschuhe und -stiefel, Gürtel, Strümpfe, Strumpfhosen, Socken, Krawatten, einschließlich Binder, Handschuhe, Kopfbedeckungen, einschließlich Stirn- und Schweißbänder, Baseball-Caps, Spiele und Spielzeug [auch elektronisch], Turn- und Sportartikel, soweit sie nicht in anderen Klassen enthalten sind, Musikspiele, körnergefüllte Stofftiere, Stoff-Spielzeugtiere, Stoffspielzeug, Stofftiere, elektronische Taschenspiele, Entspannungsgeräte und -apparate, nämlich Schaukelgeräte, aufblasbare Schwimmbecken und Schwimmspielzeug, Rutschbahnen, Spielsandkasten, Skateboards, Surfbretter, Rollschuhe, Schlittschuhe, Plüsch- und Stoffpuppen und -tiere sowie Figuren aus Webstoffen, Pelz und anderen Materialien, Puppen und Puppenbekleidung, Luftballons, Christbaumschmuck, Brot, Brötchen, Kuchen, Backwaren, feine Back- und Konditorwaren, insbesondere sahnegefüllte Backwaren sowie Stücke davon, Kuchen sowie Kuchenstücke, Strudel, Gebäck, Desserts, Desserts auf der Basis von Weizen, Desserts auf der Basis von Grieß, Desserts auf der Basis von Stärke, Puddingdesserts, Fruchtsoßen, alle vorstehenden Waren auch in tiefgefrorener Form"
+      - row "Beginn der Benutzungsschonfrist 25.03.2022":
+        - cell
+        - cell "Beginn der Benutzungsschonfrist"
+        - cell
+        - cell "25.03.2022"
+      - row "Ende der Benutzungsschonfrist 24.03.2027":
+        - cell
+        - cell "Ende der Benutzungsschonfrist"
+        - cell
+        - cell "24.03.2027"
+      - row "Erstmalige Übernahme in DPMAregister EREGT 30.05.2021":
+        - cell
+        - cell "Erstmalige Übernahme in DPMAregister"
+        - cell "EREGT"
+        - cell "30.05.2021"
+      - row "Tag der (letzten) Aktualisierung in DPMAregister REGT 24.11.2026 (alle Aktualisierungstage einblenden)":
+        - cell
+        - cell "Tag der (letzten) Aktualisierung in DPMAregister"
+        - cell "REGT"
+        - cell "24.11.2026 (alle Aktualisierungstage einblenden)":
+          - text: 24.11.2026
+          - link "(alle Aktualisierungstage einblenden)":
+            - /url: "#a_alleAktualisierungstage_ausblenden"
+  - table "Verfahrensdaten":
+    - caption: Verfahrensdaten
+    - rowgroup:
+      - row "Nr. absteigend sortieren Verfahrensart absteigend sortieren Verfahrensstand absteigend sortieren Verfahrensstandstag absteigend sortieren Veröffentlichungsdatum absteigend sortieren Alle Details anzeigen":
+        - columnheader "Nr. absteigend sortieren":
+          - link "Nr.":
+            - /url: "#verf-uebersicht-tl_nr"
+          - img "Nr. aufsteigend sortiert"
+        - columnheader "Verfahrensart absteigend sortieren":
+          - link "Verfahrensart":
+            - /url: "#verf-uebersicht-tl_verfahrensart"
+        - columnheader "Verfahrensstand absteigend sortieren":
+          - link "Verfahrensstand":
+            - /url: "#verf-uebersicht-tl_verfahrensstand"
+        - columnheader "Verfahrensstandstag absteigend sortieren":
+          - link "Verfahrensstandstag":
+            - /url: "#verf-uebersicht-tl_verfahrensstandstag"
+        - columnheader "Veröffentlichungsdatum absteigend sortieren":
+          - link "Veröffentlichungsdatum":
+            - /url: "#verf-uebersicht-tl_vd_veroeffentlichungsdatum"
+        - columnheader "Alle Details anzeigen":
+          - link "Alle Details anzeigen":
+            - /url: "#verfahrensuebersicht"
+    - rowgroup:
+      - row "1 Anmeldeverfahren Marke eingetragen 23.11.2021 24.12.2021 Nr. 1 Anmeldeverfahren Details anzeigen":
+        - cell "1"
+        - cell "Anmeldeverfahren"
+        - cell "Marke eingetragen"
+        - cell "23.11.2021"
+        - cell "24.12.2021"
+        - cell "Nr. 1 Anmeldeverfahren Details anzeigen":
+          - link "Nr. 1 Anmeldeverfahren Details anzeigen":
+            - /url: "#verf-detail-table_1"
+            - text: Details anzeigen
+      - row "2 Widerspruchsverfahren Marke ohne Widerspruch eingetragen 24.04.2022 27.05.2022 Nr. 2 Widerspruchsverfahren Details anzeigen":
+        - cell "2"
+        - cell "Widerspruchsverfahren"
+        - cell "Marke ohne Widerspruch eingetragen"
+        - cell "24.04.2022"
+        - cell "27.05.2022"
+        - cell "Nr. 2 Widerspruchsverfahren Details anzeigen":
+          - link "Nr. 2 Widerspruchsverfahren Details anzeigen":
+            - /url: "#verf-detail-table_2"
+            - text: Details anzeigen
+- navigation "Standort":
+  - paragraph:
+    - text: Sie sind hier >
+    - link "DPMAregister-Startseite":
+      - /url: https://register.dpma.de/DPMAregister/uebersicht
+    - text: ">"
+    - link "Marken":
+      - /url: https://register.dpma.de/DPMAregister/marke/uebersicht
+    - text: ">"
+    - link "Basisrecherche":
+      - /url: https://register.dpma.de/DPMAregister/marke/basis
+    - text: ">"
+    - link "Trefferliste":
+      - /url: https://register.dpma.de/DPMAregister/marke/trefferliste
+    - text: "> Detailansicht"
+- contentinfo "Fußbereich mit Linklisten":
+  - list:
+    - link "Impressum":
+      - /url: https://register.dpma.de/DPMAregister/impressum
+    - 'link "Öffnet Link in neuem Fenster: Datenschutz"':
+      - /url: https://www.dpma.de/dpma/recht_und_gesetz/datenschutzerklaerung/index.html
+      - text: Datenschutz
+    - 'link "Öffnet Link in neuem Fenster: Erklärung zur Barrierefreiheit"':
+      - /url: https://www.dpma.de/dpma/recht_und_gesetz/erklaerung_barrierefreiheit/index.html
+      - text: Erklärung zur Barrierefreiheit
+  - generic: © 2026 Deutsches Patent- und Markenamt | Version 8.28.0-b07-p2 vom 24. November 2026

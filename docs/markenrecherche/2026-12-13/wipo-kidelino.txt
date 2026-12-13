@@ -1,0 +1,136 @@
+- link "WIPO":
+  - /url: https://www.wipo.int/portal/en/
+- text: Help
+- text: English
+- generic: IP Portal login
+- generic "Collapse navigation":
+  - generic: Collapse navigation
+- navigation:
+  - list:
+    - link "BRAND NAME":
+      - /url: /en/similarname
+    - link "BRAND LOGO":
+      - /url: /en/similarlogo
+    - link "ADVANCED SEARCH":
+      - /url: /en/advancedsearch
+    - link "Explore":
+      - /url: /en/explore/visu
+    - link "↗Vienna assistant":
+      - /url: /en/vienna
+    - link "↗G&S Explorer":
+      - /url: /en/gs
+    - link "Reports":
+      - /url: /en/reports
+  - list
+- heading "Kidelino" [level=1]
+- button "Return to results":
+  - generic: Return to results
+- button "Download PDF":
+  - generic: Download PDF
+- button "Open in a new tab":
+  - generic: Open in a new tab
+- button "←":
+  - generic: ←
+- generic: 3 / 52
+- button "→":
+  - generic: →
+- heading "PENDING TRADEMARK - Madrid (WIPO)" [level=3]
+- list:
+  - generic: "551"
+  - text: Kind of mark
+  - generic: Individual
+  - generic: "550"
+  - text: Type of mark
+  - generic: Figurative
+  - generic: "511"
+  - text: Nice classification - NCL(13-2026)
+  - generic: 9, 35, 41, 42, 43
+  - generic: "220"
+  - text: Application date
+  - generic: October 22, 2026
+  - generic: "151"
+  - text: Registration date
+  - generic: October 22, 2026
+  - generic: "540"
+  - text: Reproduction of the mark
+  - generic: Kidelino
+- heading "NAMES AND ADDRESSES" [level=3]
+- list:
+  - heading "730 NAME AND ADDRESS OF THE APPLICANT OR THE HOLDER" [level=4]
+  - generic: "-"
+  - text: Name
+  - generic: TechNovum GmbH
+  - generic: "-"
+  - text: Kind
+  - generic: Legal entity
+  - generic: "-"
+  - text: Address
+  - generic: "-"
+  - text: Country
+  - generic: Switzerland
+  - heading "MADRID SPECIFIC" [level=4]
+- heading "CLASSIFICATION" [level=3]
+- heading "511 THE INTERNATIONAL CLASSIFICATION OF GOODS AND SERVICES FOR THE PURPOSES OF THE REGISTRATION OF MARKS (NICE CLASSIFICATION)- NCL(13-2026)" [level=4]
+- list:
+  - generic: "-"
+  - text: "9"
+  - generic: logiciels téléchargeables et applications mobiles pour la fourniture d'informations sur des lieux, des services et des activités adaptés aux familles • logiciels de plateforme permettant l'accès à des contenus géolocalisés
+  - generic: "-"
+  - text: "35"
+  - generic: mise à disposition d'un répertoire en ligne de services et de lieux pour les familles • publicité et marketing pour des tiers par le biais d'une plateforme en ligne • fourniture d'informations commerciales dans les domaines des loisirs et de la famille
+  - generic: "-"
+  - text: "41"
+  - generic: fourniture d'informations sur les activités de loisirs, les manifestations et les offres destinées aux familles • publication de contenus numériques et de guides dans les domaines de la famille et des enfants
+  - generic: "-"
+  - text: "42"
+  - generic: mise à disposition de plateformes en tant que logiciels-services (saas) pour l'utilisation d'informations sur des lieux, des services et des activités adaptés aux familles • hébergement de plateformes permettant l'accès à des contenus géolocalisés
+  - generic: "-"
+  - text: "43"
+  - generic: fourniture d'informations sur des établissements de restauration et des hébergements, notamment sur des offres adaptées aux familles
+- heading "531 INTERNATIONAL CLASSIFICATION OF THE FIGURATIVE ELEMENTS OF MARKS (VIENNA CLASSIFICATION)- VCL (9)" [level=4]
+- list:
+  - generic: "-"
+  - text: 02.09.19
+  - generic: Feet, toes, toenails, imprints of feet or of toes, legs
+  - generic: "-"
+  - text: 27.05.01
+  - generic: Letters presenting a special form of writing
+- heading "RELATED MARKS" [level=3]
+- list:
+  - heading "300 DATA RELATING TO PRIORITY UNDER THE PARIS CONVENTION AND OTHER DATA RELATING TO REGISTRATION OF THE MARK IN THE COUNTRY OF ORIGIN" [level=4]
+  - generic: "310"
+  - text: Serial number assigned to the first application
+  - generic: "849128"
+  - generic: "320"
+  - text: Date of filing of the first application
+  - generic: March 31, 2026
+  - generic: "330"
+  - text: WIPO Standard ST.3 code, identifying the national or regional Office where the first application was made or the organization where the first application was made
+  - generic: CH
+  - heading "822 BASIC REGISTRATION" [level=4]
+  - generic: "-"
+  - text: IP office of authority
+  - generic: CH
+  - generic: "-"
+  - text: Number
+  - generic: "849128"
+  - generic: "-"
+  - text: Date
+  - generic: March 31, 2026
+- heading "IP OFFICE - Madrid (WIPO)" [level=3]
+- list:
+  - link:
+    - /url: https://www3.wipo.int/madrid/monitor
+  - generic: "-"
+  - text: Official status
+  - generic: Pending application
+  - generic: "-"
+  - text: Designated countries
+  - generic: Austria, Germany, Croatia, Italy, Slovenia
+- paragraph: "Disclaimer: Global Brand Database does not ensure the correctness nor the completeness of the information."
+- heading "FURTHER INFORMATION" [level=3]
+- list:
+  - generic: "270"
+  - text: Application language
+  - generic: fr
+- generic "Processing"

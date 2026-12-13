@@ -1,0 +1,274 @@
+- navigation "Kurznavigation":
+  - generic: "Kurznavigation:"
+  - list:
+    - link "Inhalt":
+      - /url: "#inhaltscontainer"
+  - link "Gehe nach oben":
+    - /url: "#oben"
+- banner:
+  - link "Zur Startseite des DPMA":
+    - /url: http://www.dpma.de
+    - img "Zur Startseite des DPMA"
+  - navigation "Servicenavigation":
+    - generic: "Servicenavigation:"
+    - list:
+      - link "Switch to the English user interface":
+        - /url: https://register.dpma.de/DPMAregister/marke/register/3020242086351/DE?lang=en
+        - text: English
+      - link "Kontakt":
+        - /url: /DPMAregister/service/KontaktPage
+      - 'link "Öffnet PDF in neuem Fenster: Hilfe"':
+        - /url: https://register.dpma.de/prod/de/register_hilfe.pdf
+        - text: Hilfe
+      - 'link "Öffnet Link in neuem Fenster: Gebärdensprache"':
+        - /url: https://www.dpma.de/service/gebaerdensprache/dienste/dpmaregister/index.html
+        - text: Gebärdensprache
+      - 'link "Öffnet Link in neuem Fenster: Leichte Sprache"':
+        - /url: https://www.dpma.de/service/leichte_sprache/dienste/dpmaregister/index.html
+        - text: Leichte Sprache
+      - link "Login":
+        - /url: /DPMAregister/konto/KontoLogin
+        - text: Login
+    - paragraph:
+      - link "DPMAregister":
+        - /url: https://register.dpma.de/DPMAregister/uebersicht
+    - search:
+      - generic: Einfach suchen
+      - textbox "Einfach suchen":
+        - /placeholder: Namen/Nummern/Suchbegriffe
+      - button "Recherche starten"
+- navigation "Hauptnavigation":
+  - generic: "Hauptnavigation:"
+  - navigation:
+    - list:
+      - button "Patente und Gebrauchsmuster einschl. Topografien und Ergänzende Schutzzertifikate": Patente und Gebrauchsmuster
+      - generic: "Ausgewaehlt:"
+      - button "Marken"
+      - button "Designs"
+      - button "Geografische Angaben"
+      - button "Service"
+      - button "Lieferdienste des Deutschen Patent- und Markenamtes": DPMAkurier
+- paragraph
+- main:
+  - button [disabled]:
+    - status
+  - heading "Registerauskunft" [level=1]
+  - paragraph: Registernummer 302024208635 (Marke eingetragen, Stand am 13.12.2026)
+  - generic: Treffer 1/1
+  - group "Navigationsmöglichkeiten":
+    - button "Gehe zum ersten Treffer" [disabled]: "|<"
+    - button "Gehe zum vorherigen Treffer" [disabled]: <
+    - button "Gehe zum nächsten Treffer" [disabled]: ">"
+    - button "Gehe zum letzten Treffer" [disabled]: ">|"
+    - button "Zurück zur Recherche": ↩ Recherche
+    - button "Zurück zur letzten Trefferlistenseite": ↩ Trefferliste
+  - button "Aktionsmenü":
+  - table "Stammdaten":
+    - caption: Stammdaten
+    - rowgroup:
+      - row "INID Kriterium Feld Inhalt":
+        - columnheader "INID"
+        - columnheader "Kriterium"
+        - columnheader "Feld"
+        - columnheader "Inhalt"
+    - rowgroup:
+      - row "Datenbestand DB DE":
+        - cell
+        - cell "Datenbestand"
+        - cell "DB"
+        - cell "DE"
+      - row "111 Registernummer RN 302024208635":
+        - cell "111"
+        - cell "Registernummer"
+        - cell "RN"
+        - cell "302024208635"
+      - row "210 Aktenzeichen AKZ 3020242086351":
+        - cell "210"
+        - cell "Aktenzeichen"
+        - cell "AKZ"
+        - cell "3020242086351"
+      - row "540 Markendarstellung MD Fädelino":
+        - cell "540"
+        - cell "Markendarstellung"
+        - cell "MD"
+        - cell "Fädelino"
+      - row "550 Markenform MF Wortmarke":
+        - cell "550"
+        - cell "Markenform"
+        - cell "MF"
+        - cell "Wortmarke"
+      - row "551 Markenkategorie MK Individualmarke":
+        - cell "551"
+        - cell "Markenkategorie"
+        - cell "MK"
+        - cell "Individualmarke"
+      - row "220 Anmeldetag AT 01.03.2024":
+        - cell "220"
+        - cell "Anmeldetag"
+        - cell "AT"
+        - cell "01.03.2024"
+      - row "151 Tag der Eintragung im Register ET 15.04.2024":
+        - cell "151"
+        - cell "Tag der Eintragung im Register"
+        - cell "ET"
+        - cell "15.04.2024"
+      - row "730 Inhaber INH Schmetterline GmbH, 70327 Stuttgart, DE":
+        - cell "730"
+        - cell "Inhaber"
+        - cell "INH"
+        - cell "Schmetterline GmbH, 70327 Stuttgart, DE"
+      - row "750 Zustellanschrift ZAN Schmetterline GmbH, Fellbacher Str. 25, 70327 Stuttgart":
+        - cell "750"
+        - cell "Zustellanschrift"
+        - cell "ZAN"
+        - cell "Schmetterline GmbH, Fellbacher Str. 25, 70327 Stuttgart"
+      - row "Version der Nizza-Klassifikation NCL12":
+        - cell
+        - cell "Version der Nizza-Klassifikation"
+        - cell
+        - cell "NCL12"
+      - row "511 Klasse(n) KL 28, 16, 23":
+        - cell "511"
+        - cell "Klasse(n)"
+        - cell "KL"
+        - cell "28, 16, 23":
+          - emphasis: "28"
+          - text: ", 16, 23"
+      - row "Aktenzustand AST Marke eingetragen":
+        - cell
+        - cell "Aktenzustand"
+        - cell "AST"
+        - cell "Marke eingetragen"
+      - 'row "180 Schutzendedatum VED 01.03.2034 Öffnet Link in neuem Fenster: Gebühren für Markenschutzrechte"':
+        - cell "180"
+        - cell "Schutzendedatum"
+        - cell "VED"
+        - 'cell "01.03.2034 Öffnet Link in neuem Fenster: Gebühren für Markenschutzrechte"':
+          - text: 01.03.2034
+          - 'link "Öffnet Link in neuem Fenster: Gebühren für Markenschutzrechte"':
+            - /url: https://www.dpma.de/service/gebuehren/marken/index.html
+            - text: Gebühren für Markenschutzrechte
+      - row "450 Tag der Veröffentlichung VT 17.05.2024":
+        - cell "450"
+        - cell "Tag der Veröffentlichung"
+        - cell "VT"
+        - cell "17.05.2024"
+      - row "Beginn Widerspruchsfrist BWT 17.05.2024":
+        - cell
+        - cell "Beginn Widerspruchsfrist"
+        - cell "BWT"
+        - cell "17.05.2024"
+      - row "Ablauf Widerspruchsfrist EWT 19.08.2024":
+        - cell
+        - cell "Ablauf Widerspruchsfrist"
+        - cell "EWT"
+        - cell "19.08.2024"
+      - 'row "510 Waren/Dienstleistungen WDV Klasse(n) 16: Druckereierzeugnisse, Papier- und Schreibwaren sowie Lehr- und Unterrichtsmittel Klasse(n) 23: Garne und Fäden Klasse(n) 28: Spielwaren, Spiele und Spielzeug"':
+        - cell "510"
+        - cell "Waren/Dienstleistungen"
+        - cell "WDV"
+        - 'cell "Klasse(n) 16: Druckereierzeugnisse, Papier- und Schreibwaren sowie Lehr- und Unterrichtsmittel Klasse(n) 23: Garne und Fäden Klasse(n) 28: Spielwaren, Spiele und Spielzeug"':
+          - text: "Klasse(n) 16:"
+          - text: Druckereierzeugnisse, Papier- und Schreibwaren sowie Lehr- und Unterrichtsmittel
+          - text: "Klasse(n) 23:"
+          - text: Garne und Fäden
+          - text: "Klasse(n) 28:"
+          - text: Spielwaren, Spiele und Spielzeug
+      - row "Lizenzbereitschaft LIZ erklärt":
+        - cell
+        - cell "Lizenzbereitschaft"
+        - cell "LIZ"
+        - cell "erklärt"
+      - row "Beginn der Benutzungsschonfrist 20.08.2024":
+        - cell
+        - cell "Beginn der Benutzungsschonfrist"
+        - cell
+        - cell "20.08.2024"
+      - row "Ende der Benutzungsschonfrist 19.08.2029":
+        - cell
+        - cell "Ende der Benutzungsschonfrist"
+        - cell
+        - cell "19.08.2029"
+      - row "Erstmalige Übernahme in DPMAregister EREGT 08.03.2024":
+        - cell
+        - cell "Erstmalige Übernahme in DPMAregister"
+        - cell "EREGT"
+        - cell "08.03.2024"
+      - row "Tag der (letzten) Aktualisierung in DPMAregister REGT 23.11.2026 (alle Aktualisierungstage einblenden)":
+        - cell
+        - cell "Tag der (letzten) Aktualisierung in DPMAregister"
+        - cell "REGT"
+        - cell "23.11.2026 (alle Aktualisierungstage einblenden)":
+          - text: 23.11.2026
+          - link "(alle Aktualisierungstage einblenden)":
+            - /url: "#a_alleAktualisierungstage_ausblenden"
+  - table "Verfahrensdaten":
+    - caption: Verfahrensdaten
+    - rowgroup:
+      - row "Nr. absteigend sortieren Verfahrensart absteigend sortieren Verfahrensstand absteigend sortieren Verfahrensstandstag absteigend sortieren Veröffentlichungsdatum absteigend sortieren Alle Details anzeigen":
+        - columnheader "Nr. absteigend sortieren":
+          - link "Nr.":
+            - /url: "#verf-uebersicht-tl_nr"
+          - img "Nr. aufsteigend sortiert"
+        - columnheader "Verfahrensart absteigend sortieren":
+          - link "Verfahrensart":
+            - /url: "#verf-uebersicht-tl_verfahrensart"
+        - columnheader "Verfahrensstand absteigend sortieren":
+          - link "Verfahrensstand":
+            - /url: "#verf-uebersicht-tl_verfahrensstand"
+        - columnheader "Verfahrensstandstag absteigend sortieren":
+          - link "Verfahrensstandstag":
+            - /url: "#verf-uebersicht-tl_verfahrensstandstag"
+        - columnheader "Veröffentlichungsdatum absteigend sortieren":
+          - link "Veröffentlichungsdatum":
+            - /url: "#verf-uebersicht-tl_vd_veroeffentlichungsdatum"
+        - columnheader "Alle Details anzeigen":
+          - link "Alle Details anzeigen":
+            - /url: "#verfahrensuebersicht"
+    - rowgroup:
+      - row "1 Anmeldeverfahren Marke eingetragen 15.04.2024 17.05.2024 Nr. 1 Anmeldeverfahren Details anzeigen":
+        - cell "1"
+        - cell "Anmeldeverfahren"
+        - cell "Marke eingetragen"
+        - cell "15.04.2024"
+        - cell "17.05.2024"
+        - cell "Nr. 1 Anmeldeverfahren Details anzeigen":
+          - link "Nr. 1 Anmeldeverfahren Details anzeigen":
+            - /url: "#verf-detail-table_1"
+            - text: Details anzeigen
+      - row "2 Widerspruchsverfahren Marke ohne Widerspruch eingetragen 17.09.2024 18.10.2024 Nr. 2 Widerspruchsverfahren Details anzeigen":
+        - cell "2"
+        - cell "Widerspruchsverfahren"
+        - cell "Marke ohne Widerspruch eingetragen"
+        - cell "17.09.2024"
+        - cell "18.10.2024"
+        - cell "Nr. 2 Widerspruchsverfahren Details anzeigen":
+          - link "Nr. 2 Widerspruchsverfahren Details anzeigen":
+            - /url: "#verf-detail-table_2"
+            - text: Details anzeigen
+- navigation "Standort":
+  - paragraph:
+    - text: Sie sind hier >
+    - link "DPMAregister-Startseite":
+      - /url: https://register.dpma.de/DPMAregister/uebersicht
+    - text: ">"
+    - link "Marken":
+      - /url: https://register.dpma.de/DPMAregister/marke/uebersicht
+    - text: ">"
+    - link "Basisrecherche":
+      - /url: https://register.dpma.de/DPMAregister/marke/basis
+    - text: ">"
+    - link "Trefferliste":
+      - /url: https://register.dpma.de/DPMAregister/marke/trefferliste
+    - text: "> Detailansicht"
+- contentinfo "Fußbereich mit Linklisten":
+  - list:
+    - link "Impressum":
+      - /url: https://register.dpma.de/DPMAregister/impressum
+    - 'link "Öffnet Link in neuem Fenster: Datenschutz"':
+      - /url: https://www.dpma.de/dpma/recht_und_gesetz/datenschutzerklaerung/index.html
+      - text: Datenschutz
+    - 'link "Öffnet Link in neuem Fenster: Erklärung zur Barrierefreiheit"':
+      - /url: https://www.dpma.de/dpma/recht_und_gesetz/erklaerung_barrierefreiheit/index.html
+      - text: Erklärung zur Barrierefreiheit
+  - generic: © 2026 Deutsches Patent- und Markenamt | Version 8.28.0-b07-p2 vom 24. November 2026

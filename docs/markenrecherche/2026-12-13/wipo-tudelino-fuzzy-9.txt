@@ -1,0 +1,139 @@
+- link "WIPO":
+  - /url: https://www.wipo.int/portal/en/
+- text: Help
+- text: English
+- generic: IP Portal login
+- generic "Collapse navigation":
+  - generic: Collapse navigation
+- navigation:
+  - list:
+    - link "BRAND NAME":
+      - /url: /en/similarname
+    - link "BRAND LOGO":
+      - /url: /en/similarlogo
+    - link "ADVANCED SEARCH":
+      - /url: /en/advancedsearch
+    - link "Explore":
+      - /url: /en/explore/visu
+    - link "↗Vienna assistant":
+      - /url: /en/vienna
+    - link "↗G&S Explorer":
+      - /url: /en/gs
+    - link "Reports":
+      - /url: /en/reports
+  - list
+- list:
+  - generic: "Brand name:"
+  - text: contains word that resembles 'Tudelino'
+  - heading "and:" [level=6]
+  - generic: "Nice classification:"
+  - text: all of 9
+- button "Edit your search":
+  - generic: Edit your search
+- button "TMview":
+  - generic: TMview
+- generic: Displaying 1-30 of 50 results (Most relevant first)
+- list:
+  - listitem: Results view
+  - listitem: Statistics view
+  - generic: table_view
+- list:
+  - listitem: Change layout
+  - listitem: Sort results
+  - listitem: Results per page
+  - listitem: Download results
+- banner:
+  - generic: arrow_back
+  - generic: Filters
+- checkbox "Select all"
+- text: Select all
+- list:
+  - checkbox
+  - generic: Tubelink
+  - generic: Owner
+  - generic: Vossloh AG (Germany)
+  - generic: Nice class
+  - generic: 12, 9, 39
+  - generic: IPR
+  - generic: National Trademark Application
+  - generic: Country of filing
+  - generic: Germany
+  - generic: Status
+  - generic: Ended (March 11, 2010)
+  - generic: Number
+  - generic: "3020100013095"
+  - checkbox
+  - generic: TEDELIGO
+  - generic: Owner
+  - generic: Huizhou Zhenxin Electronic Technology Co., Ltd (China)
+  - generic: Nice class
+  - generic: "9"
+  - generic: IPR
+  - generic: National Trademark Registration
+  - generic: Country of filing
+  - generic: USA
+  - generic: Status
+  - generic: Registered (February 28, 2023)
+  - generic: Number
+  - generic: "6990816"
+  - checkbox
+  - generic: TIDELINE
+  - generic: Owner
+  - generic: Ericanwater LLC (USA)
+  - generic: Nice class
+  - generic: "9"
+  - generic: IPR
+  - generic: National Trademark Registration
+  - generic: Country of filing
+  - generic: USA
+  - generic: Status
+  - generic: Registered (April 25, 2023)
+  - generic: Number
+  - generic: "7038249"
+  - checkbox
+  - generic: Hubelino
+  - generic: Owner
+  - generic: Hubelino GmbH (Germany)
+  - generic: Nice class
+  - generic: 9, 16, 24, 25, 28, 38, 41, 42
+  - generic: IPR
+  - generic: Regional Trademark Registration
+  - generic: Region of filing
+  - generic: European Union
+  - generic: Status
+  - generic: Registered (April 9, 2009)
+  - generic: Number
+  - generic: "006871131"
+  - checkbox
+  - generic: HUBELINO
+  - generic: Owner
+  - generic: Hubelino GmbH (Germany)
+  - generic: Nice class
+  - generic: 41, 28, 9
+  - generic: IPR
+  - generic: National Trademark Registration
+  - generic: Country of filing
+  - generic: USA
+  - generic: Status
+  - generic: Registered (April 10, 2018)
+  - generic: Number
+  - generic: "5440483"
+  - checkbox
+  - generic: Kidelino
+  - generic: Owner
+  - generic: TechNovum GmbH (Switzerland)
+  - generic: Nice class
+  - generic: 9, 35, 41, 42, 43
+  - generic: IPR
+  - generic: International Trademark Application
+  - generic: Designation country
+  - generic: Germany, Austria, Slovenia, Croatia, Italy
+  - generic: Status
+  - generic: Pending (October 22, 2026)
+  - generic: Number
+- button "«" [disabled]
+- button "‹" [disabled]
+- generic: Page 1 / 2
+- button "›"
+- button "»"
+- generic "Processing"

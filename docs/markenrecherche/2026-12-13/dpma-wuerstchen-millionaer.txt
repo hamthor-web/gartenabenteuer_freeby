@@ -1,0 +1,351 @@
+- navigation "Kurznavigation":
+  - generic: "Kurznavigation:"
+  - list:
+    - link "Inhalt":
+      - /url: "#inhaltscontainer"
+  - link "Gehe nach oben":
+    - /url: "#oben"
+- banner:
+  - link "Zur Startseite des DPMA":
+    - /url: http://www.dpma.de
+    - img "Zur Startseite des DPMA"
+  - navigation "Servicenavigation":
+    - generic: "Servicenavigation:"
+    - list:
+      - link "Switch to the English user interface":
+        - /url: https://register.dpma.de/DPMAregister/marke/register/3020100305282/DE?lang=en
+        - text: English
+      - link "Kontakt":
+        - /url: /DPMAregister/service/KontaktPage
+      - 'link "Öffnet PDF in neuem Fenster: Hilfe"':
+        - /url: https://register.dpma.de/prod/de/register_hilfe.pdf
+        - text: Hilfe
+      - 'link "Öffnet Link in neuem Fenster: Gebärdensprache"':
+        - /url: https://www.dpma.de/service/gebaerdensprache/dienste/dpmaregister/index.html
+        - text: Gebärdensprache
+      - 'link "Öffnet Link in neuem Fenster: Leichte Sprache"':
+        - /url: https://www.dpma.de/service/leichte_sprache/dienste/dpmaregister/index.html
+        - text: Leichte Sprache
+      - link "Login":
+        - /url: /DPMAregister/konto/KontoLogin
+        - text: Login
+    - paragraph:
+      - link "DPMAregister":
+        - /url: https://register.dpma.de/DPMAregister/uebersicht
+    - search:
+      - generic: Einfach suchen
+      - textbox "Einfach suchen":
+        - /placeholder: Namen/Nummern/Suchbegriffe
+      - button "Recherche starten"
+- navigation "Hauptnavigation":
+  - generic: "Hauptnavigation:"
+  - navigation:
+    - list:
+      - button "Patente und Gebrauchsmuster einschl. Topografien und Ergänzende Schutzzertifikate": Patente und Gebrauchsmuster
+      - generic: "Ausgewaehlt:"
+      - button "Marken"
+      - button "Designs"
+      - button "Geografische Angaben"
+      - button "Service"
+      - button "Lieferdienste des Deutschen Patent- und Markenamtes": DPMAkurier
+- paragraph
+- main:
+  - button [disabled]:
+    - status
+  - heading "Registerauskunft" [level=1]
+  - paragraph: Registernummer 302010030528 (Marke gelöscht, Stand am 13.12.2026)
+  - generic: Treffer 6/6
+  - group "Navigationsmöglichkeiten":
+    - button "Gehe zum ersten Treffer": "|<"
+    - button "Gehe zum vorherigen Treffer": <
+    - button "Gehe zum nächsten Treffer" [disabled]: ">"
+    - button "Gehe zum letzten Treffer" [disabled]: ">|"
+    - button "Zurück zur Recherche": ↩ Recherche
+    - button "Zurück zur letzten Trefferlistenseite": ↩ Trefferliste
+  - button "Aktionsmenü":
+  - table "Stammdaten":
+    - caption: Stammdaten
+    - rowgroup:
+      - row "INID Kriterium Feld Inhalt":
+        - columnheader "INID"
+        - columnheader "Kriterium"
+        - columnheader "Feld"
+        - columnheader "Inhalt"
+    - rowgroup:
+      - row "Datenbestand DB DE":
+        - cell
+        - cell "Datenbestand"
+        - cell "DB"
+        - cell "DE"
+      - row "111 Registernummer RN 302010030528":
+        - cell "111"
+        - cell "Registernummer"
+        - cell "RN"
+        - cell "302010030528"
+      - row "210 Aktenzeichen AKZ 3020100305282":
+        - cell "210"
+        - cell "Aktenzeichen"
+        - cell "AKZ"
+        - cell "3020100305282"
+      - row "540 Markendarstellung MD Grossbilddarstellung der Marke 3020100305282 anzeigen (DER WÜRSTCHEN-MILLIONÄR)":
+        - cell "540"
+        - cell "Markendarstellung"
+        - cell "MD"
+        - cell "Grossbilddarstellung der Marke 3020100305282 anzeigen (DER WÜRSTCHEN-MILLIONÄR)":
+          - link "Grossbilddarstellung der Marke 3020100305282 anzeigen (DER WÜRSTCHEN-MILLIONÄR)":
+            - /url: https://register.dpma.de/DPMAregister/marke/fullimage/2593742$002cDE$002c3020100305282/-1
+            - img "Grossbilddarstellung der Marke 3020100305282 anzeigen (DER WÜRSTCHEN-MILLIONÄR)"
+      - row "550 Markenform MF Wort-/Bildmarke":
+        - cell "550"
+        - cell "Markenform"
+        - cell "MF"
+        - cell "Wort-/Bildmarke"
+      - row "Eintragung farbig Ja":
+        - cell
+        - cell "Eintragung farbig"
+        - cell
+        - cell "Ja"
+      - row "591 Bezeichnung der Farben FA gold, rot, braun, orange, grau, weiß":
+        - cell "591"
+        - cell "Bezeichnung der Farben"
+        - cell "FA"
+        - cell "gold, rot, braun, orange, grau, weiß"
+      - row "551 Markenkategorie MK Individualmarke":
+        - cell "551"
+        - cell "Markenkategorie"
+        - cell "MK"
+        - cell "Individualmarke"
+      - row "220 Anmeldetag AT 25.05.2010":
+        - cell "220"
+        - cell "Anmeldetag"
+        - cell "AT"
+        - cell "25.05.2010"
+      - row "151 Tag der Eintragung im Register ET 17.08.2010":
+        - cell "151"
+        - cell "Tag der Eintragung im Register"
+        - cell "ET"
+        - cell "17.08.2010"
+      - row "730 Inhaber INH RedSeven Entertainment GmbH, 85774 Unterföhring, DE":
+        - cell "730"
+        - cell "Inhaber"
+        - cell "INH"
+        - cell "RedSeven Entertainment GmbH, 85774 Unterföhring, DE"
+      - row "740 Vertreter VTR Hogan Lovells International LLP, 20095 Hamburg, DE":
+        - cell "740"
+        - cell "Vertreter"
+        - cell "VTR"
+        - cell "Hogan Lovells International LLP, 20095 Hamburg, DE"
+      - row "750 Zustellanschrift ZAN Hogan Lovells International LLP, Alstertor 21, 20095 Hamburg":
+        - cell "750"
+        - cell "Zustellanschrift"
+        - cell "ZAN"
+        - cell "Hogan Lovells International LLP, Alstertor 21, 20095 Hamburg"
+      - row "Version der Nizza-Klassifikation NCL9":
+        - cell
+        - cell "Version der Nizza-Klassifikation"
+        - cell
+        - cell "NCL9"
+      - row "511 Klasse(n) KL 41, 3, 4, 8, 9, 11, 12, 14, 15, 16, 18, 20, 21, 22, 24, 25, 28, 29, 30, 31, 32, 33, 34, 35, 38, 39, 42, 43, 44, 45":
+        - cell "511"
+        - cell "Klasse(n)"
+        - cell "KL"
+        - cell "41, 3, 4, 8, 9, 11, 12, 14, 15, 16, 18, 20, 21, 22, 24, 25, 28, 29, 30, 31, 32, 33, 34, 35, 38, 39, 42, 43, 44, 45":
+          - emphasis: "41"
+          - text: ", 3, 4, 8, 9, 11, 12, 14, 15, 16, 18, 20, 21, 22, 24, 25, 28, 29, 30, 31, 32, 33, 34, 35, 38, 39, 42, 43, 44, 45"
+      - row "531 Bildklasse(n) WBK 08.05.03, 08.07.05, 11.01.04, 26.01.04, 26.01.16, 26.01.19, 27.05.10, 29.01.15":
+        - cell "531"
+        - cell "Bildklasse(n)"
+        - cell "WBK"
+        - cell "08.05.03, 08.07.05, 11.01.04, 26.01.04, 26.01.16, 26.01.19, 27.05.10, 29.01.15"
+      - row "141 Löschdatum LOED 01.06.2020":
+        - cell "141"
+        - cell "Löschdatum"
+        - cell "LOED"
+        - cell "01.06.2020"
+      - row "Aktenzustand AST Marke gelöscht":
+        - cell
+        - cell "Aktenzustand"
+        - cell "AST"
+        - cell "Marke gelöscht"
+      - 'row "180 Schutzendedatum VED 31.05.2020 Öffnet Link in neuem Fenster: Gebühren für Markenschutzrechte"':
+        - cell "180"
+        - cell "Schutzendedatum"
+        - cell "VED"
+        - 'cell "31.05.2020 Öffnet Link in neuem Fenster: Gebühren für Markenschutzrechte"':
+          - text: 31.05.2020
+          - 'link "Öffnet Link in neuem Fenster: Gebühren für Markenschutzrechte"':
+            - /url: https://www.dpma.de/service/gebuehren/marken/index.html
+            - text: Gebühren für Markenschutzrechte
+      - row "450 Tag der Veröffentlichung VT 17.09.2010":
+        - cell "450"
+        - cell "Tag der Veröffentlichung"
+        - cell "VT"
+        - cell "17.09.2010"
+      - row "Beginn Widerspruchsfrist BWT 17.09.2010":
+        - cell
+        - cell "Beginn Widerspruchsfrist"
+        - cell "BWT"
+        - cell "17.09.2010"
+      - row "Ablauf Widerspruchsfrist EWT 17.12.2010":
+        - cell
+        - cell "Ablauf Widerspruchsfrist"
+        - cell "EWT"
+        - cell "17.12.2010"
+      - row:
+        - cell "510"
+        - cell "Waren/Dienstleistungen"
+        - cell "WDV"
+        - cell:
+          - text: "Klasse(n) 03:"
+          - text: Wasch- und Bleichmittel; Putz-, Polier-, Fettentfernungs- und Schleifmittel; Seifen; Parfümeriewaren; ätherische Öle, Mittel zur Körper- und Schönheitspflege, Haarwässer, Zahnputz- und Zahnweißmittel
+          - text: "Klasse(n) 04:"
+          - text: technische Öle und Fette; Schmiermittel; Staubabsorbierungs-, Staubbenetzungs- und Staubbindemittel; Brennstoffe (einschließlich Motorentreibstoffe) und Leuchtstoffe; Holzkohle (Brennstoffe); Kerzen und Dochte für Beleuchtungszwecke
+          - text: "Klasse(n) 08:"
+          - text: handbetätigte Werkzeuge; handbetätigte Geräte für land-, garten- und forstwirtschaftliche und Haushaltszwecke, für den Maschinen- und Apparatebau sowie für die Bautechnik; Essbestecke (Messerschmiedewaren, Gabeln und Löffel); Hieb- und Stichwaffen; Rasierapparate
+          - text: "Klasse(n) 09:"
+          - text: wissenschaftliche, Schifffahrts-, Vermessungs-, elektrische und elektronische, photographische, Film-, optische, Wäge-, Mess-, Signal-, Kontroll-, Rettungs- und Unterrichtsapparate und -instrumente (soweit in Klasse 9 enthalten); Geräte zur Aufzeichnung und Wiedergabe von Ton, Bild und Daten aller Art; Ton-, Bild- und Datenträger aller Art, insbesondere Tonbänder, Musik- und Videokassetten, Compact Discs, Schallplatten, DAT-Bänder, Videobänder, Disketten, CD-ROMs, sämtliche vorstehenden Waren in bespielter und unbespielter Form soweit in Klasse 09 enthalten; Rechenmaschinen, Datenverarbeitungsgeräte und Computer; optische Geräte und Instrumente, soweit in Klasse 9 enthalten, insbesondere Brillen, Brillengläser, Brillenfassungen; Computer-Software (soweit in Klasse 9 enthalten); Videospiele als Zusatzgeräte für externen Bildschirm oder Monitor; Spielprogramme für Computer
+          - text: "Klasse(n) 11:"
+          - text: Beleuchtungs-, Heizungs-, Dampferzeugungs-, Koch-, Kühl-, Trocken-, Lüftungs- und Wasserleitungsgeräte sowie sanitäre Anlagen; Grillgeräte (Küchengeräte); Grillgeräte (mit Drehspieß); Grillspieße; Kochgeräte (elektrisch); Schnellkochtöpfe (elektrisch); Kochherde, Kochplatten
+          - text: "Klasse(n) 12:"
+          - text: Fahrzeuge; Apparate zur Beförderung auf dem Lande, in der Luft oder auf dem Wasser; Buffetwagen; Imbisswagen
+          - text: "Klasse(n) 14:"
+          - text: Edelmetalle und deren Legierungen sowie daraus hergestellte oder damit plattierte Waren, soweit in Klasse 14 enthalten; Juwelierwaren, Schmuckwaren, Edelsteine; Uhren und Zeitmessinstrumente und deren Teile, einschließlich Uhrenbändern und Uhrengehäusen
+          - text: "Klasse(n) 15:"
+          - text: Musikinstrumente
+          - text: "Klasse(n) 16:"
+          - text: Druckereierzeugnisse, insbesondere Kataloge, Hefte, Bücher, Handbücher, Begleitbücher, Zeitungen, Zeitschriften und Kalender; Schreibwaren; Künstlerbedarfsartikel; Pinsel; Schreibmaschinen und Büroartikel (ausgenommen Möbel); Lehr- und Unterrichtsmittel (ausgenommen Apparate); Papier, Pappe (Karton) und Waren aus diesen Materialien, soweit in Klasse 16 enthalten; Buchbinderartikel; Photographien; Verpackungsmaterial aus Kunststoff, soweit in Klasse 16 enthalten; Papierservietten
+          - text: "Klasse(n) 18:"
+          - text: Regenschirme, Sonnenschirme und Spazierstöcke, Leder und Lederimitationen sowie Waren daraus (soweit in Klasse 18 enthalten), insbesondere auch Taschen und andere, nicht an die aufzunehmenden Gegenstände angepasste Behältnisse (insbesondere Reisetaschen, Sporttaschen, Rucksäcke, Kosmetiktaschen, Strandtaschen), sowie Kleinlederwaren (insbesondere Geldbeutel, Brieftaschen, Schlüsseltaschen); Häute und Felle; Reise- und Handkoffer
+          - text: "Klasse(n) 20:"
+          - text: Möbel, Spiegel, Bilderrahmen; Waren (soweit in Klasse 20 enthalten), insbesondere Kunstgegenstände aus Holz, Kork, Rohr, Binsen, Weide, Horn, Knochen, Elfenbein, Fischbein, Schildpatt, Bernstein, Perlmutter, Meerschaum oder aus Kunststoffen
+          - text: "Klasse(n) 21:"
+          - text: Geräte und Behälter für Haushalt und Küche (nicht aus Edelmetall oder plattiert), insbesondere Tassen, Teller, Flaschenöffner, Korkenzieher; Kämme und Schwämme; Bürsten (mit Ausnahme von Pinseln); Bürstenmaterial; Putzzeug; Stahlwolle; rohes oder teilweise bearbeitetes Glas (mit Ausnahme von Bauglas); Waren aus Glas, Porzellan und Steingut für Haushalt und Küche, Kunstgegenstände aus Glas, Porzellan und Steingut; Grillroste (Küchengeräte); Grillständer; Kochgeschirr, Küchengeschirr; Picknickkoffer (Geschirr); Suppenschüsseln, Tafelgeschirr; Tafelservice (Geschirr); Kochtöpfe
+          - text: "Klasse(n) 22:"
+          - text: Seile, Bindfaden, Netze, Zelte, Planen, Segel, Säcke, soweit in Klasse 22 enthalten; Polsterfüllstoffe (außer aus Kautschuk oder Kunststoffen); rohe Gespinstfasern
+          - text: "Klasse(n) 24:"
+          - text: Webstoffe und Textilwaren (soweit in Klasse 24 enthalten), insbesondere Badetücher, Handtücher; Bett- und Tischdecken; Tisch- und Bettwäsche, Textilstoffe, Gardinen, Rollos, Haushaltswäsche; Textilservietten
+          - text: "Klasse(n) 25:"
+          - text: Bekleidungsstücke, einschließlich Lederbekleidungsstücke, insbesondere T-Shirts, Kapuzensweater, Pullover, Windjacken, Sweatshirts, Poloshirts, Steppjacken, Steppwesten, Schürzen; Schuhwaren; Kopfbedeckungen, insbesondere Mützen und Kappen
+          - text: "Klasse(n) 28:"
+          - text: Spiele, Spielzeug; Turn- und Sportartikel (soweit in Klasse 28 enthalten), insbesondere Golfbälle, Frisbee-Scheiben, Fußbälle, Handbälle, Wasserbälle, Tennisbälle; Christbaumschmuck; Spielkarten
+          - text: "Klasse(n) 29:"
+          - text: Fleisch, Fisch, Geflügel und Wild; konserviertes, getrocknetes und gekochtes Obst und Gemüse; Gallerten (Gelees), Konfitüren, Eier, Milch und Milchprodukte, insbesondere Butter, Käse, Joghurt, Quark und Sahne; Speiseöle und -fette; Fertiggerichte, im Wesentlichen bestehend aus Fleisch, Wurst, Fisch, Geflügel, Wild, Obst, Gemüse oder Fleisch-, Wurst-, Geflügel-, Wild-, Fisch-, Obst-, Gemüsesalaten; Fertigsuppen auf Fleischbasis; Fleisch, Fisch, Geflügel und Wild, insbesondere Bratfertigprodukte, unter anderem aus Fleisch, Fisch, Geflügel, Wild; Fleisch- und Wurstwaren; verzehrfertig zubereitete Geflügelstücke mit Panade; Fleisch-, Wurst-, Geflügel-, Fisch-, Gemüsekonserven; Fleisch-, Fisch-, Wurst-, Geflügel-, Obst-, Gemüsegallerten; Fleisch-, Fisch- oder Geflügelextrakte sowie Waren aus den genannten Erzeugnissen; Fleisch-, Wurst-, Geflügel-, Wild-, Fisch-, Obst-, Gemüsesalate, sämtliche vorgenannten Waren insbesondere als Feinkostartikel; küchenfertig oder verzehrfertig vorbereitete Nahrungsmittel; im Wesentlichen bestehend aus Fleisch, Fisch, Geflügel, Wild, Gemüse, Obst; Kompotte; Pommes frites; Kartoffelchips; Fertig- und Halbfertiggerichte überwiegend aus Fleisch oder Käse in Verbindung mit Brot und Brötchen; verarbeitete Nüsse; Fruchtmuse; Desserts aus Milch ohne Bindemittel oder mit Gelatine oder Stärke als Bindemittel; Milchkonserven; Dessert aus Milch ohne Bindemittel oder mit Gelatine oder Stärke als Bindemittel
+          - text: "Klasse(n) 30:"
+          - text: Brot, feine Backwaren und Konditorwaren, Speiseeis; Honig, Melassesirup; Hefe, Backpulver; Salz; Senf; Essig, Saucen (Würzmittel); Gewürze; Kühleis; Kaffee, Tee, Kakao einschließlich Kaffee-, Tee- und Kakaogetränke; Kaffee- oder Kakaopräparate für die Herstellung von alkoholfreien Getränken, Zucker, Reis, Tapioka, Sago, Kaffee-Ersatzmittel; Mehle für Nahrungszwecke, Getreidepräparate (ausgenommen Futtermittel), Haferflocken, Biskuits, Kuchen, Speiseeis; Honig, Melassesirup; Hefe, Backpulver; Puddingdesserts, Zucker- und Schokoladenwaren, Speisesalz; Senf, Pfeffer, Essig, Saucen (Würzmittel), einschließlich Salatsaucen; Gewürze; Kühleis; Pizzas; Fruchtsaucen; Brotkonserven
+          - text: "Klasse(n) 31:"
+          - text: land-, garten- und forstwirtschaftliche Erzeugnisse sowie Samenkörner, soweit in Klasse 31 enthalten; lebende Tiere; frisches Obst und Gemüse; Sämereien, lebende Pflanzen und natürliche Blumen; Futtermittel, Malz; unverarbeitetes Getreide; frische Nüsse; Bruteier
+          - text: "Klasse(n) 32:"
+          - text: Biere; Mineralwässer und kohlensäurehaltige Wässer und andere alkoholfreie Getränke; Fruchtgetränke und Fruchtsäfte; Sirupe und andere Präparate für die Zubereitung von Getränken; Sirupe und andere Präparate für die Zubereitung von Getränken
+          - text: "Klasse(n) 33:"
+          - text: alkoholische Getränke (ausgenommen Biere)
+          - text: "Klasse(n) 34:"
+          - text: Streichhölzer; Feuerzeuge; Streichholzdosen und -etuis (nicht aus Metall); Tabak; Raucherartikel
+          - text: "Klasse(n) 35:"
+          - text: Marketing (Absatzforschung), Marktforschung, Marktanalyse; Unternehmens- und Organisationsberatung; Vermittlung von Handelsgeschäften für andere; Vermittlung von Verträgen für Dritte über die Anschaffung und Veräußerung von Waren; Meinungsforschung; Werbeforschung; Verteilung von Waren zu Werbezwecken; Verkaufsförderung (Sales Promotion) für Dritte; Werbemittlung; Werbung, insbesondere Rundfunk-, Fernseh-, Kino-, Print-, Videotext-, Teletext- und Internetwerbung; Werbevermarktung, nämlich Werbung, Public Relations (Öffentlichkeitsarbeit) und Marketing mit dem Ziel der Vermarktung in vorbenannten Medien und über vorbenannte Medien; telefonische Bestellannahme für Teleshopping-Angebote; Produktion von Teleshopping-Sendungen; Veröffentlichung von Werbeprospekten; Werbefilmproduktion; Werbefilmvermietung; Zusammenstellung, Systematisierung und Aktualisierung von Daten in Computerdatenbanken; Geschäftsführung; Unternehmensverwaltung; Büroarbeiten; Vermittlung von Verträgen über den zeitlich begrenzten Zugriff zu Datenbanken (für Dritte); Vermittlung von Abonnements für Telekommunikationsdienste für den zeitlich begrenzten Zugriff zu Datenbanken (für Dritte); Werbung, insbesondere Strategieentwicklung und Kampagnenplanung; Projekt- und Ereignismanagement, nämlich Planung, Ausführungsüberwachung und Durchführung von Kampagnen, Projekten und Events zu Werbezwecken; Organisation und Veranstaltung von Messen und Ausstellungen für wirtschaftliche und Werbezwecke; Werbung, insbesondere Bewerbung von Filmen im Internet und proprietären Onlinediensten; Verteilung von Katalogen und Werbeprospekten; Dateienverwaltung mittels Computer; telefonische und/oder computerisierte Bestellannahme für Internetshopping- oder Teleshoppingangebote; Durchführung von Versteigerungen und Auktionen, auch im Rahmen von Versteigerungen im Internet; Dienstleistungen einer Werbeagentur; Konzeption und Realisierung von Präsentationen und anderen Informationsangeboten zu Werbezwecken, Informationszwecken, Verkaufszwecken und zur Kommunikation mit Kunden und Interessenten und insbesondere zur Veröffentlichung im Internet, in anderen Datennetzen, in Online-Diensten sowie mittels Multimedia-Techniken (soweit in Klasse 35 enthalten); Organisation und Veranstaltung von Multimediaschauen für Werbe- und/oder gewerbliche Zwecke; Entwicklung von Werbekonzeptionen; Werbung in einem elektronischen Online-Kommunikationsnetz; Entwickeln und Erstellen von Werbekonzepten; Entwicklung, Konzeption und Produktion von audiovisuellen Kommunikationskonzepten, soweit in Klasse 35 enthalten; Verfassen und Herausgabe von Werbetexten; Planung von Werbemaßnahmen; Publikation von Druckerzeugnissen (auch in elektronischer Form) für Werbezwecke; Vermietung von Werbezeit in Kommunikations-Medien
+          - text: "Klasse(n) 38:"
+          - text: Telekommunikation; Ausstrahlung von Film-, Fernseh-, Rundfunk-, Videotext-, Teletext-Programmen oder -Sendungen, insbesondere Werbespots; Ausstrahlung von Teleshopping-Sendungen; Sammeln und Liefern von Nachrichten (Presseagenturen); Sammeln und Liefern von allgemeinen Informationen im Rahmen der Dienstleistungen von Presseagenturen; Ton-, Bild- und Datenübertragung durch Kabel, Satellit, Computer(-Netzwerke), Telefon- und ISDN-Leitungen sowie jegliche weitere Übertragungsmedien; Bereitstellen des Zugriffs auf in Datenbanken gespeicherten Informationen, auch im Internet und insbesondere auch mittels interaktiv kommunizierender (Computer-)Systeme; Vermietung von Zugriffszeiten zu Datenbanken; Bereitstellen des Zugriffs auf Informationen im Internet; Bereitstellen eines Online-Portals; Ausstrahlung von Fernsehprogrammen für Abonnenten, insbesondere in Form von Pay-TV und Video-On-Demand; technische Bereitstellung des Zugriffs auf Computerspiele zum Abruf und Übertragung im Internet, anderen Onlinediensten und in vergleichbaren Medien; Telekommunikation mittels Plattformen und Portalen im Internet
+          - text: "Klasse(n) 39:"
+          - text: Transportwesen; Verpackung und Lagerung von Waren; Veranstaltung von Reisen
+          - text: "Klasse(n) 41:"
+          - text: Erziehung, Ausbildung, Unterhaltung, sportliche und kulturelle Aktivitäten; Rundfunk-, Internet- und Fernsehunterhaltung; Veröffentlichung und Herausgabe von Druckereierzeugnissen (ausgenommen für Werbezwecke), insbesondere Katalogen, Büchern, Zeitungen und Zeitschriften; Produktion von Film-, Fernseh-, Rundfunk-, Videotext- und Teletextprogrammen und -sendungen (ausgenommen für Werbezwecke); Filmproduktion; Videofilmproduktion; Dienstleistungen eines Ton- und Fernsehstudios; Organisation und Durchführung von sportlichen und kulturellen Veranstaltungen; Durchführung von Live-Unterhaltungsveranstaltungen und Filmfestivals; Veranstaltung von Ausstellungen für kulturelle oder Unterrichtszwecke; Vorführung und Vermietung von Kinofilmen; redaktionelle Betreuung von Internetauftritten; Durchführung von Spielen im Internet einschließlich Durchführung von Computerspielen und Videospielen (soweit in Klasse 41 enthalten)
+          - text: "Klasse(n) 42:"
+          - text: technische Entwicklung elektronischer Fernsehprogrammführer (Software); Erstellen von Programmen für die Datenverarbeitung; Speicherung von Daten in Computerdatenbanken; Update von Datenbanksoftware, Installation und Wartung von Datenbanksoftware; Erstellen von Computerprogrammen und Computerspielen (Software); Design und Vermietung von Computersoftware; Erstellen von Webseiten, Design und Aktualisierung von Homepages und Webseiten; Vermietung von Video- und Bildprogrammen (Software)
+          - text: "Klasse(n) 43:"
+          - text: Verpflegung und Beherbergung von Gästen; Verpflegung von Gästen in Schnellimbissrestaurants (Snackbars); Vermietung von Geschirr und Besteck; Catering
+          - text: "Klasse(n) 44:"
+          - text: medizinische und veterinärmedizinische Dienstleistungen; Gesundheits- und Schönheitspflege für Menschen und Tiere; Dienstleistungen im Bereich der Land-, Garten- oder Forstwirtschaft
+          - text: "Klasse(n) 45:"
+          - text: Vergabe von Lizenzen an gewerblichen Schutz- und Urheberrechten; Vergabe von Lizenzen für Franchising-Konzepte; Lizenzvergabe von gewerblichen Schutzrechten; Handel mit Film-, Fernseh- und Videolizenzen; Lizenzierung von Computersoftware (juristische Dienstleistungen); Verwaltung von Urheberrechten; Vermittlung, Verwaltung und Verwertung von Urheberrechten und gewerblichen Schutzrechten für andere durch Lizenzvergabe; Vermittlung, Verwertung und Verwaltung von Fernsehübertragungsrechten, insbesondere von Rechten für die Übertragung von Veranstaltungen im Fernsehen, insbesondere von Sportveranstaltungen, durch Lizenzvergabe; Vermittlung, Verwertung und Verwaltung von Rechten an Presse-, Rundfunk-, Fernseh- und Filmbeiträgen zur Verwendung auf Ton- und Bildträgern durch Lizenzvergabe; Vermittlung, Verwertung und Verwaltung von Rechten an Zeitungs- und Zeitschriftenbeiträgen durch Lizenzvergabe; Verwaltung, Vermittlung und sonstige Verwertung von Sende-, Weitersende-, audiovisuellen, mechanischen und sonstigen Nutzungsrechten an Funk- und Fernsehsendungen sowie sonstigen Ton- und Bildproduktionen durch Lizenzvergabe; Vermittlung, Verwaltung und Vergabe von Rechten an Fernsehformaten, Fernsehinhalten, Fernsehsendungen, Fernsehserien, Fernsehshows und Fernseh-Spielsendungen, einschließlich Drehbüchern und deren wesentlichen Gestaltungselementen, wie insbesondere Titeln, Logos, Showkonzepten, Spielideen, Bühnenbildern, Showabläufen und Befragungstechniken durch Lizenzvergabe
+      - row "Erstmalige Übernahme in DPMAregister EREGT 21.10.2012":
+        - cell
+        - cell "Erstmalige Übernahme in DPMAregister"
+        - cell "EREGT"
+        - cell "21.10.2012"
+      - row "Tag der (letzten) Aktualisierung in DPMAregister REGT 24.11.2026 (alle Aktualisierungstage einblenden)":
+        - cell
+        - cell "Tag der (letzten) Aktualisierung in DPMAregister"
+        - cell "REGT"
+        - cell "24.11.2026 (alle Aktualisierungstage einblenden)":
+          - text: 24.11.2026
+          - link "(alle Aktualisierungstage einblenden)":
+            - /url: "#a_alleAktualisierungstage_ausblenden"
+  - table "Verfahrensdaten":
+    - caption: Verfahrensdaten
+    - rowgroup:
+      - row "Nr. absteigend sortieren Verfahrensart absteigend sortieren Verfahrensstand absteigend sortieren Verfahrensstandstag absteigend sortieren Veröffentlichungsdatum absteigend sortieren Alle Details anzeigen":
+        - columnheader "Nr. absteigend sortieren":
+          - link "Nr.":
+            - /url: "#verf-uebersicht-tl_nr"
+          - img "Nr. aufsteigend sortiert"
+        - columnheader "Verfahrensart absteigend sortieren":
+          - link "Verfahrensart":
+            - /url: "#verf-uebersicht-tl_verfahrensart"
+        - columnheader "Verfahrensstand absteigend sortieren":
+          - link "Verfahrensstand":
+            - /url: "#verf-uebersicht-tl_verfahrensstand"
+        - columnheader "Verfahrensstandstag absteigend sortieren":
+          - link "Verfahrensstandstag":
+            - /url: "#verf-uebersicht-tl_verfahrensstandstag"
+        - columnheader "Veröffentlichungsdatum absteigend sortieren":
+          - link "Veröffentlichungsdatum":
+            - /url: "#verf-uebersicht-tl_vd_veroeffentlichungsdatum"
+        - columnheader "Alle Details anzeigen":
+          - link "Alle Details anzeigen":
+            - /url: "#verfahrensuebersicht"
+    - rowgroup:
+      - row "1 Anmeldeverfahren Marke eingetragen 17.08.2010 17.09.2010 Nr. 1 Anmeldeverfahren Details anzeigen":
+        - cell "1"
+        - cell "Anmeldeverfahren"
+        - cell "Marke eingetragen"
+        - cell "17.08.2010"
+        - cell "17.09.2010"
+        - cell "Nr. 1 Anmeldeverfahren Details anzeigen":
+          - link "Nr. 1 Anmeldeverfahren Details anzeigen":
+            - /url: "#verf-detail-table_1"
+            - text: Details anzeigen
+      - row "2 Widerspruchsverfahren Marke ohne Widerspruch eingetragen 17.01.2011 18.02.2011 Nr. 2 Widerspruchsverfahren Details anzeigen":
+        - cell "2"
+        - cell "Widerspruchsverfahren"
+        - cell "Marke ohne Widerspruch eingetragen"
+        - cell "17.01.2011"
+        - cell "18.02.2011"
+        - cell "Nr. 2 Widerspruchsverfahren Details anzeigen":
+          - link "Nr. 2 Widerspruchsverfahren Details anzeigen":
+            - /url: "#verf-detail-table_2"
+            - text: Details anzeigen
+      - row "3 Löschung Antrag Inhaber Marke gelöscht 02.02.2021 05.03.2021 Nr. 3 Löschung Antrag Inhaber Details anzeigen":
+        - cell "3"
+        - cell "Löschung Antrag Inhaber"
+        - cell "Marke gelöscht"
+        - cell "02.02.2021"
+        - cell "05.03.2021"
+        - cell "Nr. 3 Löschung Antrag Inhaber Details anzeigen":
+          - link "Nr. 3 Löschung Antrag Inhaber Details anzeigen":
+            - /url: "#verf-detail-table_3"
+            - text: Details anzeigen
+- navigation "Standort":
+  - paragraph:
+    - text: Sie sind hier >
+    - link "DPMAregister-Startseite":
+      - /url: https://register.dpma.de/DPMAregister/uebersicht
+    - text: ">"
+    - link "Marken":
+      - /url: https://register.dpma.de/DPMAregister/marke/uebersicht
+    - text: ">"
+    - link "Basisrecherche":
+      - /url: https://register.dpma.de/DPMAregister/marke/basis
+    - text: ">"
+    - link "Trefferliste":
+      - /url: https://register.dpma.de/DPMAregister/marke/trefferliste
+    - text: "> Detailansicht"
+- contentinfo "Fußbereich mit Linklisten":
+  - list:
+    - link "Impressum":
+      - /url: https://register.dpma.de/DPMAregister/impressum
+    - 'link "Öffnet Link in neuem Fenster: Datenschutz"':
+      - /url: https://www.dpma.de/dpma/recht_und_gesetz/datenschutzerklaerung/index.html
+      - text: Datenschutz
+    - 'link "Öffnet Link in neuem Fenster: Erklärung zur Barrierefreiheit"':
+      - /url: https://www.dpma.de/dpma/recht_und_gesetz/erklaerung_barrierefreiheit/index.html
+      - text: Erklärung zur Barrierefreiheit
+  - generic: © 2026 Deutsches Patent- und Markenamt | Version 8.28.0-b07-p2 vom 24. November 2026

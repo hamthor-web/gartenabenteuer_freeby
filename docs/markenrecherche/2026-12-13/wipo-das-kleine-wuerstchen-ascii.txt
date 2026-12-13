@@ -1,0 +1,37 @@
+- link "WIPO":
+  - /url: https://www.wipo.int/portal/en/
+- text: Help
+- text: English
+- generic: IP Portal login
+- generic "Collapse navigation":
+  - generic: Collapse navigation
+- navigation:
+  - list:
+    - link "BRAND NAME":
+      - /url: /en/similarname
+    - link "BRAND LOGO":
+      - /url: /en/similarlogo
+    - link "ADVANCED SEARCH":
+      - /url: /en/advancedsearch
+    - link "Explore":
+      - /url: /en/explore/visu
+    - link "↗Vienna assistant":
+      - /url: /en/vienna
+    - link "↗G&S Explorer":
+      - /url: /en/gs
+    - link "Reports":
+      - /url: /en/reports
+  - list
+- list:
+  - generic: "Brand name:"
+  - text: is matching exact expression 'Das kleine Wuerstchen'
+- button "Edit your search":
+  - generic: Edit your search
+- button "TMview":
+  - generic: TMview
+- generic: No results found!
+- list:
+  - listitem: Results view
+  - listitem: Statistics view
+  - generic: table_view
+- generic "Processing"
