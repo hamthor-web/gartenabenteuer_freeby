@@ -60,3 +60,7 @@ Heike beauftragte die Überarbeitung für Android mit der Memory-Sammlung als Vo
 ## 13.12.2026 · Flitzi am Brunnen
 
 Heike bestätigt: „Kannst du schwimmen?“ mit „Ich kann hervorragend untergehen!“ bleibt unverändert. Unter „Mehr über Flitzi“ bereits bei der ersten Begegnung am Brunnen als zweite Frage „Kann ich dich nicht in die Hosentasche stecken?“ anbieten. Bestehende Antwortfolge beibehalten: Flitzi „In welche denn?“, Würstchen „Ach so …“, Flitzi „Genau.“ Die Frage „Warum hilfst du mir nicht selbst?“ samt Antwort entfällt am Brunnen. Keine doppelte Hosentaschenfrage bei späteren Begegnungen am Brunnen. Implementiert in `garden/index.html`, Commit `a4473430b5739d55713cba8d7b4edaee81aa1c70`; Browser-/Gerätetest und vollständiger Vorschau-Build noch offen. Keine Veröffentlichung.
+
+## 13.12.2026 · Rückkehr nach Flitzis Hilfe
+
+Heike bestätigt den Buttontext „Danke, ich versuche es noch mal.“ statt „Ich versuche es erst einmal allein.“ in Flitzis Hilfemenüs. Weitere Tipps bleiben erreichbar; erneutes Ausprobieren wird positiv angeregt. An vier Stellen im aktuellen Quelltext umgesetzt, Commit `1e0d30205e28e3715fb8703c18d05e6947b389f4`. Browser- und Geräteprüfung offen; keine Veröffentlichung.
