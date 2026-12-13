@@ -187,7 +187,8 @@ function readPrevious(){
   rewindRunning=true;updateRewindButton();showRewindOverlay('Eine Seite zurück …');
   location.reload()
  }catch{
-  rewindRunning=false;updateRewindButton();
+  rewindRunning=false;rewindOverlay?.remove();rewindOverlay=null;updateRewindButton();
+  try{sessionStorage.removeItem(rewindKey)}catch{}
   modal('Zurück','Diese Seite kann auf diesem Gerät nicht wiederhergestellt werden. Dein Spielstand bleibt erhalten.');
   ui(bodyPanel,'Weiter',()=>panel.close(),'primary')
  }
@@ -216,7 +217,7 @@ async function replayRewind(packet){
   await waitForRewindPage(packet.target);
   rewindJournal=packet.entries;
   rewindRunning=false;rewindOverlay.remove();rewindOverlay=null;
-  updateRewindButton();saveGame();showScale();reserveGame();alignTalk()
+  updateRewindButton();if(checkpoint)saveGame();else writeLocal(saveKey,null);showScale();reserveGame();alignTalk()
  }catch(error){
   console.warn('Rücknavigation:',error);
   // No replay checkpoint has been persisted. A normal reload restores the saved task.
