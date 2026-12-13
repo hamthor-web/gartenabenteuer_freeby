@@ -21,6 +21,11 @@
  let source=texts[0];
  for(let i=1;i<files.length;i++)source=source.replaceAll('@@'+files[i]+'@@',()=>texts[i]);
  source=source.replace(/@@([0-9]+\.[a-z0-9]+)@@/g,(_,name)=>{if(!data.has(name))throw Error('Fehlendes Medium: '+name);return data.get(name)});
+ for(const weight of ['Regular','Bold']){
+ const font=await (await load('../garden/fonts/Andika-'+weight+'.ttf')).blob();
+ const uri=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(new Blob([font],{type:'font/ttf'}))});
+ source=source.replaceAll('@@font-'+weight+'@@',()=>uri);
+ }
  if(source.includes('@@'))throw Error('Unvollständiger Spielaufbau.');
  status.textContent='Spiel wird geöffnet …';
  document.open();document.write(source);document.close();
