@@ -47,7 +47,7 @@ Für ein eigenes Chromium kann CHROMIUM gesetzt werden. Weitere Prüfungen umfas
 
 ## Dialoge und feste Spielfläche
 
-„Zurück“ öffnet den Leseverlauf mit bis zu 80 Textseiten im jeweiligen Spielstand. „Weiter“ führt zur aktuellen Aufgabe zurück. Die Antworten bleiben erhalten.
+„Zurück“ blättert auf der Spielseite jeweils eine der bis zu 80 gespeicherten Textseiten zurück; „Weiter“ jeweils eine vor bis zur aktuellen Aufgabe. Kein separates Lesefenster. Die aktuelle Landschaft sowie Antworten und Aufgabenstand bleiben erhalten. Diese Änderung ist implementiert, aber noch nicht im Browser oder auf Geräten getestet.
 
 Die Bedienleiste bleibt oben. Im Hochformat misst reserveGame vor der Anzeige die Sprechblasen sowie die Kombinationen aus Erzähltexten und Bedienelementen. Neue lange Texte und Aufgaben auch in measurementLines und layoutCases aufnehmen. Bei wenig Höhe bleibt der Inhalt scrollbar.
 
