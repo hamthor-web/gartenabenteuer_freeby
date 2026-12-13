@@ -173,6 +173,8 @@ def run(browser,route,bonus=False,return_test=False):
     t.evaluate("window.forkCopy=serializeState(gameState())")
     advance('Linker Weg zum Brunnen')
     advance('Ich steige in den Brunnen.')
+    hit('Weiter')  # Leiter
+    hit('Weiter')  # Höhleneingang
     t.wait_for_function("floating.textContent==='Kannst du mich bitte wieder hinübertragen?'")
     hit('Weiter')
     t.wait_for_function("floating.textContent==='Psst!'")
@@ -187,6 +189,12 @@ def run(browser,route,bonus=False,return_test=False):
     advance('locker');hit('weit');hit('unten');hit('lang')
     assert t.evaluate("freed && seedQuest && visits.get(destinations.brunnen).cave.river==='bank'")
     advance('Zurück zur Weggabelung')
+    t.wait_for_function("phase==='fork'")
+    t.evaluate("visits.set(destinations.wiese,{hasSeed:true,pairs:[0,1,2],deck:[],open:[]})")
+    advance('Linker Weg zum Brunnen')
+    advance('Ich steige in den Brunnen.')
+    advance('Wasser')
+    assert t.evaluate("freed && checkpoint.step==='planting'")
     assert not errors,errors
     print('PASS Brunnen und Rankengarten nach Höhlenbesuch mit altem Spielstand',flush=True)
     return
