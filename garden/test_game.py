@@ -56,7 +56,24 @@ def run(browser,route,bonus=False):
   advance('Linker Weg zum Brunnen')
   advance('die');hit('das');advance('der');hit('die');hit('das');advance('die')
   if not route and not bonus:
-   advance('Ich gehe in den Rankengarten.');advance('locker');hit('weit');hit('unten');hit('lang')
+   advance('Ich gehe in den Rankengarten.');advance('laut')
+   for word,correct,a,b in [('fest','locker','laut','lang'),('eng','weit','weich','warm'),('oben','unten','vorn','hinten'),('kurz','lang','leicht','lose')]:
+    for wrong in [a,b]:
+     if wrong!='laut':hit(wrong)
+     assert t.evaluate("floating.dataset.speaker==='derwisch' && floating.textContent==='Das scheint es nicht zu sein.'")
+     hit('Weiter')
+     assert '„'+wrong+'“' in t.evaluate('floating.textContent')
+     hit('Weiter')
+     assert t.evaluate('floating.dataset.speaker')=='hero' and '„'+word+'“' in t.evaluate('floating.textContent')
+     if wrong=='weich':
+      t.locator('#readBack').click()
+      t.wait_for_function("!rewindRunning && floating.textContent.includes('„weich“')")
+      hit('Weiter')
+     hit('Weiter')
+     assert '„'+word+'“' in t.locator('#story').text_content() and not t.evaluate('freed')
+    hit(correct)
+   assert t.evaluate('freed')
+   print('PASS alle acht Gegenteile-Hilfen',flush=True)
    advance('Zurück zur Weggabelung');advance('Linker Weg zum Brunnen')
   advance('Ich steige in den Brunnen.')
   t.wait_for_function("typeof caveEcho!=='undefined' && caveEcho && document.querySelector('#actions button')")

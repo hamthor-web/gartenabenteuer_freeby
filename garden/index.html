@@ -2429,10 +2429,24 @@ function adventure(early=false,resume={}){
   script.splice(6,0,['derwisch','Ich wollte eine Abkürzung nehmen.'],['hero','Das hat ja prima geklappt!']);
   if(!motionReduced())f.animate([{rotate:'-5deg'},{rotate:'5deg'},{rotate:'-5deg'}],{iterations:3,duration:770});
   const rounds=[['fest',['laut','locker','lang'],1],['eng',['weit','weich','warm'],0],['oben',['vorn','hinten','unten'],2],['kurz',['lang','leicht','lose'],0]];
-  function round(n){
-   mark('garden',n);const [word,options,k]=rounds[n];say('Was ist das Gegenteil von „'+word+'“?','');
+  const meanings={
+    "laut": "„Laut“ bedeutet, dass ein Geräusch stark ist, wie ein Donnerschlag.",
+    "lang": "„Lang“ bedeutet, dass etwas weit reicht, wie ein Schal bis zum Boden.",
+    "weich": "„Weich“ bedeutet, dass etwas beim Drücken nachgibt, wie ein Kissen.",
+    "warm": "„Warm“ ist eine Temperatur zwischen kalt und heiß, wie dein Badewasser.",
+    "vorn": "„Vorn“ bedeutet zum Beispiel am Anfang einer Reihe.",
+    "hinten": "„Hinten“ bedeutet zum Beispiel am Ende einer Reihe.",
+    "leicht": "„Leicht“ bedeutet hier, dass etwas wenig wiegt, wie eine Feder.",
+    "lose": "„Lose“ bedeutet, dass etwas nicht fest ist, wie ein lockerer Knoten."
+};
+  function round(n,retry=false){
+   if(!retry)mark('garden',n);
+   const [word,options,k]=rounds[n];say('Was ist das Gegenteil von „'+word+'“?','');
    options.forEach((o,i)=>btn(o,()=>{
-    if(i!==k){$('#feedback').textContent=['Der Knoten soll nicht mehr fest sitzen.','Wenn ein Ärmel nicht eng ist, ist er …','Schau zum Boden statt nach oben.','Eine kurze Schnur reicht nicht. Du brauchst eine … Schnur.'][n];move(vines[n],[{translate:'-50% -50%'},{translate:'-45% -50%'},{translate:'-50% -50%'}],260);return}
+    if(i!==k){
+     move(vines[n],[{translate:'-50% -50%'},{translate:'-45% -50%'},{translate:'-50% -50%'}],260);
+     return lines([['derwisch','Das scheint es nicht zu sein.'],['derwisch',meanings[o]],['hero','Hmm, das ist offenbar nicht das Gegenteil von „'+word+'“.']],()=>round(n,true))
+    }
     const v=vines[n];if(motionReduced())v.remove();else move(v,[{opacity:1},{translate:(n%2?'85%':'-185%')+' -80%',opacity:0}]);
     if(n<3)return round(n+1);
     freed=true;f.style.bottom='12%';lines([['derwisch','Puh, endlich frei!'],['hero','Und wer hilft hier eigentlich wem?'],['derwisch','Heute hatte ich wohl Glück, dass du vorbeigekommen bist.']],after)
