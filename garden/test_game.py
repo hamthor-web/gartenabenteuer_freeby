@@ -85,6 +85,25 @@ def run(browser,route,bonus=False):
    hit('Weiter')
   for expected in ["Sag mal, bist du JEMAND?","Wenn ich NIEMAND wäre, würdest du mich ja nicht sehen.","Stimmt eigentlich.","Und wie heißt du?","Lotte.","Ein schöner Name!","Bis eben jedenfalls.","Wieso?","So, wie du meinen Schal zerfleddert hast, kannst du mich jetzt auch Fledderlotte nennen!","Oh."]:
    assert t.evaluate('floating.textContent')==expected, t.evaluate('floating.textContent')
+   if 'Fledderlotte' in expected and not route:
+    original=t.viewport_size
+    for w,h in [(360,800),(800,360),(768,1024),(1024,768)]:
+     t.set_viewport_size(dict(width=w,height=h))
+     for f,size in [(0,100),(2,100),(2,75),(0,75)]:
+      dims=t.evaluate("""async ([f,size])=>{
+       font=f;applyFont();setScale(size);reserveGame();
+       await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));alignTalk();
+       const rect=floating.getBoundingClientRect();
+       return [rect.left,rect.right,rect.top+scrollY,floating.scrollWidth-floating.clientWidth,
+               floating.scrollHeight-floating.clientHeight,root.clientWidth,getComputedStyle(floating).fontSize]
+      }""",[f,size])
+      assert dims[0]>=-1 and dims[1]<=w+1 and dims[2]>=-1 and max(dims[3:5])<=2,(w,h,f,size,dims)
+      if f==0 and size==100:normal=dims
+      if f==2 and size==100:assert normal[5]==dims[5] and normal[6]!=dims[6],(normal,dims)
+      if f==0 and size==75:assert normal[6]==dims[6] and normal[5]>dims[5],(normal,dims)
+     print("PASS Zoom",w,h,flush=True)
+    t.set_viewport_size(original)
+    t.evaluate("font=0;applyFont();setScale(0);alignTalk()")
    hit('Weiter')
   hit('Weiter')
   print('PASS Fledderlotte',flush=True)
