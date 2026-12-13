@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Das kleine Würstchen und der geheimnisvolle Garten</title><style>body{margin:8vh auto;padding:20px;max-width:38em;font:20px/1.5 system-ui,sans-serif;background:#f1f0e5;color:#26382d}progress{width:100%;height:24px}button{font:inherit;padding:12px}</style></head><body><h1>Das kleine Würstchen und der geheimnisvolle Garten</h1><p>Testversion: vollständige Rücknavigation</p><p id="status" role="status">Die Spielprobe wird geladen …</p><progress id="progress" max="10" value="0"></progress><button id="retry" hidden>Erneut versuchen</button>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#365c40"><link rel="apple-touch-icon" href="./icon-192.png"><script src="./install.js"></script><title>Das kleine Würstchen und der geheimnisvolle Garten</title><style>body{margin:8vh auto;padding:20px;max-width:38em;font:20px/1.5 system-ui,sans-serif;background:#f1f0e5;color:#26382d}progress{width:100%;height:24px}button{font:inherit;padding:12px}</style></head><body><h1>Das kleine Würstchen und der geheimnisvolle Garten</h1><p>Testversion: vollständige Rücknavigation</p><p id="status" role="status">Die Spielprobe wird geladen …</p><progress id="progress" max="10" value="0"></progress><button id="retry" hidden>Erneut versuchen</button>
 <script>
 (async()=>{
  const status=document.getElementById('status'),progress=document.getElementById('progress'),retry=document.getElementById('retry');
@@ -28,6 +28,7 @@
  }
  if(source.includes('@@'))throw Error('Unvollständiger Spielaufbau.');
  status.textContent='Spiel wird geöffnet …';
+ source=source.replace('</head>',`<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#365c40"><link rel="apple-touch-icon" href="./icon-192.png"><script src="./install.js"><\/script><style>#installGarden[hidden]{display:none!important}#welcome #installGarden:not(.infoBtn){min-height:48px;color:#294a32;background:#e4efcc;border:2px solid #617c51;font-weight:bold}</style></head>`);
  document.open();document.write(source);document.close();
  }catch(e){status.textContent='Die Spielprobe konnte nicht geladen werden: '+e.message;retry.hidden=false}
 })();
