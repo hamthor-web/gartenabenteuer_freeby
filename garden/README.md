@@ -29,7 +29,7 @@ Ergebnis ist out/Gartenabenteuer-Test.apk mit der eigenen Kennung de.heikeamthor
 
 ## Prüfstand
 
-Mit Playwright und Chromium unter Linux wurden beide Wege mit reduzierter Bewegung per Klick vom Start bis zum Abschied getestet. Ein Weg führt zuerst zum Brunnen, befreit Flitzi früh und endet mit dem Topf. Der andere beginnt auf der Wiese, befreit Flitzi später und endet mit dem Strauß. Die Tests lesen die zufälligen Karten und Steine aus dem Zustand aus. Sie prüfen den Ablauf, keine pädagogische Wirkung.
+Mit Playwright und Chromium unter Linux wurden beide Wege mit reduzierter Bewegung per Klick vom Start bis zum Abschied getestet. Ein Weg führt zuerst zum Brunnen, befreit den Häkelgeist früh und endet mit dem Topf. Der andere beginnt auf der Wiese, befreit den Häkelgeist später und endet mit dem Strauß. Die Tests lesen die zufälligen Karten und Steine aus dem Zustand aus. Sie prüfen den Ablauf, keine pädagogische Wirkung.
 
 ```sh
 python3 test_game.py
@@ -40,15 +40,37 @@ Für ein eigenes Chromium kann CHROMIUM gesetzt werden. Weitere Prüfungen umfas
 
 ## Vor dem Verkauf
 
-1. Auf Android zuerst im Flugmodus öffnen. Flitzis Auftritt, Klopfdauer, Ton, Drehen, Zurück, Wechsel in den Hintergrund und Fortsetzen nach App-Neustart testen. Dann online die externen Links und E-Mail-Übergabe prüfen.
+1. Auf Android zuerst im Flugmodus öffnen. Auftritt des Häkelgeists, Klopfdauer, Ton, Drehen, Zurück, Wechsel in den Hintergrund und Fortsetzen nach App-Neustart testen. Dann online die externen Links und E-Mail-Übergabe prüfen.
 2. Ein Kind ohne Voraberklärung spielen lassen. Dauer, spontane Lesepausen, benötigte Hilfen und Missverständnisse festhalten. Nach dem Hilferuf fragen und beobachten, ob Interesse am anderen Weg besteht. Keine Klarnamen erfassen.
 3. Impressum, öffentliche Datenschutzerklärung, Play-Console-Angaben, Zielgruppe, externe Verweise, finale App-Kennung, Symbol, Signierung und Store-Bundle vor der Veröffentlichung prüfen. Preis noch offen.
 
 
-## Dialoge und feste Spielfläche
+## Zurück, Schrift und Flussfahrten am 13.12.2026
 
-„Zurück“ blättert auf der Spielseite jeweils eine der bis zu 80 gespeicherten Textseiten zurück; „Weiter“ jeweils eine vor bis zur aktuellen Aufgabe. Kein separates Lesefenster. Die aktuelle Landschaft sowie Antworten und Aufgabenstand bleiben erhalten. Diese Änderung ist implementiert, aber noch nicht im Browser oder auf Geräten getestet.
+„Zurück“, ein Wisch nach rechts im Spielbereich und die Zurück-Funktion der Android-Hülle stellen den vorigen bedienbaren Schritt samt Antworten wieder her. Eine andere Wahl eröffnet einen neuen Verlauf. Start, Neu und die Größenregler bleiben getrennt. Das Spiel speichert die Folge der Entscheidungen und den Startwert für die zufälligen Anordnungen. Beim Rücksprung bleibt das bisherige Bild sichtbar. Ab der Weggabelung und an späteren Aufgaben teilt das Spiel den Verlauf in Abschnitte. Es stellt die Eingaben des betroffenen Abschnitts im selben Fenster ohne Ton mit verkürzten Bewegungen wieder her und prüft das Ziel. Bei langen Wegen kann eine Pause entstehen. Erst wenn die Prüfung scheitert, versucht das Spiel eine Wiederherstellung per Neuladen. Der Browser muss Sitzungsspeicher zulassen. Alte Spielstände haben erst ab dem Fortsetzen einen solchen Verlauf. Beim regulären Fortsetzen bleibt der Einstieg an der gespeicherten Aufgabe erhalten.
 
-Die Bedienleiste bleibt oben. Im Hochformat misst reserveGame vor der Anzeige die Sprechblasen sowie die Kombinationen aus Erzähltexten und Bedienelementen. Neue lange Texte und Aufgaben auch in measurementLines und layoutCases aufnehmen. Bei wenig Höhe bleibt der Inhalt scrollbar.
+Die Schrift ist die Original-Andika aus Lese-Domino. Für die Höhenmessung bei neuen Dialogen auch measurementLines und die Beispielansichten in start.html pflegen. Die Hilfe am Brunnen nennt den aktuellen Gegenstand. Persönliche Fragen brauchen keine frühere Unterhaltung. Erst in der Höhle wird auf den Hilferuf Bezug genommen. Der Häkelgeist fragt neutral nach, auch wenn ihn das Kind vorher nie um Hilfe gebeten hat.
 
-Nach dem Build prüft python test_dialogue.py beide Wege in Chromium mit Playwright, einschließlich Flitzis Blickrichtung, Nachlesen und konstanter Position des Spielfelds. Echte Android-Geräte gesondert testen. Die Test-App „Garten · Blicktest“ ist wegen des neuen Testschlüssels separat installierbar und übernimmt keine früheren Spielstände.
+
+## Höhlenecho und Tests
+
+Die reine Jemand-Aufnahme wird einmal beim Erscheinen der Frage „Ist hier unten jemand?“ automatisch über die bestehende Weiter-Bestätigung abgespielt. Beim nächsten Textwechsel und beim Verlassen der Seite stoppt der Ton. Der Build bettet die MP3-Datei in beide Offline-Ausgaben ein. Keine zusätzliche Schaltfläche. Der Browser-Test prüft den Wiedergabestart, die laufende Tonspur und den Stopp. Beim automatischen Nachspielen bleibt das Echo stumm. Die Klangqualität auf Geräten ist noch zu prüfen.
+Alle Überquerungen zeigen die Fledermaus und das kleine Würstchen zusammen. Bei reduzierter Bewegung steht das gemeinsame Flugbild kurz über dem Wasser. Das Kind bestätigt den Erzähltext vor dem Flug. Der erste Weg über die Wiese umfasst drei Überquerungen, der erste Weg über den Brunnen mit späterer Samensuche fünf.
+
+Weitere Prüfungen nach dem Build mit Playwright und Chromium
+
+```sh
+python3 test_dialogue.py
+python3 test_rewind.py
+python3 test_flight.py
+```
+
+Der Dialogtest kontrolliert Blickrichtung und Lage der Szene. Der Rücksprungtest prüft unter anderem die Wiederherstellung der Kistenauswahl und der Fragen. Der Flugtest prüft die beladenen Flüge mit Bewegung und die Startansicht mit beiden Größenreglern. Der komplette Spieltest zählt zusätzlich die Überquerungen und geht auf einem Weg zur Abschlussfrage zurück. Android-Hardware und iPad separat prüfen.
+
+## Nachtrag zur Teerunde
+
+Die neue [Spielakte](Spielakte_Teerunde.md) beschreibt die Bildauswahl, die Fragen, die Zufallsverstecke und den optionalen Schluss. Nach dem Build prüft zusätzlich `python3 test_garden.py` alle Verstecke, die freie Sicht auf die Türen und die Wahl per Bild. `python3 test_game.py 2` spielt bis zur Teerunde.
+
+## Aktueller Ablauf für Fluss und Hügel
+
+Die [Spielakte Fluss](Spielakte_Fluss.md) ersetzt den früheren Ablauf über den Rankengarten zum Hügel. Nach dem Build testet `python3 test_game.py 3` den Weg über Wiese und Hügel bis zur nachgeholten Befreiung. `python3 test_game.py 2` prüft die Variante mit späterem Samen und Blumentopf. `python3 test_garden.py` kontrolliert alle drei Verstecke einschließlich der Blickrichtung bei der Rückkehr zur Höhle.

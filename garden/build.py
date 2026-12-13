@@ -17,6 +17,8 @@ for i,m in enumerate(re.finditer(rb'data:(?:image|video)/([a-z0-9]+);base64,([A-
  else:(assets/name).write_bytes(base64.b64decode(m[2]))
 assert len(data)==29
 source=(here/'index.html').read_text(encoding='utf8')
+# Embed Heike's approved cave echo in both offline builds.
+source=source.replace('@@cave-echo@@','data:audio/mpeg;base64,'+base64.b64encode((here/'jemand-echo.mp3').read_bytes()).decode('ascii'))
 for file in ['start.css','start.html','start.js']:
  source=source.replace('@@'+file+'@@',(here/file).read_text(encoding='utf8'))
 for weight in ['Regular','Bold']:

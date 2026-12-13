@@ -1,7 +1,9 @@
 # Handlungs- und Spielkonzept
 ## Ergänzung vom 13.12.2026
 
-Im [Android-Teststand vom 13.12.2026](garden/README.md) erklärt Flitzi schwierige Wörter am Brunnen. Die Abkürzung erklärt die Ranken. Nach der Drachenflamme greift eine Verständnisfrage den ersten Hilferuf auf. Die Links zu weiteren Spielen finden Erwachsene im Info-Bereich.
+Im [Android-Teststand vom 13.12.2026](garden/README.md) erklärt der Häkelgeist schwierige Wörter am Brunnen. Die Abkürzung erklärt die Ranken. Nach der Drachenflamme greift eine Verständnisfrage den ersten Hilferuf auf. Die Links zu weiteren Spielen finden Erwachsene im Info-Bereich.
+
+Im aktuellen Spiel heißt der Drache Tüdelino. Der Häkelgeist hilft am Brunnen, auf der Wiese und in der Höhle. Die Fledermaus trägt das kleine Würstchen bei jeder Flussüberquerung sichtbar mit. „Zurück“ erlaubt eine andere Entscheidung.
 
 ## Verbindlicher Rahmen vom 12.12.2026
 

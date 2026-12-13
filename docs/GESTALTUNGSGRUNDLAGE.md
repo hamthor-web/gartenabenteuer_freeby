@@ -6,7 +6,7 @@ Alle handelnden Figuren und besonderen beweglichen bzw. magischen Gegenstände w
 
 | Häkeloptik | Filzoptik |
 | --- | --- |
-| Würstchen, Flämmchen, Derwisch, handelnde Zauberblume, wegweisender Schmetterling | Himmel, Wiesen, Gartenboden, Wege, Hügel, Hecken, Büsche, Bäume, Beete |
+| Würstchen, Tüdelino, Häkelgeist, handelnde Zauberblume, wegweisender Schmetterling | Himmel, Wiesen, Gartenboden, Wege, Hügel, Hecken, Büsche, Bäume, Beete |
 | Schlüssel, Zaubersamen und sonstige besondere bewegliche oder magische Fundstücke | Gartenmauern, Türen, Tore, Kisten, Brunnen, Bachumgebung, Höhle, Startbahn |
 
 Grenzfall: Die erzählerische Funktion entscheidet, nicht allein die technische Bewegung. Eine sich öffnende Tür und ein aufklappender Kistendeckel bleiben Filz. Eine handelnde Zauberblume ist gehäkelt, gewöhnliche Blumen der Landschaft sind Filz. Keine gehäkelten Verzierungen auf Filztüren oder Filzkisten und keine Filzelemente auf Häkelfiguren als zusätzliche Mischtechnik.
@@ -41,7 +41,7 @@ Diese Entscheidung ersetzt frühere Vorschläge für gehäkelte Landschaften, ge
 Verbindlich für alle bestehenden und künftigen Szenen.
 
 - Gesprächspartner wenden sich einander zu. Bei einem Wechsel des Gegenübers Blickrichtung und Körperhaltung vor dem nächsten Satz anpassen.
-- Jede Figur behält im ganzen Spiel dieselbe Farbe für Denk- und Sprechblasen. Das kleine Würstchen hat Hellgelb (#FFF0A6), Flitzi Hellgrün (#C2EDB4), die Fledermaus Rosa (#FFC1DF) und das Höhlenwesen Hellblau (#A9E3FF). Die Schrift ist dunkel (#172130). Blasen und Spitzen zeigen zur jeweiligen Figur. Neue Figuren erhalten eine eigene, gut unterscheidbare Farbe.
+- Jede Figur behält im ganzen Spiel dieselbe Farbe für Denk- und Sprechblasen. Das kleine Würstchen hat Hellgelb (#FFF0A6), der Häkelgeist Hellgrün (#C2EDB4), die Fledermaus Rosa (#FFC1DF) und das Höhlenwesen Hellblau (#A9E3FF). Die Schrift ist dunkel (#172130). Blasen und Spitzen zeigen zur jeweiligen Figur. Neue Figuren erhalten eine eigene, gut unterscheidbare Farbe.
 - Das Kind bestimmt das Lesetempo. Jeder erzählende Begleittext bleibt vollständig sichtbar, bis das Kind „Weiter“ antippt. Weder Zeitablauf noch das Ende von Animationen, Ton oder Video dürfen den Text ersetzen oder die nächste Handlung auslösen. Das gilt auch beim Stolpern über den Faden und während des Flugs.
 - Bei der Prüfung bewusst länger als die Animation warten. Erst nach „Weiter“ darf der nächste Schritt erscheinen. Beide Bildschirmrichtungen und vergrößerte Schrift berücksichtigen.
 
@@ -49,7 +49,7 @@ Für den Trommelschlägel am Fluss gilt auf ausdrücklichen Wunsch Filzoptik als
 
 ## 7. Verbindliche Ergänzungen vom 12.12.2026 (Version 1.2)
 
-- In Titel und Erzähltext heißt die Figur „das kleine Würstchen“. Der Geist aus der Häkelnadel heißt Flitzi. Hinter der Tür liegt ein großer Park. Der Garten bleibt im Titel.
+- In Titel und Erzähltext heißt die Figur „das kleine Würstchen“. Der Geist aus der Häkelnadel heißt Häkelgeist. Der kleine Drache heißt Tüdelino. Hinter der Tür liegt ein großer Park. Der Garten bleibt im Titel.
 - Ein Satz pro Sprechblase. Keine zusätzlichen Sprecherzeilen. Blasen so platzieren, dass die Zuordnung klar bleibt und die Handlung sichtbar ist. Die Frage zum Eimer erscheint erst nach dem Stillstand der Kurbel.
 - Höchstens drei inhaltliche Fragen oder Entscheidungen gleichzeitig. Jede Wahl erhält eine passende Antwort. Nach erfolglosen Ideen bleibt die weitere Auswahl zugänglich.
 - Wörter bleiben in allen Schriftgrößen und Ausrichtungen vollständig auf einer Zeile, auch an Bindestrichen. Ganze Wörter dürfen auf die nächste Zeile wechseln. Textfelder wachsen mit. Keine abgeschnittenen Texte oder verdeckten Antworten.

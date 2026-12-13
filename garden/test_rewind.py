@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright, expect
 out = Path(__file__).resolve().parent / "out"
 
 def run(browser, url, portrait):
-    page = browser.new_page(viewport={"width":412,"height":915} if portrait else {"width":960,"height":720}, reduced_motion="reduce")
+    page = browser.new_page(viewport={"width":412,"height":915} if portrait else {"width":960,"height":720}, reduced_motion="reduce",has_touch=True)
     page.set_default_timeout(20000)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -31,12 +31,22 @@ def run(browser, url, portrait):
     def signature():
         return page.evaluate("rewindSnapshot().key")
 
-    def back(expected):
+    def back(expected,swipe=False):
         expect(page.locator("#readBack")).to_be_enabled()
-        with page.expect_navigation(timeout=90000):
+        origin=page.evaluate("performance.timeOrigin")
+        start=page.evaluate("performance.now()")
+        if swipe:
+            box=page.locator('#scene').bounding_box()
+            cdp=page.context.new_cdp_session(page)
+            for kind,x in [('touchStart',70),('touchMove',115),('touchMove',235),('touchEnd',None)]:
+                points=[] if x is None else [dict(x=x,y=box['y']+box['height']/2)]
+                cdp.send('Input.dispatchTouchEvent',dict(type=kind,touchPoints=points))
+        else:
             page.locator("#readBack").click()
         page.wait_for_function("typeof rewindRunning!=='undefined' && !rewindRunning && playing && !rewindOverlay",timeout=120000)
         assert not page.locator("dialog[open]").count()
+        assert page.evaluate("performance.timeOrigin")==origin
+        print("Zurück (ms)",round(page.evaluate("performance.now()")-start),flush=True)
         assert signature()==expected
         assert not errors, errors
 
@@ -47,7 +57,7 @@ def run(browser, url, portrait):
         chest_page=signature()
         order=page.evaluate("order.slice()")
         page.locator(".chest").first.click()
-        back(chest_page)
+        back(chest_page,swipe=portrait)
         assert page.evaluate("selected===-1 && chosen==='';")
         assert page.evaluate("order.slice()")==order
         page.locator(".chest").nth(1).click()
@@ -59,7 +69,7 @@ def run(browser, url, portrait):
         page.locator('[data-door="'+color+'"]').click()
         back(door_page)
         page.locator('[data-door="'+color+'"]').click()
-        advance("Sprich mit Flitzi")
+        advance("Sprich mit dem Häkelgeist")
         line1=signature()
         hit("Weiter")
         line2=signature()
@@ -67,14 +77,19 @@ def run(browser, url, portrait):
         back(line2)
         back(line1)
         advance("Zum Brunnen")
-        advance("Flitzi fragen")
+        page.wait_for_function("phase==='walking-path' && document.querySelector('#actions button')")
+        arrival=signature()
+        hit("Weiter")
+        page.wait_for_function("phase==='destination' && document.querySelector('#actions button')")
+        back(arrival)
+        advance("Den Häkelgeist fragen")
         question_menu=signature()
         hit("Was bedeutet „Eimer“?")
         question=signature()
         hit("Weiter")
         back(question)
         back(question_menu)
-        hit("Mehr über Flitzi")
+        hit("Mehr über den Häkelgeist")
         menu=signature()
         hit("Kannst du schwimmen?")
         back(menu)

@@ -30,7 +30,7 @@ with sync_playwright() as p:
  back();click('Kind wechseln');click('Eule');click('Spiel fortsetzen');a(3);click('Mitte · Wie eine Zitrone');a(2)
  for i in [1,1,0]:t.locator('#actions button').nth(i).click()
  a(4);click('Den Blumentopf mitnehmen');a(23);snap('lastQ')
- click('Weil es Angst vor der Fledermaus hatte.');click('Weil es sein Feuer verloren hatte.');click('Ende');click('Spiel beenden');click('Zurück zum Start');t.wait_for_selector('#welcome');click('Zum Spielende');click('Neu spielen');click('Neu anfangen');assert t.evaluate('phase')=='intro'
+ click('Weil er Angst vor der Fledermaus hatte.');click('Weil er sein Feuer verloren hatte.');click('Ende');click('Spiel beenden');click('Zurück zum Start');t.wait_for_selector('#welcome');click('Zum Spielende');click('Neu spielen');click('Neu anfangen');assert t.evaluate('phase')=='intro'
  back();click('Profil löschen');click('Abbrechen');click('Profil löschen');t.locator('dialog .destructive').click()
  assert t.get_by_text('Eule',exact=True).count()==0
  click('Fuchs');click('Spiel fortsetzen');assert t.evaluate('phase')=='key'

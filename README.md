@@ -17,6 +17,10 @@ Dieses Repository ist die zentrale, verbindliche Ablage für alles, was dieses S
 
 ## Status
 
+[Spielakte und Masterübersicht zum Echo und zur Rücknavigation](garden/Spielakte_Echo_Zurueck.md) · Separate Testfassung, 13.12.2026.
+
+Aktueller Entwicklungsstand vom 13.12.2026 mit Tüdelino und dem Häkelgeist, Andika, spielbarer Rücknavigation, überarbeiteten Fragen und sichtbaren Flügen auf beiden Wegen. [Spielakte und Prüfanleitung](garden/README.md).
+
 [Android-Teststand vom 13.12.2026](garden/README.md) mit Startseite, getrennten Profilen, Info-Bereich, überarbeiteten Spielwegen, Abschlussfrage, Quelltext und Build-Anleitung. Noch keine Geräte- oder Kinderabnahme.
 
 ## Archiv vom 12.12.2026
@@ -32,3 +36,11 @@ Entscheidungen von Heike ausdrücklich kennzeichnen; Vorschläge nicht als Besch
 Dieses Repository ist privat (Sichtbarkeit am 09.12.2026 geprüft). Keine persönlichen Daten, Zugangsdaten oder privaten Inhalte eintragen. Das Repository selbst ist nicht gleichbedeutend mit einer veröffentlichten App.
 
 Übergreifende Ideen zur möglichen Würstchen-Reihe (Garten, großer Wind, geheimnisvolle Kiste) bleiben in der Ideensammlung der Arbeitszentrale; hier liegt das Material des Gartenabenteuers. Die Entscheidung zwischen drei Einzel-Apps und einer gemeinsamen Sammlung ist offen.
+
+## Nachtrag vom 13.12.2026
+
+[Teerunde und Bedienung](garden/Spielakte_Teerunde.md) ergänzt den gemeinsamen Schluss für Kinder, die den Rankengarten ausgelassen haben.
+
+## Nachtrag zum Fluss und zum direkten Hügelweg
+
+Die [Spielakte Fluss und Hügel](garden/Spielakte_Fluss.md) beschreibt den aktuellen Stand. Die beiden Pflanzwege führen ohne zusätzliche Rankenaufgabe zu Tüdelino.
