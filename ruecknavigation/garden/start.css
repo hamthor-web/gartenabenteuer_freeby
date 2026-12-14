@@ -1,0 +1,211 @@
+/* Copyright (c) 2004-2022 SIL International  (http://www.sil.org/)
+with Reserved Font Names "Andika" and "SIL".
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+@font-face{font-family:Andika;src:url("@@font-Regular@@") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Andika;src:url("@@font-Bold@@") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+[hidden]{display:none!important}
+:root{--ink:#203e30;--forest:#315e43;--cream:#fffaf0;--stroke:#c6c8af}
+body{margin:0}
+#welcome{display:grid;place-items:center;min-height:100svh;background:radial-gradient(ellipse at 30% 10%,#fdf8db,#e7ebd8 70%);padding:clamp(10px,3vw,40px);color:var(--ink)}
+.book{overflow:hidden;display:grid;grid-template-columns:55fr 45fr;width:min(1050px,100%);background:var(--cream);border-radius:26px;box-shadow:0 12px 45px #29472520,0 1px 5px #37453029}
+.cover{position:relative;background-position:center;background-size:cover;min-height:clamp(440px,65svh,690px);isolation:isolate}
+.cover h1{position:absolute;top:6%;left:5%;width:90%;text-align:center;font:700 clamp(25px,3.3vw,40px)/1.16 Andika,Arial,sans-serif;color:#273d25;background:#fff9e7fa;border-radius:22px;padding:.55em .3em;box-shadow:0 3px 14px #35291838;outline:2px dashed #ceb17f;outline-offset:-7px}
+#king{position:absolute;bottom:5%;height:43%;left:50%;transform:translateX(-50%);filter:drop-shadow(3px 4px 3px #4c230858)}
+.welcomeText{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(16px,3vw,42px)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#59745b;font-weight:bold}
+.infoBtn{display:grid;place-items:center;font:bold 25px/1 Andika,Arial,sans-serif;min-width:44px;background:var(--cream);color:var(--forest);border-radius:50%;border:2px solid #738e74;padding:0}
+.welcomeText h2,dialog h2{margin:.65em 0;line-height:1.18;font-size:clamp(23px,3vw,32px);overflow-wrap:anywhere}
+#welcome :is(button,input):not(.infoBtn),dialog :is(button,a),#newName input{border-radius:13px;border:1px solid var(--stroke);background:#faf4e5;display:block;text-align:center;width:100%;margin:8px 0;padding:10px;font:inherit;color:var(--ink);box-sizing:border-box;overflow-wrap:anywhere}
+#newName label{display:block;margin-top:12px;font-weight:600}
+#newName #nickname{background:white;text-align:left}
+#welcome .primary:not(.infoBtn),dialog button.primary{background:var(--forest);color:white;font-weight:700}
+#saveHint,.fine,#nameError,dialog p{font-size:16px;line-height:1.4;margin:8px 0}
+#nameError,#storageWarning{color:#873816}
+#storageWarning{padding:10px;margin:0;background:#fff3ce;position:sticky;bottom:0;z-index:25}
+dialog{border:1px solid var(--stroke);border-radius:20px;max-height:88svh;background:var(--cream);width:min(94vw,540px);color:var(--ink);font:inherit;padding:clamp(14px,3vw,28px)}
+dialog::backdrop{background:#10291cd1}
+dialog summary{font-weight:bold;cursor:pointer;padding:10px 0}
+dialog p,dialog h2,dialog label{overflow-wrap:anywhere}
+dialog input{width:100%;font:inherit;padding:10px;border:1px solid var(--stroke);border-radius:9px}
+dialog h2{margin-top:0}
+#panelBody button.cancel{background:#e2efd5}
+#panelBody button.destructive{color:#893e26}
+#names{max-height:200px;overflow:auto}
+main>header>div{align-items:center;flex-wrap:wrap;justify-content:center;max-width:100%}
+main>header{flex-wrap:wrap}
+main>header h1{flex:1;min-width:min(100%,260px)}
+#fieldSettings section{right:auto;left:0;max-width:88vw}
+#actions .doorChoices button{margin:4px auto;line-height:1.16;padding:7px 5px}
+#actions .doorChoices{display:grid;gap:1px}
+#actions .doorChoices+.choice{margin:4px auto;padding:5px}
+#actions .vocab{font-size:1rem;margin:6px auto 0}
+#actions .action{white-space:normal}
+#actions .action:only-child{margin-inline:auto}
+@media(max-width:720px) and (orientation:portrait){
+ .book{display:block;max-width:500px}
+ .cover{height:clamp(220px,37svh,365px);min-height:0}
+ .cover h1{font-size:clamp(18px,5.25vw,27px);top:6%}
+ #king{height:42%;bottom:3%}
+ .welcomeText{padding:12px 18px}
+ .welcomeText h2{margin:6px 0}
+ #welcome{padding:8px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .cover{min-height:300px}
+ .cover h1{font-size:clamp(18px,3.2vw,27px)}
+ .welcomeText{padding:10px 16px}
+ .welcomeText h2{font-size:22px;margin:6px 0}
+ #welcome{padding:6px}
+ .book{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px),(max-height:550px){
+ main>header h1{display:none}
+ main>header>div{margin:auto;gap:4px}
+ main>header button,#fieldSettings summary{font-size:16px;min-width:40px;padding:4px 7px}
+ main>header .infoBtn{font-size:23px}
+ main{padding:5px 7px}
+ main>header{margin-bottom:2px}
+ .game .copy{margin-top:5px;padding:6px}
+ .game .copy :is(.story,.feedback,.bubble){line-height:1.18;margin:4px 0}
+ .game .copy .choice,.game .copy .action{line-height:1.19;margin-top:4px;padding-block:6px}
+ .game .copy .wordgrid.memory button{font-size:min(1.35em,12cqw)}
+ .game .copy .wordgrid.memory button img{max-height:14svh}
+}
+@media(orientation:landscape) and (max-height:650px) and (min-width:636px){
+ main .game,main .game:has(.stable){grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:8px;--auto-field:min(100%,108svh)}
+ main .game .copy{max-height:calc(100svh - 64px);overflow-y:auto;overscroll-behavior:contain}
+ #fieldSettings section{left:0}
+}
+@media(max-width:380px){main>header button,#fieldSettings summary{padding:3px 5px;font-size:15px}}
+@media(max-height:820px),(max-width:760px){
+ .game .copy:has(.doorChoices){padding:4px 6px}
+ .copy:has(.doorChoices) .story{line-height:1.13;margin:2px 0}
+ #actions .doorChoices button,#actions .doorChoices+.choice{padding:4px;font-size:min(var(--fs,1.14rem),6.4vw);line-height:1.12;margin:3px auto 0}
+}
+@media(max-width:380px){.toprow{font-size:16px}.cover h1{font-size:18px}}
+#readBack:disabled,.readNav button:disabled{opacity:.55;cursor:default}
+.readNav{display:flex;gap:12px}
+#panelBody .pastStory,#panelBody .pastBubble{font-size:var(--fs,1.14rem);line-height:1.4;margin:12px 0}
+.pastBubble{background:#fffaf0;border:2px solid #44634d;border-radius:20px;padding:14px;color:#172130;font-weight:600}
+.pastBubble[data-speaker=hero]{background:var(--heroBg)}
+.pastBubble[data-speaker=derwisch]{background:#c2edb4}
+.pastBubble[data-speaker=bat]{background:#ffc1df}
+.pastBubble:is([data-speaker=eyes],[data-speaker=voice]){background:#a9e3ff}
+@media(orientation:portrait){
+ main,main:has(.scene.stable){min-height:100svh;min-height:100dvh;height:auto;padding-block:8px}
+ main>.game,main>.game:has(.stable){margin-block:auto;flex:none;width:100%}
+ main>.game>.copy{width:100%;height:auto;max-height:none;overflow:visible}
+ main>header{flex:none}
+}
+@media(max-width:410px){
+ main>header>div{gap:3px}
+ main>header button,main>header #fieldSettings summary{min-width:36px;font-size:15px;padding-inline:5px}
+ main>header button.infoBtn{font-size:20px;min-width:36px}
+}
+@media(max-width:350px){
+ main>header>div{gap:2px}
+ main>header button,main>header #fieldSettings summary{min-width:32px;font-size:14px;padding-inline:3px}
+}
+.game.measuring .copy{width:100%!important;max-height:none!important;height:auto!important;overflow:visible!important}
+@media(orientation:portrait){
+ main .game[data-measured]{min-height:var(--reading-total);justify-content:flex-start}
+ main .game[data-measured] #scene{margin-top:var(--reading-top)!important}
+}
+
+.game{touch-action:pan-y pinch-zoom}
+.game .drum{touch-action:none}
+button,input,select,textarea,summary{font-family:Andika,Arial,sans-serif}
+.scene button.terrain{position:absolute;background:transparent!important;box-shadow:none!important;border:none;padding:0;min-height:0;min-width:0;z-index:6;cursor:pointer}
+.scene button.terrain:focus-visible{outline:4px dashed white;outline-offset:-5px;background:#ffe27940!important}

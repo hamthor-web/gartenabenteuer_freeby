@@ -14,20 +14,28 @@ def run_install(browser):
         (base/'garden').mkdir()
         (base/'garden/fonts').symlink_to(src/'fonts')
         (base/'prototypen').symlink_to(src.parent/'prototypen')
-        handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=tmp)
+        recovered=[]
+        class Handler(http.server.SimpleHTTPRequestHandler):
+            def do_GET(self):
+                path=self.path.split('?')[0]
+                name=path.split('/')[-1]
+                if path.startswith('/prototypen/') and name in ('spiel-01','voll'):
+                    self.send_response(200)
+                    self.send_header('Content-Length','0')
+                    self.end_headers()
+                    return
+                if path.startswith('/backup/'):
+                    recovered.append(name)
+                    self.path=path.replace('/backup/','/',1)
+                super().do_GET()
+        loader=web/'index.html'
+        loader.write_text(loader.read_text().replace('https://raw.githubusercontent.com/hamthor-web/gartenabenteuer_freeby/cb7c346a76714c87f963ce0cc2b6faf9026b3c44/','/backup/'))
+        handler=functools.partial(Handler,directory=tmp)
         server=http.server.ThreadingHTTPServer(('127.0.0.1',0),handler)
         threading.Thread(target=server.serve_forever,daemon=True).start()
         page=browser.new_page()
         page.on('pageerror',lambda e: print('WEB ERROR',e))
         try:
-            recovered=[]
-            def repair(route):
-                name=route.request.url.split('/')[-1]
-                recovered.append(name)
-                route.fulfill(path=src.parent/'prototypen/2026-12-12-spielende'/name,headers={'Access-Control-Allow-Origin':'*'})
-            page.route('https://raw.githubusercontent.com/**',repair)
-            for name in ['spiel-01','voll']:
-                page.route('**/2026-12-12-spielende/'+name,lambda route:route.fulfill(status=200,body=''))
             page.goto(f'http://127.0.0.1:{server.server_port}/ruecknavigation/')
             b=page.locator('#installGarden')
             b.wait_for(timeout=60000)
