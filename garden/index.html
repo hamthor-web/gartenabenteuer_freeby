@@ -106,7 +106,6 @@ html {scrollbar-gutter:stable}
 .scene.chatting .talk.dialogue-balloon:is([data-speaker=bat],[data-speaker=eyes],[data-speaker=derwisch])::after{content:'';position:absolute;top:auto;bottom:-8px;left:var(--tip)!important;right:auto;width:13px;height:13px;background:inherit;border:0;border-right:2px solid;border-bottom:2px solid;border-color:inherit;transform:translateX(-50%) rotate(45deg)}
 .scene.chatting .talk[data-speaker=bat]{background:#fff3fa;border-color:#87395d}
 .scene.river .talk[data-speaker=hero]{background:#fffdf6}
-.scene.atDoors .talk[data-speaker=hero]::after,.scene.river .talk[data-speaker=hero]::after,.scene.batroom .talk[data-speaker=hero]::after{box-shadow:0 calc(var(--trail)*.33px) 0 0 var(--heroBg),0 calc(var(--trail)*.33px) 0 1px #44634d,0 calc(var(--trail)*.67px) 0 0 var(--heroBg),0 calc(var(--trail)*.67px) 0 1px #44634d,0 calc(var(--trail)*1px) 0 0 var(--heroBg),0 calc(var(--trail)*1px) 0 1px #44634d}
 .river .findItem{position:absolute;background:transparent!important;box-shadow:none!important;border:none;padding:0;min-height:0;min-width:0;touch-action:manipulation}
 .river .findItem:focus-visible{outline:3px dashed ivory}
 html{--heroBg:#fff0a6;--heroInk:#714300}
@@ -214,6 +213,14 @@ main{display:flex;flex-direction:column}
 .seedEyes{position:absolute;left:73%;top:40%;width:11%;height:7%;display:flex;justify-content:space-around}
 .seedEyes:before,.seedEyes:after{content:'';width:36%;border-radius:50%;background:radial-gradient(circle at 30% 31%,white 0 6%,transparent 7%),radial-gradient(ellipse at 38% 50%,#17121e 0 37%,#ffec93 40%)}
 @@start.css@@
+
+.scene.chatting .talk.beside-well[data-speaker=hero]::before{left:12px;top:calc(100% + 1px)}
+.scene.chatting .talk.beside-well[data-speaker=hero]::after{left:0;top:calc(100% + 11px)}
+/* Keep the key and garden visible throughout the first conversation. */
+.scene.with-dialogue>.dialogue-balloon:not(.talk),.scene .dialogue-measures .dialogue-balloon{bottom:calc(100% + 22px)}
+@media(orientation:portrait){
+ main .game[data-measured] #scene.scene{margin-top:max(var(--speech-space,0px),calc(var(--reading-top) + var(--steady-space,0px)))!important}
+}
 </style></head><body>@@start.html@@<main hidden><header><h1>Das kleine Würstchen und der geheimnisvolle Garten</h1><div><button id="readBack" title="Zum vorigen Spielschritt" disabled>Zurück</button><button id="goHome" aria-label="Zur Startseite">Start</button><details id="fieldSettings"><summary>Spielfeld</summary><section><label for="fieldRange">Spielfeldgröße</label><output id="fieldValue" for="fieldRange"></output><input type="range" min="55" max="100" step="1" id="fieldRange"><button id="fieldAuto">Automatisch</button><button id="fieldDone">Fertig</button></section></details><button id="size" aria-label="Schriftgröße ändern">Aa</button><button id="restart">Neu</button><button class="infoBtn" aria-label="Informationen und Kontakt" aria-haspopup="dialog">i</button></div></header><div class="game"><div class="scene" id="scene" aria-label="Gartenlandschaft"><div id="landscape"></div></div><section class="copy"><p class="story" id="story"></p><p class="bubble" id="bubble"></p><p class="feedback" id="feedback" role="status" aria-live="polite"></p><div id="actions"></div></section></div></main><script>
 const A={"wall":"@@00.webp@@","garden":"@@01.webp@@","rot":"@@02.webp@@","gelb":"@@03.webp@@","blau":"@@04.webp@@","closed":"@@05.webp@@","open":"@@06.webp@@","key":"@@07.webp@@","hero":"@@08.webp@@"}; const C=['rot','gelb','blau'];const pos={"rot": {"x": 356, "y": 322, "width": 266, "height": 371, "file": "filztuer-rot.png"}, "gelb": {"x": 716, "y": 322, "width": 269, "height": 371, "file": "filztuer-gelb.png"}, "blau": {"x": 1077, "y": 322, "width": 265, "height": 371, "file": "filztuer-blau.png"}};const $=s=>document.querySelector(s);let phase='intro',selected=-1,chosen='',order=[],font=0;
 let rewindRunning=false;
@@ -421,33 +428,35 @@ function sceneSpace(){
   return Math.max(Math.min(72,innerHeight*.12),Math.min(Math.max(0,ruler.offsetHeight+28-root.clientHeight*.18),Math.max(52,innerHeight*.135)))
 }
 function alignTalk(){
+  root.style.setProperty('--steady-space',Math.ceil(root.clientHeight*.18)+'px');
   if(!root.classList.contains('chatting')){if(!measures)root.style.marginTop=sceneSpace()+'px';return;}
   const w=root.clientWidth;
-  const stable=root.classList.contains('stable');
+  if(!measures)root.style.removeProperty('--speech-space');
   root.style.marginTop=sceneSpace()+'px';
   if(!floating.isConnected)return;
   const who=floating.dataset.speaker;
-  let x=w*.5,top=.32*root.clientHeight;
   const h=root.clientHeight;
   const actor=root.querySelector(who==='derwisch'?'.friend':'.hero-shell');
-  if(who==='bat'){
-    x=w*(root.classList.contains('river')?Number(root.dataset.bx||42)/100:.7);
-    top=h*(root.classList.contains('river')?Number(root.dataset.by||46)/100-.14:.18);
-  }else if(who==='eyes'){x=w*.784;top=.35*h}
-  else if(who!=='voice'&&actor){
-    x=actor.offsetLeft;top=actor.offsetTop;
-    if(who==='hero'&&root.classList.contains('river'))top=Math.min(top,h*(Number(root.dataset.by)>60?.35:.28));
-    if(who==='hero'&&root.classList.contains('batroom'))top=h*.22;
+  let x=w*.5;
+  if(who==='bat')x=w*(root.classList.contains('river')?Number(root.dataset.bx||42)/100:.7);
+  else if(who==='eyes')x=w*.784;
+  else if(who!=='voice'&&actor)x=actor.offsetLeft;
+
+  // A clear strip above the art works for moving and canvas-painted objects too.
+  let top=0,side=false;
+  floating.style.removeProperty('max-width');
+  if(who==='hero'&&actor&&landscape.querySelector('.well-view')&&x>=w*.3){
+    floating.style.maxWidth='56%';
+    side=floating.scrollWidth<=floating.clientWidth+1&&floating.offsetHeight<=h*.57;
+    if(side)top=Math.min(actor.offsetTop,h*.58);
+    else floating.style.removeProperty('max-width');
   }
-  root.classList.toggle('atDoors',['intro','door','opened'].includes(phase));
-  if(root.classList.contains('atDoors'))top=Math.min(h*.25,16); // Keep the balloon above the picture.
-  if(landscape.querySelector('[aria-label="Schmetterling"]'))top=Math.min(top,h*.33);
-  if(landscape.querySelector('.potBloom'))top=Math.min(top,h*.36);
-  if(who==='eyes'&&Number(root.dataset.by)<60)top=h*.27;
-  floating.style.setProperty('--trail',who==='hero'&&actor?Math.max(0,actor.offsetTop-top):0);
-  floating.style.setProperty('--anchor',Math.max(0,h-top)+(who==='hero'?24:13)+'px');
-  root.style.marginTop=Math.max(sceneSpace(),floating.offsetHeight+27-top)+'px';
-  const left=Math.max(w*.03,Math.min(x-floating.offsetWidth*.45,w*.97-floating.offsetWidth));
+  floating.classList.toggle('beside-well',side);
+  floating.style.setProperty('--anchor',h-top+(who==='hero'?22:13)+'px');
+  const space=Math.max(sceneSpace(),floating.offsetHeight+27-top)+'px';
+  root.style.marginTop=space;
+  root.style.setProperty('--speech-space',space);
+  const left=side?w*.41:Math.max(w*.03,Math.min(x-floating.offsetWidth*.45,w*.97-floating.offsetWidth));
   floating.style.setProperty('--left',left+'px');
   floating.style.setProperty('--tip',Math.max(20,Math.min(x-left,floating.offsetWidth-20))+'px');
 }
@@ -459,6 +468,7 @@ function speak(who,text){
     window.scrollBy(0,Math.min(root.getBoundingClientRect().top,floating.getBoundingClientRect().top)-8);
 }
 function setupTalk(){
+  if(!measures)root.style.removeProperty('--speech-space');
   root.classList.toggle('stable',phase==='destination');
   if(phase==='destination')document.querySelector('.copy').scrollTop=0;
   if(phase!=="destination")root.classList.remove("batroom","river");floating.remove();if(!ruler.isConnected)root.append(ruler);
@@ -763,6 +773,7 @@ function reserveDialogueSpace() {
     active.style.setProperty('--pointer',Math.max(14,active.offsetWidth-(x-left)-7)+'px');
   }
   const margin = Math.max(sceneSpace(), Math.ceil(top - highest + 6)) + 'px';
+  root.style.setProperty('--speech-space',margin);
   if (root.style.marginTop !== margin) root.style.marginTop = margin;
 }
 const dialogueLayout = new ResizeObserver(reserveDialogueSpace);
@@ -788,7 +799,7 @@ function prepareDialogueSpace() {
 function releaseDialogueSpace() {
   dialogueLayout.disconnect();
   measures?.remove();
-  measures = null;
+  measures = null;root.style.removeProperty('--speech-space');
   root.style.marginTop = '';
 }
 
@@ -1115,6 +1126,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   const scene=landscape.querySelector('img.layer');
   const meanings=['Mit dem Eimer holst du Wasser aus dem Brunnen.','Wenn du die Kurbel drehst, zieht sie den Eimer nach oben.','Ein Seil ist eine sehr dicke Schnur.','Eine Ranke ist ein Teil einer Pflanze, der sich um etwas windet.'];
   const film=well?yarnCanvas():null;
+  if(well)scene.classList.add('well-view');
   if(well){
     film.style.pointerEvents='none';film.style.zIndex='4';
     scene.addEventListener('load',()=>paint(state.lift||0),{once:true});
@@ -1262,6 +1274,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     });
   }
   function inside(ladder){
+    scene.classList.remove('well-view');
     hero.style.opacity='0';
     film.style.zIndex='7';
     const c=film.getContext('2d');
@@ -1273,7 +1286,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     if(shaft.naturalWidth)renderView();else shaft.onload=renderView;
     if(!motionReduced())film.animate([{transform:ladder?'scale(1.09)':'scale(1.02)'},{transform:'scale(1)'}],{duration:500});
   }
-  function outside(){hero.style.opacity='';film.style.zIndex='4';
+  function outside(){scene.classList.add('well-view');hero.style.opacity='';film.style.zIndex='4';
     hero.getAnimations().forEach(x=>x.cancel());
     Object.assign(hero.style,{visibility:'',left:'16.3%',bottom:'43.6%',height:'29%'});
     paint(1);
@@ -1309,10 +1322,10 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     }
     function back(){button('Zurück zum Brunnenrand',exitCave)}
     const wordHints={
-      "Wasserrad": "Fließendes Wasser dreht das Wasserrad.",
+      "Wasserrad": "Ein Wasserrad dreht sich, wenn Wasser auf seine Schaufeln fließt.",
       "Wasserglas": "Aus einem Wasserglas kannst du Wasser trinken.",
-      "Edelmut": "Du hilfst jemandem, obwohl er dich geärgert hat. Das ist Edelmut.",
-      "Edelmann": "Ein Edelmann war ein Mann aus dem Adel, zum Beispiel ein Graf.",
+      "Edelmut": "Du hilfst einem Kind, obwohl es dich geärgert hat. Das ist Edelmut.",
+      "Edelmann": "Ein Edelmann war ein Mann aus einer adligen Familie, zum Beispiel ein Graf.",
       "Schatzkarte": "Eine Schatzkarte zeigt dir, wo ein Schatz versteckt ist.",
       "Schatzsuche": "Bei einer Schatzsuche suchst du einen versteckten Schatz."
 };
@@ -1328,10 +1341,19 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       for(const part of progress.order)button(part,()=>{
         const joined=first+part.toLowerCase();
         if(part!==last){
-          $('#feedback').textContent=wordHints[joined]+' Passt das zum Rätsel?';
+          const appearing=spirit.hidden;
+          ball.hidden=true;
+          spirit.dataset.leaving='';
+          spirit.hidden=false;
+          lookAtPartner('derwisch');
+          speak('derwisch',wordHints[joined]);
+          $('#bubble').textContent=first+' + '+part+' = '+joined;
+          $('#feedback').textContent='Passt das zum Rätsel?';
+          if(appearing&&!motionReduced())spirit.animate(
+            [{opacity:0,translate:'0 25%'},{opacity:1,translate:'0 0'}],{duration:420});
           return;
         }
-        ball.hidden=true;
+        ball.hidden=spirit.hidden=true;
         say(first+' + '+part+' = '+joined,'Das passt!','');
         const [left,top]=[[59,43],[75,41],[73,76]][progress.n];
         const star=document.createElement('div');
@@ -1520,16 +1542,30 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
               m.beginPath();m.moveTo(x,y);m.quadraticCurveTo(x+2,y-2,x+Math.cos(a)*6,y+Math.sin(a)*6);m.stroke()
             }
           }
+          let reaction=0;
           function frame(now){
             if(!stage.isConnected||!root.classList.contains('river'))return;
             const t=motionReduced()?0:now/1000;
             water.clearRect(0,0,1672,941);water.lineCap='round';
             if(open){
-              const blink=snorting?11:t%3.8>3.64?3:33;
-              for(const x of [1260,1360]){
-                oval(water,x,415,36,blink,'#ffec93');oval(water,x-9,415,17,blink*.88,'#17121e');
-                if(blink>5)oval(water,x-16,404,6,6,'white');
+              const roll=Math.min(1,reaction/.48);
+              const arc=Math.PI*(1-Math.cos(roll*Math.PI));
+              const shake=Math.max(0,(reaction-.48)/.52);
+              const turn=Math.sin(4*Math.PI*shake)*Math.sin(Math.PI*shake)**.5;
+              const blink=snorting?11:reaction?33:t%3.8>3.64?3:33;
+              water.save();
+              water.translate(1310+42*turn,415+4*turn*turn);
+              water.rotate(.105*turn);
+              for(const x of [-50,50]){
+                const px=x-9*Math.cos(arc)+8*Math.sin(arc)-5*turn;
+                const py=-16*Math.sin(arc/2);
+                oval(water,x,0,36,blink,'#ffec93');
+                water.save();water.clip();
+                oval(water,px,py,17,blink*.88,'#17121e');
+                if(blink>5)oval(water,px-7,py-11,6,6,'white');
+                water.restore();
               }
+              water.restore();
             }
             if(open<1){
               const w=540*(1-open);
@@ -1673,7 +1709,16 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             await tween(1500,p=>open=p*p*(3-2*p));if(!live())return;await weiter();
             talk([['hero','Hallo?'],['hero','Bist du vielleicht JEMAND?']],()=>{
               line('eyes','Nicht dein Ernst!');
-              function reply(){talk([['hero','Warum eigentlich nicht?'],['hero','Am Eingang hat man mir mit JEMAND geantwortet …']],askLight)}
+              function reply(){talk([['hero','Warum eigentlich nicht?'],['hero','Am Eingang hat JEMAND mir geantwortet.']],reactToEcho)}
+              async function reactToEcho(){
+                if(!live())return;
+                if(!motionReduced()){
+                  say('','');
+                  await tween(1750,p=>reaction=p);
+                  reaction=0;
+                }
+                if(live())askLight();
+              }
               if(rewindRunning)return reply();
               snorting=true;
               let finished=false;
