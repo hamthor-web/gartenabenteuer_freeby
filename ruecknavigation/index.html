@@ -4,7 +4,7 @@
 (async()=>{
  const status=document.getElementById('status'),progress=document.getElementById('progress'),retry=document.getElementById('retry');
  retry.onclick=()=>location.reload();
- const support={"ruecknavigation/garden/index.html": "acb97563b3a6bac97a910ce93e2e8c5e1a8ed31a0d2b0598070bc3a1c613584a", "ruecknavigation/garden/start.js": "5ac25931a44be54939cfc2eac10377a09cb83a8176f21229f687618f9c8f6058", "ruecknavigation/garden/start.css": "dca06c791243e10b1a5a57a8fd9be459e67a93ed04b0458ee12da91eb0af2f0a", "ruecknavigation/garden/start.html": "b7bf36daa0cf0e2a1d1682654b5ed106ee8460100edf7abe1cf4b640fbccd13d", "garden/fonts/Andika-Regular.ttf": "202b96b1f174a4a43baefe885b40dacacb81786755efd08ed4b7704e79c45515", "garden/fonts/Andika-Bold.ttf": "4361126189a2d0e0da66999352db58aaf1b4ca940faf8a8239d725f8303d890d"};
+ const support={"ruecknavigation/garden/index.html": "b230a21f1f27ee7e6151afcab1d4ddc2b3638c12bbe13211bc6b6ed140b89c16", "ruecknavigation/garden/start.js": "a94a0cc0133773e0ea9327dde86c00f6263dda212eb71139100ededae3bf255b", "ruecknavigation/garden/start.css": "dca06c791243e10b1a5a57a8fd9be459e67a93ed04b0458ee12da91eb0af2f0a", "ruecknavigation/garden/start.html": "b7bf36daa0cf0e2a1d1682654b5ed106ee8460100edf7abe1cf4b640fbccd13d", "garden/fonts/Andika-Regular.ttf": "202b96b1f174a4a43baefe885b40dacacb81786755efd08ed4b7704e79c45515", "garden/fonts/Andika-Bold.ttf": "4361126189a2d0e0da66999352db58aaf1b4ca940faf8a8239d725f8303d890d"};
  async function load(path){
    const file=path.startsWith('../')?path.slice(3):'ruecknavigation/'+path;
    if(!support[file])return fetch(path);
@@ -12,7 +12,7 @@
      const r=await fetch(path+"?v="+support[file].slice(0,12));
      if(r.ok){const b=await r.arrayBuffer();if(b.byteLength)return new Response(b)}
    }catch{}
-   const backup='https://raw.githubusercontent.com/hamthor-web/gartenabenteuer_freeby/dda96d22c4ed9661de4926e57fbedeaf4b9342d9/';
+   const backup='https://raw.githubusercontent.com/hamthor-web/gartenabenteuer_freeby/9211c094923f64e9c3e2dc9d14a861e9deb26e62/';
    const r=await fetch(backup+file,{credentials:'omit',referrerPolicy:'no-referrer'});
    const b=await r.arrayBuffer();
    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
