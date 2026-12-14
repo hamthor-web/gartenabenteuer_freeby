@@ -20,9 +20,19 @@ def run_install(browser):
         page=browser.new_page()
         page.on('pageerror',lambda e: print('WEB ERROR',e))
         try:
+            recovered=[]
+            def repair(route):
+                name=route.request.url.split('/')[-1]
+                recovered.append(name)
+                route.fulfill(path=src.parent/'prototypen/2026-12-12-spielende'/name,headers={'Access-Control-Allow-Origin':'*'})
+            page.route('https://raw.githubusercontent.com/**',repair)
+            for name in ['spiel-01','voll']:
+                page.route('**/2026-12-12-spielende/'+name,lambda route:route.fulfill(status=200,body=''))
             page.goto(f'http://127.0.0.1:{server.server_port}/ruecknavigation/')
             b=page.locator('#installGarden')
             b.wait_for(timeout=60000)
+            assert sorted(recovered)==['spiel-01','voll'],recovered
+            print('PASS Wiederherstellung zweier leerer Medienteile',flush=True)
             page.evaluate('navigator.serviceWorker.ready.then(r=>r.scope)')
             session=page.context.new_cdp_session(page)
             assert not session.send('Page.getAppManifest')['errors']
