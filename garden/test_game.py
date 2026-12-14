@@ -245,6 +245,7 @@ def run(browser,route,bonus=False,return_test=False):
     });watch.observe(landscape,{childList:true})
   }""")
   advance('Wort prüfen')
+  assert t.get_by_label('Schreibe das Wort richtig').input_value()=='Wollke'
   t.get_by_label('Schreibe das Wort richtig').fill('Wolke')
   hit('Wort prüfen')
   advance('Weil er Angst vor der Fledermaus hatte.')

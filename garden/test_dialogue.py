@@ -19,7 +19,7 @@ def run(browser,route):
     const f=root.querySelector('.friend:not([hidden]),#derwisch-figure');
     const hero=root.querySelector('.hero-shell');
     const c=hero?.querySelector('canvas');
-    const boxes=[hero,f,root.querySelector('[aria-label="Schmetterling"]'),root.querySelector('.seedEyes'),root.querySelector('[aria-label="Tüdelino"]')].filter(el=>el&&el.offsetWidth)
+    const boxes=[hero,f,root.querySelector('[aria-label="Schmetterling"]'),root.querySelector('.seedEyes'),root.querySelector('[aria-label="Wollke"]')].filter(el=>el&&el.offsetWidth)
     for(const [i,el] of boxes.entries())for(const other of boxes.slice(i+1)){
       const a=el.getBoundingClientRect(),b=other.getBoundingClientRect();
       const dx=Math.min(a.right,b.right)-Math.max(a.left,b.left),dy=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
