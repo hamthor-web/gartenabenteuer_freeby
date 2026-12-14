@@ -1529,16 +1529,30 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
               m.beginPath();m.moveTo(x,y);m.quadraticCurveTo(x+2,y-2,x+Math.cos(a)*6,y+Math.sin(a)*6);m.stroke()
             }
           }
+          let reaction=0;
           function frame(now){
             if(!stage.isConnected||!root.classList.contains('river'))return;
             const t=motionReduced()?0:now/1000;
             water.clearRect(0,0,1672,941);water.lineCap='round';
             if(open){
-              const blink=snorting?11:t%3.8>3.64?3:33;
-              for(const x of [1260,1360]){
-                oval(water,x,415,36,blink,'#ffec93');oval(water,x-9,415,17,blink*.88,'#17121e');
-                if(blink>5)oval(water,x-16,404,6,6,'white');
+              const roll=Math.min(1,reaction/.48);
+              const arc=Math.PI*(1-Math.cos(roll*Math.PI));
+              const shake=Math.max(0,(reaction-.48)/.52);
+              const turn=Math.sin(4*Math.PI*shake)*Math.sin(Math.PI*shake)**.5;
+              const blink=snorting?11:reaction?33:t%3.8>3.64?3:33;
+              water.save();
+              water.translate(1310+42*turn,415+4*turn*turn);
+              water.rotate(.105*turn);
+              for(const x of [-50,50]){
+                const px=x-9*Math.cos(arc)+8*Math.sin(arc)-5*turn;
+                const py=-16*Math.sin(arc/2);
+                oval(water,x,0,36,blink,'#ffec93');
+                water.save();water.clip();
+                oval(water,px,py,17,blink*.88,'#17121e');
+                if(blink>5)oval(water,px-7,py-11,6,6,'white');
+                water.restore();
               }
+              water.restore();
             }
             if(open<1){
               const w=540*(1-open);
@@ -1682,7 +1696,16 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             await tween(1500,p=>open=p*p*(3-2*p));if(!live())return;await weiter();
             talk([['hero','Hallo?'],['hero','Bist du vielleicht JEMAND?']],()=>{
               line('eyes','Nicht dein Ernst!');
-              function reply(){talk([['hero','Warum eigentlich nicht?'],['hero','Am Eingang hat JEMAND mir geantwortet.']],askLight)}
+              function reply(){talk([['hero','Warum eigentlich nicht?'],['hero','Am Eingang hat JEMAND mir geantwortet.']],reactToEcho)}
+              async function reactToEcho(){
+                if(!live())return;
+                if(!motionReduced()){
+                  say('','');
+                  await tween(1750,p=>reaction=p);
+                  reaction=0;
+                }
+                if(live())askLight();
+              }
               if(rewindRunning)return reply();
               snorting=true;
               let finished=false;
