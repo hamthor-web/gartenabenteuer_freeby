@@ -9,7 +9,33 @@
  const archive='prototypen/2026-12-12-spielende/';
  const names=[...Array.from({length:9},(_,i)=>'spiel-0'+i),'voll'];
  let count=0;
- const parts=await Promise.all(names.map(async name=>{const b=await (await load(archive+name)).arrayBuffer();progress.value=++count;status.textContent='Spielmedien werden geladen ('+count+' von 10) …';return b}));
+ const hashes={"spiel-00": "920251922379ce68f3a58505073043c3bedfc380db23a2a3a223f3b0b7134444", "spiel-01": "7f6a247ac905412bef00b668393e797988f2d5a30ed26e990caf1d5f743d97f8", "spiel-02": "a928216245261530482f82c7d7cbba190c7f799d40bf918371f03ca68f0b2d16", "spiel-03": "c2ef4aa14c744a85b502646eaf75c70be6dda3c6738e9614145000f6afa9cc6c", "spiel-04": "947638d61bcb49bb5cc2d58a72a787e2c43cf2d46b307ff635d5bd805ccad11b", "spiel-05": "29c4cb23530801ca3e1f50afef1c6d6c74aaeacfeb433362783ab5fa3e3b75ab", "spiel-06": "de77186e34cbdb92fe41794934144a119ca712829c87dcad1533d1badabd8e46", "spiel-07": "cb71748e6b2be81038a2bddeda047c4afd540c6b2f57700c87a1c9af8cab1c2a", "spiel-08": "484f532050056eef07b6950cd67bcc0552afa8500ca998851fa581b147acba91", "voll": "43b8a85ab699394e55551a694ba62790faf1102d9ecbe6d7d19441e91772242f"};
+ const backup='https://raw.githubusercontent.com/hamthor-web/gartenabenteuer_freeby/cb7c346a76714c87f963ce0cc2b6faf9026b3c44/prototypen/2026-12-12-spielende/';
+ async function valid(response,name){
+   if(!response.ok)throw Error(name);
+   const bytes=await response.arrayBuffer();
+   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+   if(hash!==hashes[name])throw Error(name);
+   return bytes;
+ }
+ const parts=await Promise.all(names.map(async name=>{
+   const url=archive+name;
+   let bytes;
+   try{bytes=await valid(await load(url),name)}
+   catch{
+     const key=new URL(url,location.href).href+'?verified='+hashes[name];
+     let cache;
+     try{cache=await caches.open('garten-medien-geprueft-v1');const saved=await cache.match(key);if(saved)bytes=await valid(saved,name)}catch{}
+     if(!bytes){
+       for(const path of [backup+name,url+'?retry='+Date.now()]){
+         try{bytes=await valid(await fetch(path,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'}),name);break}catch{}
+       }
+       if(!bytes)throw Error('Der Medienteil '+name+' fehlt. Bitte prüfe die Internetverbindung und versuche es erneut.');
+       if(cache)try{await cache.put(key,new Response(bytes))}catch{}
+     }
+   }
+   progress.value=++count;status.textContent='Spielmedien werden geladen ('+count+' von 10) …';return bytes
+ }));
  const original=await new Blob(parts).arrayBuffer();
  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',original)),b=>b.toString(16).padStart(2,'0')).join('');
  if(digest!=='e275b4a1f77005c6903801235aa389ff7d897980c98501fcab9883daff1b9588')throw Error('Prüfsumme der Spielmedien stimmt nicht.');
