@@ -1,7 +1,9 @@
 # Das kleine Würstchen und der geheimnisvolle Garten
 
 Interaktives Leseabenteuer für Grundschulkinder. Verschiedene Wege führen zu einem gemeinsamen Ende. Eine kostenpflichtige Veröffentlichung ist geplant. Preis und Vertriebsform sind offen.
-Stand 13.12.2026.
+Stand 14.12.2026.
+
+**[Gartenabenteuer spielen und installieren](https://hamthor-web.github.io/gartenabenteuer_freeby/)**
 
 Dieses Repository ist die zentrale, verbindliche Ablage für alles, was dieses Spiel betrifft: Entscheidungen, Entwürfe, Texte, Medien, Prototypen, später Code, Tests und Veröffentlichungsstände.
 
@@ -16,6 +18,10 @@ Dieses Repository ist die zentrale, verbindliche Ablage für alles, was dieses S
 **Verbindliche Bildsprache:** Handelnde Figuren und besondere bewegliche/magische Objekte in Häkeloptik; Landschaft und Umgebung in Filzoptik, keine Mischtechnik innerhalb einzelner Elemente.
 
 ## Status
+
+Die vollständige Web-App ist veröffentlicht. [Spielakte zur Hauptfassung](garden/Spielakte_Hauptfassung_2026-12-14.md).
+
+## Früherer Android-Stand
 
 [Android-Teststand vom 13.12.2026](garden/README.md) mit Startseite, getrennten Profilen, Info-Bereich, überarbeiteten Spielwegen, Abschlussfrage, Quelltext und Build-Anleitung. Noch keine Geräte- oder Kinderabnahme.
 
