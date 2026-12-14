@@ -12,6 +12,8 @@ def run_install(browser):
         page.on('pageerror',lambda e: print('WEB ERROR',e))
         try:
             page.goto(f'http://127.0.0.1:{server.server_port}/')
+            page.wait_for_function('proFilm.currentTime>.25')
+            page.get_by_role('button',name='Intro überspringen').click()
             b=page.locator('#installGarden')
             b.wait_for(timeout=60000)
             assert not page.locator("progress").count()
@@ -34,14 +36,11 @@ def run_install(browser):
             def hit(name):
                 page.get_by_role('button',name=name,exact=True).click()
             hit('Ohne Namen spielen')
-            hit('Spiel beginnen')
-            page.wait_for_function('proFilm.currentTime>.25')
             page.context.set_offline(True)
             page.reload()
-            hit('Spiel beginnen')
-            page.wait_for_function('proFilm.currentTime>.25')
             page.context.set_offline(False)
             hit('Intro überspringen')
+            hit('Spiel beginnen')
             page.locator('.chest').first.click()
             page.evaluate('document.fonts.ready')
             for w,h in [(393,780),(780,393),(360,800),(800,360),(768,1024),(1024,768)]:

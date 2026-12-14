@@ -81,4 +81,4 @@ Die [Spielakte Fluss](Spielakte_Fluss.md) ersetzt den früheren Ablauf über den
 
 ## Web-App mit Bücherwand (14.12.2026)
 
-Mit `python garden/build.py` entsteht die fertige App unter `garden/out/web/`. Deren Inhalt einschließlich medien/ im Stamm von gh-pages veröffentlichen. Der Ordner garden/web enthält nur die Vorlagen. Der alte Dateilader entfällt. Beim ersten Online-Aufruf speichert der Service Worker die Medien im Hintergrund. Nach vollständiger Speicherung funktioniert der Start offline. Das Intro erscheint beim Spielbeginn, Fortsetzen führt direkt zum Spielstand.
+Mit `python garden/build.py` entsteht die fertige App unter `garden/out/web/`. Deren Inhalt einschließlich medien/ im Stamm von gh-pages veröffentlichen. Der Ordner garden/web enthält nur die Vorlagen. Der alte Dateilader entfällt. Beim ersten Online-Aufruf speichert der Service Worker die Medien im Hintergrund. Nach vollständiger Speicherung funktioniert der Start offline. Die App startet mit dem Bücherwandfilm vor der Profilwahl. Nach dem Intro oder Überspringen folgt die Startseite. Spiel beginnen und Spiel fortsetzen führen ohne zweiten Film ins Spiel.
