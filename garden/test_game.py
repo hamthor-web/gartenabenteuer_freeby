@@ -32,7 +32,7 @@ def run(browser,route):
   t.locator('.chest').first.click();hit('Weiter');hit('Weiter')
   color=t.evaluate('chosen')
   t.locator('[data-door="'+color+'"]').click()
-  advance('Sprich mit Flitzi')
+  advance('Sprich mit dem Häkelgeist')
   if route:meadow()
   advance('Zum Brunnen')
   advance('die');hit('das');advance('der');hit('die');hit('das');advance('die')
@@ -48,9 +48,9 @@ def run(browser,route):
   advance('Lauschen');advance('Hohler Baumstamm');hit('Trommelschlägel')
   for l in ['Kurz']*3+['Lang']*2:hit(l)
   advance('Kannst du mich hinüberfliegen?');advance('Wo bekomme ich Licht her?')
-  if route:advance('Flitzi fragen')
+  if route:advance('Den Häkelgeist fragen')
   else:
-   advance('Flitzi rufen');advance('Den Leuchtsamen aus dem Garten holen');advance('Zurück in den Garten');meadow()
+   advance('Den Häkelgeist rufen');advance('Den Leuchtsamen aus dem Garten holen');advance('Zurück in den Garten');meadow()
   advance('Wasser');advance('Licht');advance('Erde')
   if route:
    advance('Oben auf dem Hügel.');advance('locker');hit('weit');hit('unten');hit('lang');advance('In die Erde mitten in der Sonne.')

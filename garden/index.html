@@ -527,12 +527,12 @@ function revealDerwisch(video) {
   const figure = new Image();
   figure.className = 'derwisch-layer';
   figure.id = 'derwisch-figure';
-  figure.alt = 'Flitzi';
+  figure.alt = 'Häkelgeist';
   figure.src = derwischConversationPoses[1].src;
   video.cleanup?.();
   (video.closest(".derwisch-layer")||video).replaceWith(figure);
   phase = 'derwisch-arrived';
-  say('','','','Sprich mit Flitzi');
+  say('','','','Sprich mit dem Häkelgeist');
   const replay = document.createElement('button');
   replay.type = 'button';
   replay.className = 'action';
@@ -676,7 +676,7 @@ async function turnDerwisch() {
 const conversation = [
   {speaker:'hero', text:'Ja, wer bist du denn?'},
   {speaker:'derwisch', text:'Hallo!'},
-  {speaker:'derwisch', text:'Ich bin Flitzi, der Geist aus der Häkelnadel.'},
+  {speaker:'derwisch', text:'Ich bin der Häkelgeist.'},
   {speaker:'derwisch', text:'Andere Geister kommen aus einer Flasche.'},
   {speaker:'derwisch', text:'Ich komme aus einer Häkelnadel.'},
   {speaker:'derwisch', text:'Und wie du siehst, bin ich aus Wolle gemacht!'},
@@ -967,7 +967,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   const actions=$('#actions');
   const ball=document.createElement('button');
   ball.className='thread';
-  ball.setAttribute('aria-label','Buntes Wollknäuel – Flitzi fragen');
+  ball.setAttribute('aria-label','Buntes Wollknäuel – Den Häkelgeist fragen');
   ball.style.left=well?'14%':'72%';
   ball.style.top=well?'54%':'79%';
   const wool=document.createElement('canvas');
@@ -977,7 +977,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   const spirit=new Image();
   spirit.src=derwischConversationPoses[1].src;
   spirit.className='derwisch-layer friend';
-  spirit.alt='Flitzi';
+  spirit.alt='Häkelgeist';
   spirit.hidden=true;
   landscape.append(ball,spirit);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1222,7 +1222,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         progress.n++;progress.order=null;
         button(progress.n===3?'Truhe öffnen':'Nächstes Rätsel',()=>{star.remove();if(progress.n===3)openBox();else clue()},'action');
       },'choice',grid);
-      button('Flitzi fragen',help,'action');back();
+      button('Den Häkelgeist fragen',help,'action');back();
     }
     function help(){
       ball.hidden=true;spirit.dataset.leaving='';spirit.hidden=false;
@@ -1598,7 +1598,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
           function endRiver(){
             if(visits.get(destinations.wiese)?.hasSeed){
               seedQuest=true;
-              talk([['hero','Moment mal!'],['hero','Den Leuchtsamen habe ich doch schon auf der Blumenwiese gefunden!'],['eyes','Hast du ihn dabei?'],['hero','Na klar!']],()=>{line('hero','Wo pflanze ich ihn am besten ein?');button('Flitzi fragen',()=>adventure(),'action')});return
+              talk([['hero','Moment mal!'],['hero','Den Leuchtsamen habe ich doch schon auf der Blumenwiese gefunden!'],['eyes','Hast du ihn dabei?'],['hero','Na klar!']],()=>{line('hero','Wo pflanze ich ihn am besten ein?');button('Den Häkelgeist fragen',()=>adventure(),'action')});return
             }
             walker.face(person,-1);
             ball.hidden=false;ball.disabled=false;ball.style.left='16%';ball.style.top='80%';
@@ -1606,7 +1606,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             function choices(){
               line('hero','Was könnte hilfreich sein?');
               const ideas=[
-                ['Flitzi fragen, ob er ein Feuerzeug hat',[['hero','Flitzi, hast du ein Feuerzeug?'],['derwisch','Nein!'],['derwisch','Ich bin doch aus Wolle, soll ich mich verbrennen?']]],
+                ['Den Häkelgeist fragen, ob er ein Feuerzeug hat',[['hero','Häkelgeist, hast du ein Feuerzeug?'],['derwisch','Nein!'],['derwisch','Ich bin doch aus Wolle, soll ich mich verbrennen?']]],
                 ['Den Leuchtsamen aus dem Garten holen',[['hero','Ich hole den Leuchtsamen aus dem Garten!'],['derwisch','Genau!'],['derwisch','Daraus wächst eine Leuchtblume.'],['eyes','Dann kann ich endlich wieder suchen!']]],
                 ['Ein Feuer anzünden',[['hero','Ich könnte ein Feuer anzünden.'],['derwisch','Mit dem Holz da drüben?'],['derwisch','Das ist viel zu nass!']]]
               ];
@@ -1643,8 +1643,8 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
               talk([['derwisch','Du hast doch bestimmt wieder eine Frage.'],['hero','Geht das auch ohne Leuchtsamen?'],['derwisch','Was fällt dir denn ein?']],choices)
             }
             ball.onclick=summon;
-            line('hero','Ob Flitzi noch eine andere Möglichkeit weiß?');
-            button('Flitzi rufen',summon,'action')
+            line('hero','Ob der Häkelgeist noch eine andere Möglichkeit weiß?');
+            button('Den Häkelgeist rufen',summon,'action')
           }
           if(progress.river){
             open=1;log=false;const over=progress.river==='across';
@@ -1664,7 +1664,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         function task(note='Tippe auf den passenden Stein.'){
           lock();draw();say('',steps[n][1],note,'','bat');
           targets.forEach((b,i)=>b.hidden=loose(i));ball.hidden=false;ball.disabled=false;
-          button('Flitzi fragen',hint,'action');button('Zurück zum Brunnenrand',leaveBat);
+          button('Den Häkelgeist fragen',hint,'action');button('Zurück zum Brunnenrand',leaveBat);
         }
         function hint(){
           lock();spirit.hidden=false;
@@ -1817,7 +1817,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         if(state.open.length===2)button('Karten umdrehen',()=>{state.open=[];board()});
       }
     }
-    button('Flitzi fragen',ask,'action');
+    button('Den Häkelgeist fragen',ask,'action');
     button('Zur Weggabelung',showFork,'choice');
   }
   function question(q,answer){
@@ -1861,7 +1861,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       ['Schau dir das Wort in den Anführungszeichen an.','Sag das Wort einmal laut.','Probiere der, die und das vor dem Wort aus.']:
       ['Merke dir, wo das Bild liegt.', 'Suche die Karte mit dem passenden Wort.', 'Drehe zwei verschiedene Karten um und vergleiche sie.'];
     const questions=[
-      [['Wer bist du noch mal?','Ich bin Flitzi, der Geist aus der Häkelnadel!'],['Was soll ich hier machen?',well&&done()?'Hör mal, da ruft jemand um Hilfe!':done()?'Hier hast du schon alles geschafft!':well?'Setze der, die oder das vor das Wort.':'Decke ein Wort und das passende Bild auf.'],['Kannst du mir einen Tipp geben?',tips[0],0]],
+      [['Wer bist du noch mal?','Ich bin der Häkelgeist!'],['Was soll ich hier machen?',well&&done()?'Hör mal, da ruft jemand um Hilfe!':done()?'Hier hast du schon alles geschafft!':well?'Setze der, die oder das vor das Wort.':'Decke ein Wort und das passende Bild auf.'],['Kannst du mir einen Tipp geben?',tips[0],0]],
       well?[['Kannst du schwimmen?','Ich kann hervorragend untergehen!'],['Kann ich dich nicht in die Hosentasche stecken?',['In welche denn?','Ach so …','Genau.']]]:
       [['Was kitzelt dich da?','Ein Schmetterling ist auf meiner Nase gelandet!'],['Schläfst du auch als Wollknäuel?','Klar, so habe ich meine Decke immer dabei!']]
     ];
@@ -1883,7 +1883,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     }
     for(const entry of (well&&!done()&&page===0?questions[page].slice(1):questions[page]))button(entry[0],()=>question(entry[0],()=>respond(...entry)),'choice question');
     if(well&&!done()&&page===0)button('Was bedeutet „'+words[state.step][1]+'“?',()=>question('Was bedeutet „'+words[state.step][1]+'“?',()=>respond('',meanings[state.step])),'choice question');
-    button(page?'Zurück zu den Fragen':'Mehr über Flitzi',()=>menu(1-page));
+    button(page?'Zurück zu den Fragen':'Mehr über den Häkelgeist',()=>menu(1-page));
     button('Danke, ich versuche es noch mal.',leave);
     actions.firstChild.focus({preventScroll:true});
   }
@@ -1961,7 +1961,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         button('Weiter',search,'action');return
       }
       if(state.open.length===2)button('Karten umdrehen',()=>{state.open=[];playCards()},'action');
-      else button('Flitzi fragen',hint);
+      else button('Den Häkelgeist fragen',hint);
       button('Zur Weggabelung',showFork)
     }
     function hint(){
@@ -1988,7 +1988,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     function chooseLeaf(note=''){
       hideFriend();leaves.forEach(b=>b.disabled=false);
       say('Welches Blatt liegt zwischen dem Stein und den gelben Blumen?','',note);
-      button('Flitzi fragen',()=>{
+      button('Den Häkelgeist fragen',()=>{
         leaves.forEach(b=>b.disabled=true);spirit.hidden=false;
         next('Fang beim Stein an und schau nach rechts bis zu den gelben Blumen.',()=>chooseLeaf(),'derwisch')
       });
@@ -2095,7 +2095,7 @@ function adventure(early=false,resume={}){
   if(sheet.naturalWidth)draw();else sheet.addEventListener('load',draw,{once:true});return c
  }
  function spirit(x=70){
-  const f=new Image();f.src=derwischConversationPoses[1].src;f.className='friend derwisch-layer';f.alt='Flitzi';
+  const f=new Image();f.src=derwischConversationPoses[1].src;f.className='friend derwisch-layer';f.alt='Häkelgeist';
   return add(f,'left:'+x+'%;height:49%;bottom:19%;z-index:6')
  }
  function btn(label,fn,cl='choice question'){
@@ -2135,7 +2135,7 @@ say(type==='n'?txt:'',type==='n'?'':txt,'','',type==='n'?null:type);
  function mark(step,extra=0){checkpoint={step,early,pot,extra};saveGame()}
  function help(hint,x=85,y=74){
    const b=add(document.createElement('button'),'left:'+x+'%;top:'+y+'%;z-index:15');
-   b.className='thread';b.setAttribute('aria-label','Flitzi fragen');
+   b.className='thread';b.setAttribute('aria-label','Den Häkelgeist fragen');
    const c=document.createElement('canvas');c.width=c.height=216;windBall(c.getContext('2d'),108,108,100,.3);b.append(c);
    b.onclick=()=>{
     b.hidden=true;const f=spirit(parseFloat(actor.style.left)>70?53:76);f.style.zIndex=16;
@@ -2199,7 +2199,7 @@ say(type==='n'?txt:'',type==='n'?'':txt,'','',type==='n'?null:type);
   btn('Im Garten.',toolshed);btn('Oben auf dem Hügel.',()=>{
     landscape.querySelector('.thread')?.remove();
     if(freed)return lines([['n','Der Weg zum Hügel führt durch den Rankengarten.']],garden);
-    lines([['n','Der Weg zum Hügel führt durch den Rankengarten.'],['n','Das kleine Würstchen ruft Flitzi.']],()=>{
+    lines([['n','Der Weg zum Hügel führt durch den Rankengarten.'],['n','Das kleine Würstchen ruft den Häkelgeist.']],()=>{
       spirit(70);lines([['derwisch','Ich fliege schon mal voraus!']],garden)
     })
   })
@@ -2210,7 +2210,7 @@ say(type==='n'?txt:'',type==='n'?'':txt,'','',type==='n'?null:type);
   const vines=[[53,55,22,-12],[68,56,22,12],[55,64,26,-9],[65,68,24,10]].map(([x,y,w,r],i)=>{
     const v=piece(cast,0,x,y,w,7+i);v.style.rotate=r+'deg';if(i%2)v.style.scale='-1 1';return v
   });
-  const script=[['n','Zwischen den Ranken zappelt etwas Buntes.'],['hero','Flitzi?'],['derwisch','Ja.'],['hero','Was machst du denn da?'],['derwisch','Ich hänge hier so rum.'],['hero','Das sehe ich.'],['derwisch','Könntest du mich vielleicht befreien?'],['derwisch','Je mehr ich ziehe, desto fester sitzen die Dinger!'],['hero','Dann versuch doch mal das Gegenteil!']];
+  const script=[['n','Zwischen den Ranken zappelt etwas Buntes.'],['hero','Häkelgeist?'],['derwisch','Ja.'],['hero','Was machst du denn da?'],['derwisch','Ich hänge hier so rum.'],['hero','Das sehe ich.'],['derwisch','Könntest du mich vielleicht befreien?'],['derwisch','Je mehr ich ziehe, desto fester sitzen die Dinger!'],['hero','Dann versuch doch mal das Gegenteil!']];
   script.splice(6,0,['derwisch','Ich wollte eine Abkürzung nehmen.'],['hero','Das hat ja prima geklappt!']);
   if(!slow)f.animate([{rotate:'-5deg'},{rotate:'5deg'},{rotate:'-5deg'}],{iterations:3,duration:770});
   const rounds=[['fest',['laut','locker','lang'],1],['eng',['weit','weich','warm'],0],['oben',['vorn','hinten','unten'],2],['kurz',['lang','leicht','lose'],0]];
