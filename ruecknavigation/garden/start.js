@@ -187,7 +187,7 @@ function showRewindOverlay(message){
 // Preserve the boundary between two sessions, including legacy saves without a journal.
 function previousStep(){
  if(!rewindJournal.length)return priorRewind;
- return {player,base:rewindBase,seed:rewindSeed,resume:rewindResume,prior:priorRewind,
+ return {directTasks:true,player,base:rewindBase,seed:rewindSeed,resume:rewindResume,prior:priorRewind,
    target:rewindJournal.at(-1),entries:rewindJournal.slice(0,-1)}
 }
 function readPrevious(){
@@ -220,13 +220,40 @@ function readPrevious(){
  replayRewind(request,true)
 }
 const rewindDelay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-async function waitForRewindPage(entry){
+// Older journals recorded a separate Weiter before the task. Skip only
+// those prompts, and only after their corresponding task has appeared.
+function oldPrompt(entry,current){
+ const [step,story,,thought]=JSON.parse(entry.key);
+ const [now,text,,bubble]=JSON.parse(current.key);
+ if(entry.label.split('|')[2]!=='Weiter'||!current.buttons.length)return false;
+ if(step==='key')return now==='door';
+ if(step!==now)return false;
+ if(['intro','door','fork'].includes(step))return true;
+ if(thought==='Da hängen ja Zettel an den Türen!')return !!document.querySelector('.doorChoices');
+ if(story==='Unter einem der drei Blätter glitzert etwas.')return text.startsWith(story);
+ if(story.startsWith('Der Schmetterling hebt das Blatt')||thought==='Da glitzert doch etwas!')return !!document.querySelector('.collectSeed');
+ return !!story && story===text && thought===bubble && !current.buttons.some(b=>b.textContent==='Weiter')
+}
+async function waitForRewindPage(entry,legacy=false){
  // Older saves can still contain the former names in dialogue and button labels.
  const rename=text=>text.replace(/Tüdelino|Flämmchen/g,'Wollke').replace(/Flitzi/g,'Häkelgeist');
  const key=rename(entry.key),label=rename(entry.label);
  const end=performance.now()+8000;
  while(performance.now()<end){
   const current=rewindSnapshot();
+  if(legacy){
+   if(oldPrompt(entry,current))return null;
+   const [step,,,,,labels]=JSON.parse(key);
+   const normalize=v=>v.replace('next||Weiter|','next||Durch die Tür gehen|');
+   const changed=['intro','door','opened','fork'].includes(step) ||
+     (step==='destination' && (labels.some(v=>!v.includes('||Weiter|'))||document.querySelector('.collectSeed')));
+   if(changed && step===phase && labels.length===current.buttons.length &&
+      labels.every((v,i)=>normalize(v)===rewindLabel(current.buttons[i]))){
+     entry.key=current.key;
+     entry.label=rewindLabel(current.buttons[entry.index]);
+     return current.buttons[entry.index];
+   }
+  }
   const button=current.buttons[entry.index];
   if(button && current.key===key && rewindLabel(button)===label){
    const field=$('#actions input[type=text]');
@@ -244,12 +271,15 @@ async function replayRewind(packet,inPlace=false){
   if(packet.player!==player)throw Error('Das Spielprofil hat sich geändert.');
   if(!Array.isArray(packet.entries)||!packet.target)throw Error('Ungültiger Rücksprung.');
   launch(packet.resume,packet);
+  const restored=[];
   for(const entry of packet.entries){
-   const button=await waitForRewindPage(entry);
+   const button=await waitForRewindPage(entry,!packet.directTasks);
+   if(!button)continue;
+   restored.push(entry);
    button.click();await Promise.resolve()
   }
-  await waitForRewindPage(packet.target);
-  rewindJournal=packet.entries;
+  await waitForRewindPage(packet.target,!packet.directTasks);
+  rewindJournal=restored;
   rewindRunning=false;rewindOverlay?.remove();rewindOverlay=null;
   if(echoPage)playCaveEcho();
   updateRewindButton();if(checkpoint)saveGame();else writeLocal(saveKey,null);showScale();reserveGame();alignTalk()
