@@ -37,3 +37,9 @@ Heike möchte nach dem ersten Höhlenbesuch und dem Fund des Leuchtsamens frei w
 Auf der Blumenwiese stehen jetzt „Ich gehe in den Rankengarten.“, „Zurück zur Höhle“ und „Zur Weggabelung“ zur Wahl. Die zusätzliche Auswahl erscheint, wenn das Würstchen bereits auf der Suche nach dem Samen ist und der Häkelgeist noch befreit werden kann. Nach der Befreiung geht es direkt mit dem Samen zur Höhle oder zurück zur Weggabelung. Die frühere Suche vor dem ersten Höhlenbesuch und die Einladung zur Teerunde am Ende behalten ihren eigenen Ablauf.
 
 Chromium-Prüfung mit test_seed_choice.py bei 403 × 898, 800 × 360, 768 × 1024 und 1024 × 768. Geprüft wurden beide Abzweigungen, Zurück, Fortsetzen auf der Wiese, während der Befreiung und vor dem Rückflug, Erhalt des Samens und die anschließende Pflanzaufgabe. Zusätzlich wurden die drei Blattverstecke mit test_garden.py geprüft. Webstand c314356.
+
+## Fehlersuche bei Wollke · 14. Dezember 2026
+
+Heike möchte, dass das Kind das ganze Wort selbst schreibt. „Wollke“ steht nur in der Aufgabe. Das Eingabefeld beginnt leer. „Wolke“ ist richtig, „wolke“ führt zum Hinweis auf den großen Anfangsbuchstaben. Eine leere Eingabe zählt nicht als Fehlversuch. Der Drache behält seinen Namen mit zwei l.
+
+Chromium mit test_back_input.py bei 360 × 800, 800 × 360, 768 × 1024 und 1024 × 768. Geprüft wurden beide Größenregler, leere und falsche Eingaben, die vollständige Eingabe, Bestätigung per Taste und Schaltfläche sowie Zurück mit erhaltener Eingabe. Die Bildschirmtastatur auf echten Geräten bleibt ungeprüft.
