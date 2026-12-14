@@ -22,6 +22,12 @@ self.addEventListener('fetch',event=>{
  const file=url.pathname.slice(root.pathname.length)||'index.html';
  if(!files.includes(file))return;
  event.respondWith((async()=>{
+  if(req.mode==='navigate'){
+   try{
+    const fresh=await fetch('garten.html',{cache:'no-store',signal:AbortSignal.timeout(3000)});
+    if(fresh.ok && (await fresh.clone().blob()).size)return fresh;
+   }catch{}
+  }
   const res=await (await caches.open(nameOfCache)).match(file);
   if(!res)return fetch(req);
   const range=req.headers.get('range');

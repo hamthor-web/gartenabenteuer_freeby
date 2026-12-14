@@ -46,6 +46,7 @@ for mode in ['android','html']:
 
 assert '@@' not in page
 (web/'index.html').write_text(page,encoding='utf8')
+(web/"garten.html").write_text(page,encoding="utf8")
 files=sorted(f for f in web.rglob('*') if f.is_file() and f.name!='sw.js')
 worker=web/'sw.js'
 digest=hashlib.sha256(worker.read_bytes())
