@@ -68,3 +68,9 @@ Das Würstchen fragt sich, wie es wäre, selbst in einer Geschichte zu sein. Auf
 Unter „Warum eigentlich ein Würstchen?“ steht im Infobereich Heikes Elterntext aus „Geschichten zum Lesen und Vorlesen“. Das Lese-Domino selbst bleibt unverändert.
 
 Chromium-Prüfung mit test_intro.py, test_profiles.py und test_steps.py. Video bis zum Ende, Umblättern, Landung, Zurück, Einstieg und Fortsetzen, Elterntext, Profilwechsel, Neustart, Schritte und Größenregler geprüft. Bildschirmformate 360 × 800, 800 × 360, 768 × 1024 und 1024 × 768. Keine Prüfung auf einem echten Android-Gerät.
+
+## Denkblasen im Intro · 14. Dezember 2026
+
+Auf Heikes Wunsch erscheinen die vier Fragen im Buchintro als gelbe Denkblasen in den Farben des Würstchens. Im Hochformat stehen sie über dem Bild, im Querformat auf breiten Geräten links daneben. Gesicht, Buch und Türen bleiben frei. „Huch!“ bleibt als Ausruf im bisherigen Textfeld.
+
+Chromium mit test_intro.py bei 360 × 800, 800 × 360, 768 × 1024 und 1024 × 768. Beide Größenregler, Navigation und Fortsetzen geprüft. Zusätzlich Sichtprüfung bei 320 × 640 mit großer Schrift. Auf kleinen Bildschirmen kann geringfügiges Scrollen nötig sein.
