@@ -29,7 +29,7 @@ Ergebnis ist out/Gartenabenteuer-Test.apk mit der eigenen Kennung de.heikeamthor
 
 ## Prüfstand
 
-Mit Playwright und Chromium unter Linux wurden beide Wege mit reduzierter Bewegung per Klick vom Start bis zum Abschied getestet. Ein Weg führt zuerst zum Brunnen, befreit Flitzi früh und endet mit dem Topf. Der andere beginnt auf der Wiese, befreit Flitzi später und endet mit dem Strauß. Die Tests lesen die zufälligen Karten und Steine aus dem Zustand aus. Sie prüfen den Ablauf, keine pädagogische Wirkung.
+Mit Playwright und Chromium unter Linux wurden beide Wege mit reduzierter Bewegung per Klick vom Start bis zum Abschied getestet. Ein Weg führt zuerst zum Brunnen, befreit den Häkelgeist früh und endet mit dem Topf. Der andere beginnt auf der Wiese, befreit den Häkelgeist später und endet mit dem Strauß. Die Tests lesen die zufälligen Karten und Steine aus dem Zustand aus. Sie prüfen den Ablauf, keine pädagogische Wirkung.
 
 ```sh
 python3 test_game.py
@@ -40,7 +40,7 @@ Für ein eigenes Chromium kann CHROMIUM gesetzt werden. Weitere Prüfungen umfas
 
 ## Vor dem Verkauf
 
-1. Auf Android zuerst im Flugmodus öffnen. Flitzis Auftritt, Klopfdauer, Ton, Drehen, Zurück, Wechsel in den Hintergrund und Fortsetzen nach App-Neustart testen. Dann online die externen Links und E-Mail-Übergabe prüfen.
+1. Auf Android zuerst im Flugmodus öffnen. den Auftritt des Häkelgeists, Klopfdauer, Ton, Drehen, Zurück, Wechsel in den Hintergrund und Fortsetzen nach App-Neustart testen. Dann online die externen Links und E-Mail-Übergabe prüfen.
 2. Ein Kind ohne Voraberklärung spielen lassen. Dauer, spontane Lesepausen, benötigte Hilfen und Missverständnisse festhalten. Nach dem Hilferuf fragen und beobachten, ob Interesse am anderen Weg besteht. Keine Klarnamen erfassen.
 3. Impressum, öffentliche Datenschutzerklärung, Play-Console-Angaben, Zielgruppe, externe Verweise, finale App-Kennung, Symbol, Signierung und Store-Bundle vor der Veröffentlichung prüfen. Preis noch offen.
 
@@ -51,7 +51,7 @@ Für ein eigenes Chromium kann CHROMIUM gesetzt werden. Weitere Prüfungen umfas
 
 Die Bedienleiste bleibt oben. Im Hochformat misst reserveGame vor der Anzeige die Sprechblasen sowie die Kombinationen aus Erzähltexten und Bedienelementen. Neue lange Texte und Aufgaben auch in measurementLines und layoutCases aufnehmen. Bei wenig Höhe bleibt der Inhalt scrollbar.
 
-Nach dem Build prüft python test_dialogue.py beide Wege in Chromium mit Playwright, einschließlich Flitzis Blickrichtung, Nachlesen und konstanter Position des Spielfelds. Echte Android-Geräte gesondert testen. Die Test-App „Garten · Blicktest“ ist wegen des neuen Testschlüssels separat installierbar und übernimmt keine früheren Spielstände.
+Nach dem Build prüft python test_dialogue.py beide Wege in Chromium mit Playwright, einschließlich der Blickrichtung des Häkelgeists, Nachlesen und konstanter Position des Spielfelds. Echte Android-Geräte gesondert testen. Die Test-App „Garten · Blicktest“ ist wegen des neuen Testschlüssels separat installierbar und übernimmt keine früheren Spielstände.
 
 ## Höhlenecho
 
