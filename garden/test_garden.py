@@ -9,8 +9,8 @@ with sync_playwright() as pw:
     t.goto((Path(__file__).parent/'out/assets/index.html').resolve().as_uri())
     def hit(label='Weiter'):
         t.get_by_role('button',name=label,exact=True).click()
-    hit('Ohne Namen spielen');hit('Spiel beginnen');hit()
-    t.locator('.chest').first.click();hit()
+    hit('Ohne Namen spielen');hit('Spiel beginnen')
+    t.locator('.chest').first.click()
     for w,h in [(360,800),(800,360),(768,1024),(1024,768)]:
         t.set_viewport_size(dict(width=w,height=h))
         for f in range(3):
@@ -23,14 +23,13 @@ with sync_playwright() as pw:
     for leaf in range(3):
         t.evaluate("""leaf=>begin({chosen:'rot',order:['rot','gelb','blau'],selected:0,seedQuest:true,freed:false,meetings:0,
           checkpoint:{step:'visit',place:'wiese'},places:[['wiese',{pairs:[0,1,2],open:[],deck:[],leaf,met:true}]]})""",leaf)
-        hit()
         names=['Linkes Blatt','Mittleres Blatt','Rechtes Blatt']
         hit(names[(leaf+1)%3])
         assert t.locator('#feedback').inner_text()
         hit('Den Häkelgeist fragen')
         hit('Hast du dich auch schon mal unter einem Blatt versteckt?');hit()
         hit('Weitere Fragen');hit('Gibst du mir einen Tipp?');hit();hit()
-        hit(names[leaf]);hit();hit()
+        hit(names[leaf])
         assert t.locator('.collectSeed').evaluate('el=>el.style.left')==['34%','62%','81%'][leaf]
         hit('Leuchtsamen aufheben')
         t.locator('#actions button').first.wait_for()
@@ -53,7 +52,7 @@ with sync_playwright() as pw:
         assert t.evaluate("root.querySelector('.hero-shell canvas').dataset.direction")=='rechts'
         if os.environ.get('SHOTS'):t.screenshot(path=f'/tmp/cave{leaf}.png')
         print('PASS',names[leaf],flush=True)
-    t.evaluate("adventure(false,{step:'wall'})");hit();hit();hit()
+    t.evaluate("adventure(false,{step:'wall'})");hit();hit()
     hit('Rechte Tür');assert 'drehen' in t.locator('#feedback').inner_text()
     hit('Linke Tür');assert 'passt' in t.locator('#story').inner_text()
     print('PASS Bildauswahl')

@@ -451,12 +451,36 @@ function alignTalk(){
     if(side)top=Math.min(actor.offsetTop,h*.58);
     else floating.style.removeProperty('max-width');
   }
+  // In the cave anchor thoughts to the crown. Leave room for the bat,
+  // the waterfall and the eyes when a wide bubble reaches across the scene.
+  const entrance=landscape.querySelector('.echo-cave');
+  const river=root.classList.contains('river'),batRoom=root.classList.contains('batroom');
+  const close=who==='hero'&&actor&&!side&&(entrance||river||batRoom||landscape.querySelector('.deep-cave'));
+  if(close){
+    top=actor.offsetTop;
+    const half=floating.offsetWidth/2;
+    const start=Math.max(w*.03,Math.min(x-half,w*.97-2*half));
+    const protect=(a,b,y)=>{
+      if(start<w*b&&start+2*half>w*a)top=Math.min(top,h*y+17)
+    };
+    if(entrance)protect(.55,.65,.38);
+    if(river){
+      const bx=Number(root.dataset.bx||42)/100;
+      protect(bx-.12,bx+.12,Number(root.dataset.by||46)/100-.19);
+      protect(.70,.87,.35);
+    }else if(batRoom)protect(.55,.88,.21);
+    for(const other of landscape.querySelectorAll('.friend:not([hidden]),[aria-label="Wollke"],.seedEyes')){
+      if(!other.offsetWidth)continue;
+      const r=other.getBoundingClientRect(),base=root.getBoundingClientRect();
+      protect((r.left-base.left)/w,(r.right-base.left)/w,(r.top-base.top)/h)
+    }
+  }
   floating.classList.toggle('beside-well',side);
   floating.style.setProperty('--anchor',h-top+(who==='hero'?22:13)+'px');
   const space=Math.max(sceneSpace(),floating.offsetHeight+27-top)+'px';
   root.style.marginTop=space;
   root.style.setProperty('--speech-space',space);
-  const left=side?w*.41:Math.max(w*.03,Math.min(x-floating.offsetWidth*.45,w*.97-floating.offsetWidth));
+  const left=side?w*.41:Math.max(w*.03,Math.min(x-floating.offsetWidth*(close?.5:.45),w*.97-floating.offsetWidth));
   floating.style.setProperty('--left',left+'px');
   floating.style.setProperty('--tip',Math.max(20,Math.min(x-left,floating.offsetWidth-20))+'px');
 }
@@ -472,7 +496,7 @@ function setupTalk(){
   root.classList.toggle('stable',phase==='destination');
   if(phase==='destination')document.querySelector('.copy').scrollTop=0;
   if(phase!=="destination")root.classList.remove("batroom","river");floating.remove();if(!ruler.isConnected)root.append(ruler);
-  const active=phase==='destination'||['intro','key','door','opened'].includes(phase);
+  const active=phase==='destination'||['intro','door','opened'].includes(phase);
   if(!active&&!measures)root.style.marginTop=sceneSpace()+'px';
   root.classList.toggle('chatting',active);
   if(active){
@@ -489,12 +513,6 @@ function weiter(onConfirm){
     target.replaceChildren(b);
     b.onclick=e=>{e.stopPropagation();b.remove();if(onConfirm)onConfirm();resolve()};
   })
-}
-function confirmStory(ready){
-  const target=$('#actions'), nodes=[...target.childNodes];
-  const feedback=$('#feedback');feedback.hidden=true;
-  root.inert=true;
-  weiter().then(()=>{feedback.hidden=false;root.inert=false;$('#story').textContent='';target.replaceChildren(...nodes);ready?.()})
 }
 function wholeWords(text){
  return String(text??'').replace(/\u00ad/g,'').replace(/(\p{L})-(?=\p{L})/gu,'$1‑')
@@ -534,20 +552,30 @@ function stopSnort(){
 }
 window.addEventListener('pagehide',()=>snort.pause());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)snort.pause()});
-let caveEcho=null,echoPage=false;
+let caveEcho=null,echoPage=false,echoTimer;
+const echoReadingTime=3500;
 function prepareCaveEcho(){
  if(!caveEcho){caveEcho=new Audio('@@cave-echo@@');caveEcho.preload='auto'}
  return caveEcho;
 }
 function stopCaveEcho(){
+ clearTimeout(echoTimer);
  if(caveEcho){caveEcho.pause();try{caveEcho.currentTime=0}catch{}}
 }
 function playCaveEcho(){
  if(rewindRunning)return;
- try{const sound=prepareCaveEcho();sound.currentTime=0;sound.play().catch(()=>{})}catch{}
+ clearTimeout(echoTimer);
+ echoTimer=setTimeout(()=>{
+   if(!echoPage||rewindRunning||!playing||document.hidden||!floating.isConnected)return;
+   if(panel.open){panel.addEventListener('close',()=>{if(echoPage)playCaveEcho()},{once:true});return}
+   try{const sound=prepareCaveEcho();sound.currentTime=0;sound.play().catch(()=>{})}catch{}
+ },echoReadingTime);
 }
 window.addEventListener('pagehide',stopCaveEcho);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCaveEcho()});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)stopCaveEcho();
+ else if(echoPage&&playing)playCaveEcho()
+});
 function terrain(label,left,top,width,height,target,shape=''){
  const zone=document.createElement('button');
  zone.className='terrain';zone.setAttribute('aria-label',label);
@@ -969,9 +997,6 @@ function showFork() {
     ).join('')+'</div>';
   terrain('Linker Weg zum Brunnen',0,19,49,64,$('[data-path="brunnen"]'),'polygon(0 0,50% 0,52% 47%,100% 78%,100% 100%,69% 100%,0 58%)');
   terrain('Rechter Weg zur Blumenwiese',51,35,49,48,$('[data-path="wiese"]'),'polygon(0 61%,100% 0,100% 42%,32% 100%,0 100%)');
-  const paths=landscape.querySelectorAll('.terrain');
-  paths.forEach(b=>b.disabled=true);
-  confirmStory(()=>paths.forEach(b=>b.disabled=false));
 }
 
 function takePath(destination) {
@@ -1010,7 +1035,7 @@ function takePath(destination) {
   }, {startBottom: 24, endBottom: route[0][1], startHeight: 28, endHeight: 24, cycles: 1});
 }
 
-function render(){if(phase==='key'||phase==='door')checkpoint={step:phase};
+function render(){if(phase==='door')checkpoint={step:phase};
 if(phase === 'garden'){
   setupTalk();prepareDialogueSpace();
   landscape.innerHTML = img('garden','layer') + keyBadge();
@@ -1022,12 +1047,11 @@ if(phase === 'garden'){
   return;
 }
 
-landscape.innerHTML=img('garden','layer')+img('wall','layer')+doors()+((phase==='intro'||phase==='key')?chests():'')+(chosen?keyBadge(phase==='key'): '');
+landscape.innerHTML=img('garden','layer')+img('wall','layer')+doors()+(phase==='intro'?chests():'')+(chosen?keyBadge(): '');
 if(phase==='intro')placeHero();
 if(phase==='intro')say('Das kleine Würstchen macht einen Spaziergang. Plötzlich steht es vor einer hohen Gartenmauer. In der Mauer sind drei bunte Türen. Davor stehen drei kleine Kisten.','Was wohl in den Kisten ist?','Tippe auf eine Kiste.');
-if(phase==='key')say('In der Kiste liegt ein Schlüssel. An ihm hängt ein kleines Schild.','Was steht auf dem Schild?','','Weiter');
-if(phase==='door')say('Das kleine Würstchen schaut sich die drei Türen an.','Welche Tür öffnet mein Schlüssel?','Tippe auf eine Tür.');if(phase==='door'||phase==='intro')confirmStory();
-if(phase==='opened')say('Die '+adj[chosen]+' Tür öffnet sich!','Was ist wohl dahinter?','Gut gemacht!','Weiter');}
+if(phase==='door')say('Auf dem Anhänger steht „'+chosen.toUpperCase()+'“.','Welche Tür öffnet mein Schlüssel?','Tippe auf eine Tür.');
+if(phase==='opened')say('Die '+adj[chosen]+' Tür öffnet sich!','Was ist wohl dahinter?','Gut gemacht!','Durch die Tür gehen');}
 // Fortschritt je Ort bis zum Neustart
 const caveImage='@@18.png@@';
 // Gestaltung: handelnde Figuren aus gehäkelter Wolle, Landschaft aus Filz.
@@ -1298,7 +1322,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     button('Ich steige in den Brunnen.',()=>result('down'),'action',paths);
     button('Ich gehe in den Rankengarten.',()=>result('garden'),'action',paths);
     button('Noch einmal hineinschauen',()=>{inside(true);say('Die Leiter führt tief in den Brunnen hinab.','');button('Weiter',decide,'action')});
-    button('Zur Weggabelung',showFork);confirmStory();
+    button('Zur Weggabelung',showFork);;
   }
   function descend(){
     prepareCaveEcho();
@@ -1309,7 +1333,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     const cascade=woolWaterfall();
     cascade.className='felt-cascade';
     cascade.style.cssText='position:absolute;left:55.1%;top:39.6%;width:9.6%;height:15.8%;pointer-events:none;z-index:3';
-    const bg=new Image();bg.src=caveImage;bg.alt='Eine Höhle mit einem Wasserfall und glitzernden Steinen';bg.className='layer';
+    const bg=new Image();bg.src=caveImage;bg.alt='Eine Höhle mit einem Wasserfall und glitzernden Steinen';bg.className='layer echo-cave';
     const progress=state.cave??={n:0};
     const puzzles=[
       ['Hier fällt Wasser über einen Felsen in den See.','Wasser','Fall',['Rad','Fall','Glas'],'Schau hinter die Truhe. Was macht das Wasser am Felsen?'],
@@ -1688,7 +1712,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
                 pad.remove();actions.replaceChildren();
                 if(seq.join()===pattern.join())reveal();
                 else{seq=[];say('Von drüben ertönt ein verwundertes …','Häää?','','','eyes');
-                  button('Noch einmal klopfen',()=>play(),'action');button('Noch einmal hören',listen);confirmStory()}
+                  button('Noch einmal klopfen',()=>play(),'action');button('Noch einmal hören',listen);}
               }
             }
             const options=document.createElement('div');options.style.cssText='display:flex;gap:10px;width:100%;justify-content:center';actions.append(options);
@@ -1917,7 +1941,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             return ask(0)
           }
           say('Hinter dem Wasserfall hört das kleine Würstchen ein Klopfen.','');
-          button('Lauschen',listen,'action');confirmStory();
+          button('Lauschen',listen,'action');;
         }
         function finished(){
           draw(0,1);
@@ -1985,7 +2009,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         say('Ein rosa Wollfaden hängt über dem Rand der Truhe.','Wo führt der denn hin?');
         button('Dem rosa Faden folgen',()=>followYarn(thread),'action');
         button('Zurück zum Brunnenrand',()=>{thread.remove();exitCave()});
-        button('Zur Weggabelung',showFork);confirmStory();
+        button('Zur Weggabelung',showFork);;
       },'action');back();
       },'action');
     }
@@ -2000,7 +2024,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
  function nextLine(){say('',lines.shift());button('Weiter',lines.length?nextLine:readChest,'action')}
  nextLine()
  function readChest(){say('Auf der Truhe steht etwas geschrieben.','Drei Wörter öffnen meinen Deckel.','','',null);
-      button('Erstes Rätsel lesen',clue,'action');back();confirmStory()}},'action');
+      button('Erstes Rätsel lesen',clue,'action');back();}},'action');
     }
     function land(){
       if(!film.isConnected)return;
@@ -2252,12 +2276,11 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
           b.setAttribute('aria-label',['Linkes Blatt','Mittleres Blatt','Rechtes Blatt'][i]);b.append(tile(1,'Blatt'));leaves.push(b);
         }
       }
-      leaves.forEach(b=>b.disabled=true);
-      story('Unter einem der drei Blätter glitzert etwas.',()=>chooseLeaf())
+      chooseLeaf('',true)
     }
-    function chooseLeaf(note=''){
+    function chooseLeaf(note='',first=false){
       hideFriend();leaves.forEach(b=>b.disabled=false);
-      say(clues[state.leaf],'',note);
+      say((first?'Unter einem der drei Blätter glitzert etwas. ':'')+clues[state.leaf],'',note);
       button('Den Häkelgeist fragen',()=>{
         leaves.forEach(b=>b.disabled=true);perch(81,35);spirit.hidden=false;
         spirit.style.left='43%';spirit.style.height='39%';spirit.style.bottom='29%';
@@ -2277,13 +2300,9 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       if(!motionReduced())await new Promise(r=>setTimeout(r,900));if(!stillHere())return;
       fly(i===0?49:14,44);leaves[i].style.transformOrigin='94% 50%';leaves[i].style.rotate='59deg';
       state.foundSeed=true;
-      story('Der Schmetterling hebt das Blatt mit seinen Flügeln an.',()=>{
-        next('Da glitzert doch etwas!',()=>{
-          say('Tippe auf den goldenen Samen.','');
-          const collect=button('',takeSeed,'leafTarget collectSeed',landscape);
-          collect.setAttribute('aria-label','Leuchtsamen aufheben');collect.style.left=x+'%';collect.style.top=y+'%';
-        })
-      })
+      say('Der Schmetterling hebt das Blatt mit seinen Flügeln an.','Da glitzert doch etwas!','Tippe auf den goldenen Samen.');
+      const collect=button('',takeSeed,'leafTarget collectSeed',landscape);
+      collect.setAttribute('aria-label','Leuchtsamen aufheben');collect.style.left=x+'%';collect.style.top=y+'%';
     }
     async function takeSeed(){
       landscape.querySelector('.collectSeed')?.remove();
@@ -2354,7 +2373,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     return
   }
   ball.onclick=ask;
-  board();if($('#story').textContent===place.story)confirmStory();
+  board();
 }
 function faceTravel(actor,dir){
   const person=actor.querySelector('canvas');
@@ -2427,6 +2446,7 @@ function adventure(early=false,resume={}){
  function scene(key,x=23,direction=1){
   landscape.replaceChildren();
   const img=new Image();img.className='layer';img.alt='';
+  if(key===3||key==='river')img.classList.add('deep-cave');
   if(typeof key==='number'){
    img.src=magic.places;
    add(img,'position:absolute;width:200%;height:355.5%;left:'+(-100*(key%2))+'%;top:'+(-177.75*Math.floor(key/2)-[58,29,25,61][key])+'%')
@@ -2632,10 +2652,10 @@ say(type==='n'?txt:'',type==='n'?'':txt,'','',type==='n'?null:type);
     if(!motionReduced())note.animate([{opacity:0},{opacity:1}],{delay:500,duration:600,fill:'both'})
    }
    landscape.querySelector('canvas').style.left='21%';
-   lines([['hero','Da hängen ja Zettel an den Türen!']],()=>{
+   {
     help('Vergleiche die Farbe auf deinem Anhänger mit den Hinweisen auf den Zetteln.',94,82);
     const code=['rot','gelb','blau'];
-    say('Welche Tür passt zum Anhänger?','');
+    say('Welche Tür passt zum Anhänger?','Da hängen ja Zettel an den Türen!');
     const labels=['Links · Wie eine Erdbeere','Mitte · Wie eine Zitrone','Rechts · Wie der Sommerhimmel'];
     const rows=document.createElement('div');rows.className='doorChoices';$('#actions').append(rows);
     labels.forEach((label,i)=>rows.append(btn(label,()=>{
@@ -2694,7 +2714,7 @@ say(type==='n'?txt:'',type==='n'?'':txt,'','',type==='n'?null:type);
     })));
     ;[15,52,90].forEach((x,i)=>terrain(['Linke Tür','Mittlere Tür','Rechte Tür'][i],x-11,16,22,60,rows.children[i]));
     btn('Anhänger ansehen',()=>{$('#feedback').textContent='Auf dem Anhänger steht „'+chosen.toUpperCase()+'“.'},'choice')
-   })
+   }
   })
  }
  function brook(){mark('brook');
@@ -3002,7 +3022,7 @@ function begin(data=readJson(saveKey)){
    pages=Array.isArray(data.pages)?data.pages.slice(-80):[];
    ({chosen,order,selected,seedQuest,freed,meetings,checkpoint}=data);
    for(const [id,d] of data.places)if(d)visits.set(destinations[id],d);
-   if(checkpoint.step==='key'||checkpoint.step==='door'){phase=checkpoint.step;render();return}
+   if(checkpoint.step==='key'||checkpoint.step==='door'){phase='door';render();return}
    placeHero(true);phase='destination';setupTalk();
    if(checkpoint.step==='fork')return showFork();
    const dest=destinations[checkpoint.place];
@@ -3032,7 +3052,7 @@ function rememberPage(){
 new MutationObserver(rememberPage).observe($('#actions'),{childList:true,subtree:true});
 function reset(initial=false){pages=[];updateRewindButton();checkpoint=null;if(initial!==true&&!rewindRunning)writeLocal(saveKey,null);freed=false;seedQuest=false;$('#feedback').hidden=false;root.inert=false;meetings=0;visits.clear();cancelAnimationFrame(departureFrame);clearDialogue();releaseDialogueSpace();$('#derwisch-video')?.pause();phase='intro';selected=-1;chosen='';order=shuffle();render()}
 let audio;function chime(){if(rewindRunning)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();[660,880,1100].forEach((f,i)=>{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.07;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.26)})}catch(e){}}
-root.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(phase==='intro'&&b.dataset.chest!==undefined){selected=+b.dataset.chest;chosen=order[selected];phase='key';chime();render()}else if(phase==='door'&&b.dataset.door){if(b.dataset.door!==chosen){$('#feedback').textContent='Schau noch einmal auf das Schild am Schlüssel.';return}phase='opened';chime();b.classList.add('open');root.querySelectorAll('.door').forEach(x=>x.disabled=true);say('Die '+adj[chosen]+' Tür öffnet sich!','Was ist wohl dahinter?','Gut gemacht!','Weiter');
+root.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(phase==='intro'&&b.dataset.chest!==undefined){selected=+b.dataset.chest;chosen=order[selected];phase='door';chime();render()}else if(phase==='door'&&b.dataset.door){if(b.dataset.door!==chosen){$('#feedback').textContent='Schau noch einmal auf das Schild am Schlüssel.';return}phase='opened';chime();b.classList.add('open');root.querySelectorAll('.door').forEach(x=>x.disabled=true);say('Die '+adj[chosen]+' Tür öffnet sich!','Was ist wohl dahinter?','Gut gemacht!','Durch die Tür gehen');
  const d=pos[chosen];terrain('Durch die offene Tür gehen',d.x/16.72,d.y/9.41,d.width/16.72,d.height/9.41,$('#next'))
  }});
 $('#actions').onclick = event => {
@@ -3050,10 +3070,7 @@ $('#actions').onclick = event => {
     return;
   }
   if (!event.target.closest('#next')) return;
-  if (phase === 'key') {
-    phase = 'door';
-    render();
-  } else if (phase === 'opened') {
+  if (phase === 'opened') {
     phase = 'garden';
     render();
   } else if (phase === 'garden') {

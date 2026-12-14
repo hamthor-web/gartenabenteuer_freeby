@@ -21,18 +21,18 @@ with sync_playwright() as p:
   click('Zur Startseite'); t.locator('#panel button').last.click();t.wait_for_selector('#welcome')
  snap('home1');click('Informationen und Kontakt');snap('information');click('Weitere Spiele und Website für Eltern');t.locator('dialog input').fill('0');click('Weiter');assert t.locator('dialog a').count()==0
  t.locator('dialog input').fill(str(eval(t.locator('dialog label').inner_text().split('ist ')[1].replace('mal','*').replace('?',''))));click('Weiter');assert t.locator('dialog a').count()==2;click('Schließen')
- profile('Fuchs');snap('home2');click('Spiel beginnen');a(1);t.locator('.chest').first.click();click('Neu');click('Weiterspielen');assert t.evaluate("phase")=='key'
- back();click('Kind wechseln');profile('Eule');click('Spiel beginnen');room('wall');a(3);snap('newwall')
+ profile('Fuchs');snap('home2');click('Spiel beginnen');t.locator('.chest').first.click();click('Neu');click('Weiterspielen');assert t.evaluate("phase")=='door'
+ back();click('Kind wechseln');profile('Eule');click('Spiel beginnen');room('wall');a(2);snap('newwall')
  click('Schriftgröße ändern');click('Schriftgröße ändern')
  for w,h in [(360,800),(320,640),(800,360),(1024,768)]:
   t.set_viewport_size(dict(width=w,height=h));snap('w'+str(w));print(w,t.evaluate("""()=>[document.documentElement.scrollWidth,document.documentElement.scrollHeight,document.querySelector('.copy').scrollHeight,document.querySelector('.copy').clientHeight,document.querySelector('#actions').getBoundingClientRect().bottom]"""))
- back();click('Kind wechseln');click('Fuchs');click('Spiel fortsetzen');assert t.evaluate('phase')=='key'
- back();click('Kind wechseln');click('Eule');click('Spiel fortsetzen');a(3);click('Mitte · Wie eine Zitrone');a(2)
+ back();click('Kind wechseln');click('Fuchs');click('Spiel fortsetzen');assert t.evaluate('phase')=='door'
+ back();click('Kind wechseln');click('Eule');click('Spiel fortsetzen');a(2);click('Mitte · Wie eine Zitrone');a(2)
  for i in [1,1,0]:t.locator('#actions button').nth(i).click()
  a(4);click('Den Blumentopf mitnehmen');a(23);snap('lastQ')
  click('Weil er Angst vor der Fledermaus hatte.');click('Weil er sein Feuer verloren hatte.');click('Ende');click('Spiel beenden');click('Zurück zum Start');t.wait_for_selector('#welcome');click('Zum Spielende');click('Neu spielen');click('Neu anfangen');assert t.evaluate('phase')=='intro'
  back();click('Profil löschen');click('Abbrechen');click('Profil löschen');t.locator('dialog .destructive').click()
  assert t.get_by_text('Eule',exact=True).count()==0
- click('Fuchs');click('Spiel fortsetzen');assert t.evaluate('phase')=='key'
+ click('Fuchs');click('Spiel fortsetzen');assert t.evaluate('phase')=='door'
  assert not errors,errors
  print('PASS')

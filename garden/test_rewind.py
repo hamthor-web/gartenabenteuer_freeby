@@ -53,7 +53,6 @@ def run(browser, url, portrait):
     try:
         hit("Ohne Namen spielen")
         hit("Spiel beginnen")
-        hit("Weiter")
         chest_page=signature()
         order=page.evaluate("order.slice()")
         page.locator(".chest").first.click()
@@ -62,14 +61,12 @@ def run(browser, url, portrait):
         assert page.evaluate("order.slice()")==order
         page.locator(".chest").nth(1).click()
         assert page.evaluate("selected===1 && chosen===order[1]")
-        hit("Weiter")
-        hit("Weiter")
         door_page=signature()
         color=page.evaluate("chosen")
         page.locator('[data-door="'+color+'"]').click()
         back(door_page)
         page.locator('[data-door="'+color+'"]').click()
-        advance("Sprich mit dem Häkelgeist")
+        hit("Durch die Tür gehen");advance("Sprich mit dem Häkelgeist")
         line1=signature()
         hit("Weiter")
         line2=signature()
@@ -102,7 +99,7 @@ def run(browser, url, portrait):
               chosen=col; font=i; applyFont();setScale([100,75,90][i]);
               adventure(false,{step:'wall'})
             }""",[i,col])
-            for _ in range(3):hit('Weiter')
+            for _ in range(2):hit('Weiter')
             page.locator('.doorChoices button').nth(i).click()
             assert page.locator('.brook-opening').count()==1
             assert page.locator('.brook-leaf .noteDoor').count()==1

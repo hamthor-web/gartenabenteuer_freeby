@@ -5,13 +5,13 @@ def run_install(browser):
     src=Path(__file__).resolve().parent
     with tempfile.TemporaryDirectory() as tmp:
         base=Path(tmp)
-        web=base/'ruecknavigation'
-        shutil.copytree(src/'web',web)
+        web=base
+        shutil.copytree(src/'web',web,dirs_exist_ok=True)
         (web/'garden').mkdir()
         for f in ['start.css','start.html','start.js']:
             shutil.copy(src/f,web/'garden'/f)
         (web/'garden/index.html').write_text((src/'index.html').read_text().replace('@@cave-echo@@','data:audio/mpeg;base64,'+base64.b64encode((src/'jemand-echo.mp3').read_bytes()).decode()))
-        (base/'garden').mkdir()
+        (base/'garden').mkdir(exist_ok=True)
         (base/'garden/fonts').symlink_to(src/'fonts')
         (base/'prototypen').symlink_to(src.parent/'prototypen')
         recovered=[]
@@ -36,7 +36,7 @@ def run_install(browser):
         page=browser.new_page()
         page.on('pageerror',lambda e: print('WEB ERROR',e))
         try:
-            page.goto(f'http://127.0.0.1:{server.server_port}/ruecknavigation/')
+            page.goto(f'http://127.0.0.1:{server.server_port}/')
             b=page.locator('#installGarden')
             b.wait_for(timeout=60000)
             assert sorted(recovered)==['spiel-01','voll'],recovered
@@ -61,10 +61,7 @@ def run_install(browser):
                 page.get_by_role('button',name=name,exact=True).click()
             hit('Ohne Namen spielen')
             hit('Spiel beginnen')
-            hit('Weiter')
             page.locator('.chest').first.click()
-            hit('Weiter')
-            hit('Weiter')
             page.evaluate('document.fonts.ready')
             for w,h in [(393,780),(780,393),(360,800),(800,360),(768,1024),(1024,768)]:
                 page.set_viewport_size(dict(width=w,height=h))
