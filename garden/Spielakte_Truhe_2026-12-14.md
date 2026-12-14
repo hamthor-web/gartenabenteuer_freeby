@@ -19,3 +19,11 @@ Mit dem vollständigen Offline-Build in Chromium ab gespeichertem Brunnenzustand
 Heike hat den Satz „Am Eingang hat JEMAND mir geantwortet.“ und vor der anschließenden Lichtfrage ein deutliches Augenrollen mit Kopfschütteln gewünscht. Im Testzweig folgt die Frage nach 1,75 Sekunden automatisch. Bei reduzierter Bewegung entfällt die Animation. Die Denkblase „Oh oh …“ ist offen und in dieser Fassung weggelassen.
 
 Stand 913f5af. Im Chromium-Test mit direktem Einstieg in die Szene und übersprungener Tonwartezeit wurden die Augenbewegungen anhand von Einzelbildern und der Übergang zur Lichtfrage geprüft.
+
+## Spielakte und Masterübersicht · Lesbarkeit am Brunnen
+
+Heike möchte die Denkblase rechts vom Brunnen und freie Sicht auf die Gegenstände, von denen gerade die Rede ist. Teststand 77b92e9eddc4b975a103e883d0ff2667039adb87.
+
+Am Brunnen steht die Denkblase rechts, wenn das Würstchen davorsteht und der Text in die freie Fläche passt. Bei Platzmangel und in den übrigen Szenen stehen die Blasen über dem Bild. Das gilt auch beim ersten Dialog mit dem Häkelgeist und dem Schlüsselanhänger.
+
+Chromium mit simulierten Bildschirmgrößen. Eimerfrage bei 403 × 898, 360 × 800, 800 × 360, 768 × 1024 und 1024 × 768 mit verschiedenen Schrift- und Spielfeldgrößen geprüft. Alle elf Blasen des ersten Gesprächs mit dem Häkelgeist vermessen. Sechs Worterklärungen in der Höhle bis zum Öffnen der Truhe getestet. Zusätzlich 426 Textbeispiele im gemeinsamen Layout vermessen. Ein langer Hinweis mit „Anfangsbuchstaben“ überschritt im künstlichen Test die Blasenbreite. Im Spiel steht er unterhalb des Bilds außerhalb der Blasen. Kein vollständiger visueller Durchlauf aller Wege und keine Geräteabnahme. Testzweig, keine Veröffentlichung.
