@@ -2397,28 +2397,13 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         next('Das ist ein Leuchtsamen!',()=>next('Und wo schaltet man den ein?',()=>next('Den musst du einpflanzen!',finish,'derwisch')),'derwisch')
       })
     }
-    function backToRiver(){
-      story('Das kleine Würstchen klettert die Leiter hinunter und läuft zurück zum Fluss.',()=>{
-        landscape.replaceChildren();const bank=new Image();bank.className='layer';bank.src=riverBackground;landscape.append(bank);
-        Object.assign(root.querySelector('.hero-shell').style,{left:'22%',bottom:'15%',height:'32%'});
-        faceTravel(root.querySelector('.hero-shell'),1);
-        const passenger=prop(2,'Goldener Leuchtsamen',26,75,6,9);passenger.classList.add('seedGlow');
-        next(repeatFlightRequest,()=>carryAcross(root.querySelector('.hero-shell'),passenger,true,()=>{
-        landscape.replaceChildren();root.classList.add('river');root.dataset.by='46';
-        const bg=new Image();bg.className='layer';bg.src=riverBackground;bg.alt='Der Fluss vor der dunklen Höhle';landscape.append(bg);
-        const actor=root.querySelector('.hero-shell');actor.style.left='68%';actor.style.bottom='19%';actor.style.height='32%';faceTravel(actor,1);
-        prop(2,'Goldener Leuchtsamen',72,72,6,9).classList.add('seedGlow');
-        const eyes=document.createElement('div');eyes.className='seedEyes';landscape.append(eyes);
-        next('Bist du noch da?',()=>next('Nein, ich bin schon längst zu Hause.',()=>next('Wer hat denn dann gerade geantwortet?',()=>next('Na gut, du hast mich erwischt!',()=>{
-          faceTravel(actor,1);say('','Ich habe den Leuchtsamen dabei!');
-          button('Weiter',()=>adventure(),'action')
-        },'eyes')),'eyes'))
-      }))})
-    }
     function finish(){
       hideFriend();
       say('',seedQuest?'Damit kann ich dem Wesen in der Höhle helfen!':'Den nehme ich mit!');
-      if(seedQuest)button('Zurück zur Höhle',backToRiver,'action');
+      if(seedQuest){
+        if(!freed)button('Ich gehe in den Rankengarten.',()=>adventure(true),'action');
+        button('Zurück zur Höhle',()=>adventure(false,{step:'seedTrip'}),'action');
+      }
       button('Zur Weggabelung',showFork)
     }
     if(state.hasSeed){hideFriend();prop(2,'Leuchtsamen',25,78,6,9).classList.add('seedGlow');finish();return}
@@ -2633,6 +2618,23 @@ say(type==='n'?txt:'',type==='n'?'':txt,'','',type==='n'?null:type);
    })
   },['Da rieselt die Erde durch die Löcher!','','Die brauchen wir noch zum Gießen.'])})
  }
+ // Both the meadow and the cleared vines lead to the same return flight.
+ function seedTrip(){
+  mark('seedTrip');
+  scene('river',22);actor.style.bottom='15%';actor.style.height='32%';
+  const passenger=piece(kernel,2,26,75,6,9);
+  passenger.classList.add('meadowProp','seedGlow');
+  passenger.setAttribute('aria-label','Goldener Leuchtsamen');
+  lines([['n','Das kleine Würstchen klettert die Leiter hinunter und läuft zurück zum Fluss.'],
+         ['hero',repeatFlightRequest]],()=>carryAcross(actor,passenger,true,()=>{
+   root.classList.add('river');root.dataset.by='46';
+   faceTravel(actor,1);
+   const eyes=document.createElement('div');eyes.className='seedEyes';landscape.append(eyes);
+   lines([['hero','Bist du noch da?'],['eyes','Nein, ich bin schon längst zu Hause.'],
+          ['hero','Wer hat denn dann gerade geantwortet?'],['eyes','Na gut, du hast mich erwischt!'],
+          ['hero','Ich habe den Leuchtsamen dabei!']],()=>adventure())
+  }))
+ }
  function planting(){
   scene('river',73);actor.style.bottom='19%';actor.style.height='32%';const passenger=piece(kernel,2,77,72,6,8);const friend=spirit(46);
   const needs=[['Wasser','Dann kann ich ihn doch gleich hier einpflanzen!'],['Licht','Für die Leuchtblume ist es hier zu dunkel.'],['Erde','Hier gibt es ja nur Steine.']];
@@ -2698,6 +2700,12 @@ say(type==='n'?txt:'',type==='n'?'':txt,'','',type==='n'?null:type);
  }
  function after(){
   if(early&&visits.get(destinations.brunnen)?.invited)return stroll();
+  if(early&&seedQuest&&visits.get(destinations.wiese)?.hasSeed){
+   say('','Jetzt bringe ich den Leuchtsamen in die Höhle!');
+   btn('Zurück zur Höhle',()=>adventure(false,{step:'seedTrip'}),'action');
+   btn('Zurück zur Weggabelung',showFork);
+   return
+  }
   if(early){say('','Dann kann ich jetzt den anderen Weg erkunden.');btn('Zurück zur Weggabelung',showFork,'action');return}
   lines([['n','Das kleine Würstchen steigt auf den Hügel.']],hill)
  }
@@ -3060,7 +3068,7 @@ say(type==='n'?txt:'',type==='n'?'':txt,'','',type==='n'?null:type);
   if(resume.step==='finishLine'){say('Genau! Jetzt kann Wollke wieder Feuer speien.','');btn('Ende',finished,'action');return}
   return finished()
  }
- const stages={stroll,tea,garden,hill,planting,outside,toolshed,shed,wall,brook,water,flight,finale};
+ const stages={seedTrip,stroll,tea,garden,hill,planting,outside,toolshed,shed,wall,brook,water,flight,finale};
  if(Object.hasOwn(stages,resume.step))stages[resume.step]();else if(early)garden();else planting()
 }
 

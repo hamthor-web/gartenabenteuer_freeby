@@ -280,6 +280,16 @@ async function waitForRewindPage(entry,legacy=false){
      return current.buttons[entry.index];
    }
   }
+  // A previous save may predate the optional detour after finding the seed.
+  if(key!==current.key&&key.includes('Damit kann ich dem Wesen in der Höhle helfen!')){
+   const old=JSON.parse(key),now=JSON.parse(current.key);
+   const options=now[5].filter(v=>!v.includes('|Ich gehe in den Rankengarten.|'));
+   const index=now[5].indexOf(label);
+   if(index>=0&&JSON.stringify([...now.slice(0,5),options])===JSON.stringify(old)){
+    entry.index=index;entry.key=current.key;
+    return current.buttons[index]
+   }
+  }
   const button=current.buttons[entry.index];
   if(button && current.key===key && rewindLabel(button)===label){
    const field=$('#actions input[type=text]');
