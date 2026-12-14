@@ -29,3 +29,11 @@ Heike möchte kürzere Wartezeiten beim Zurückgehen. Für direkt umkehrbare Akt
 Mit `python test_back_speed.py` nach dem Build wurden 13 Rücksprünge in Chromium verglichen. Bei der Wortwahl an der Truhe brauchte die Wiederherstellung vor der Änderung 1483, 1560 und 1937 ms. Im erneuten Durchlauf waren es 8, 3 und 2 ms. Gemessen wurde vom Funktionsaufruf bis zur Wiederherstellung der Bedienung, ohne den anschließenden Bildaufbau auf dem Gerät. Die Zeiten sind keine Garantie für Mobilgeräte.
 
 Weitere Prüfungen umfassten Wischen und Schaltfläche, geänderte Auswahl, beide Spielwege, Klopfen, Echo, Drachenstimme, drei Flusstüren, Rechtschreibung mit Eingabetaste und Schaltfläche sowie Wiederaufnahme an der Gabelung bei 360 × 800, 800 × 360, 768 × 1024 und 1024 × 768. Noch keine Messung auf einem echten Smartphone oder iPad. Webstand 4a34bb9.
+
+## Freie Wegwahl mit Leuchtsamen · 14. Dezember 2026
+
+Heike möchte nach dem ersten Höhlenbesuch und dem Fund des Leuchtsamens frei wählen, ob das Würstchen erst den Rankengarten besucht oder mit dem Samen in die Höhle zurückkehrt.
+
+Auf der Blumenwiese stehen jetzt „Ich gehe in den Rankengarten.“, „Zurück zur Höhle“ und „Zur Weggabelung“ zur Wahl. Die zusätzliche Auswahl erscheint, wenn das Würstchen bereits auf der Suche nach dem Samen ist und der Häkelgeist noch befreit werden kann. Nach der Befreiung geht es direkt mit dem Samen zur Höhle oder zurück zur Weggabelung. Die frühere Suche vor dem ersten Höhlenbesuch und die Einladung zur Teerunde am Ende behalten ihren eigenen Ablauf.
+
+Chromium-Prüfung mit test_seed_choice.py bei 403 × 898, 800 × 360, 768 × 1024 und 1024 × 768. Geprüft wurden beide Abzweigungen, Zurück, Fortsetzen auf der Wiese, während der Befreiung und vor dem Rückflug, Erhalt des Samens und die anschließende Pflanzaufgabe. Zusätzlich wurden die drei Blattverstecke mit test_garden.py geprüft. Webstand c314356.
