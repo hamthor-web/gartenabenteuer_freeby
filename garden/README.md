@@ -47,7 +47,7 @@ Für ein eigenes Chromium kann CHROMIUM gesetzt werden. Weitere Prüfungen umfas
 
 ## Zurück, Schrift und Flussfahrten am 13.12.2026
 
-„Zurück“, ein Wisch nach rechts im Spielbereich und die Zurück-Funktion der Android-Hülle stellen den vorigen bedienbaren Schritt samt Antworten wieder her. Eine andere Wahl eröffnet einen neuen Verlauf. Start, Neu und die Größenregler bleiben getrennt. Das Spiel speichert die Folge der Entscheidungen und den Startwert für die zufälligen Anordnungen. Beim Rücksprung bleibt das bisherige Bild sichtbar. Ab der Weggabelung und an späteren Aufgaben teilt das Spiel den Verlauf in Abschnitte. Es stellt die Eingaben des betroffenen Abschnitts im selben Fenster ohne Ton mit verkürzten Bewegungen wieder her und prüft das Ziel. Bei langen Wegen kann eine Pause entstehen. Erst wenn die Prüfung scheitert, versucht das Spiel eine Wiederherstellung per Neuladen. Der Browser muss Sitzungsspeicher zulassen. Alte Spielstände haben erst ab dem Fortsetzen einen solchen Verlauf. Beim regulären Fortsetzen bleibt der Einstieg an der gespeicherten Aufgabe erhalten.
+„Zurück“, ein Wisch nach rechts im Spielbereich und die Zurück-Funktion der Android-Hülle stellen den vorigen bedienbaren Schritt samt Antworten wieder her. Eine andere Wahl eröffnet einen neuen Verlauf. Start, Neu und die Größenregler bleiben getrennt. Das Spiel speichert die Folge der Entscheidungen und den Startwert für die zufälligen Anordnungen. Beim Rücksprung bleibt das bisherige Bild sichtbar. Ab der Weggabelung und an späteren Aufgaben teilt das Spiel den Verlauf in Abschnitte. Es stellt die Eingaben des betroffenen Abschnitts im selben Fenster ohne Ton mit verkürzten Bewegungen wieder her und prüft das Ziel. Bei langen Wegen kann eine Pause entstehen. Erst wenn die Prüfung scheitert, versucht das Spiel eine Wiederherstellung per Neuladen. Nur der zusätzliche Wiederherstellungsversuch per Neuladen benötigt Sitzungsspeicher. Alte Spielstände haben erst ab dem Fortsetzen einen solchen Verlauf. Beim regulären Fortsetzen bleibt der Einstieg an der gespeicherten Aufgabe erhalten.
 
 Die Schrift ist die Original-Andika aus Lese-Domino. Für die Höhenmessung bei neuen Dialogen auch measurementLines und die Beispielansichten in start.html pflegen. Die Hilfe am Brunnen nennt den aktuellen Gegenstand. Persönliche Fragen brauchen keine frühere Unterhaltung. Erst in der Höhle wird auf den Hilferuf Bezug genommen. Der Häkelgeist fragt neutral nach, auch wenn ihn das Kind vorher nie um Hilfe gebeten hat.
 
@@ -74,3 +74,7 @@ Die neue [Spielakte](Spielakte_Teerunde.md) beschreibt die Bildauswahl, die Frag
 ## Aktueller Ablauf für Fluss und Hügel
 
 Die [Spielakte Fluss](Spielakte_Fluss.md) ersetzt den früheren Ablauf über den Rankengarten zum Hügel. Nach dem Build testet `python3 test_game.py 3` den Weg über Wiese und Hügel bis zur nachgeholten Befreiung. `python3 test_game.py 2` prüft die Variante mit späterem Samen und Blumentopf. `python3 test_garden.py` kontrolliert alle drei Verstecke einschließlich der Blickrichtung bei der Rückkehr zur Höhle.
+
+## Rücknavigation vom 14. Dezember 2026
+
+[Spielakte und Masterübersicht](Spielakte_Zurueck_2026-12-14.md) mit Prüfumfang und Grenzen. Nach dem Build zusätzlich `python3 test_back_input.py` und `python3 test_back_resume.py` ausführen.
