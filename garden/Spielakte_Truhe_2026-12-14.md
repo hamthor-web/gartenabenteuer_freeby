@@ -13,3 +13,9 @@ Das Wollknäuel macht dem Häkelgeist Platz. Er erklärt Wasserrad, Wasserglas, 
 ## Prüfung
 
 Mit dem vollständigen Offline-Build in Chromium ab gespeichertem Brunnenzustand alle sechs Fehlversuche, die zusätzliche Hilfe, alle drei Lösungen und den Übergang zum Öffnen der Truhe geprüft. Bei Edelmann die Sprechblase in 360 × 800, 800 × 360, 768 × 1024 und 1024 × 768 geprüft, mit normaler und großer Schrift sowie automatischer und manuell geänderter Spielfeldgröße. Auf dem kleinen Querbildschirm lässt sich der rechte Bereich scrollen. Tests auf echten Geräten stehen aus.
+
+## Nachtrag zum Höhlendialog
+
+Heike hat den Satz „Am Eingang hat JEMAND mir geantwortet.“ und vor der anschließenden Lichtfrage ein deutliches Augenrollen mit Kopfschütteln gewünscht. Im Testzweig folgt die Frage nach 1,75 Sekunden automatisch. Bei reduzierter Bewegung entfällt die Animation. Die Denkblase „Oh oh …“ ist offen und in dieser Fassung weggelassen.
+
+Stand 913f5af. Im Chromium-Test mit direktem Einstieg in die Szene und übersprungener Tonwartezeit wurden die Augenbewegungen anhand von Einzelbildern und der Übergang zur Lichtfrage geprüft.
