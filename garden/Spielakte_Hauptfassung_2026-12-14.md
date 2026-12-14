@@ -53,4 +53,8 @@ Heike möchte die Schritte mit der Laufbewegung beurteilen. Die erste Hörprobe 
 - Der animierte Abstieg im Brunnen verwendet „jensdickmann-schritte-auf-holz-388649.mp3“ (1,51 bis 5,02 s).
 - Der Schalter „Schritte an“ beziehungsweise „Schritte aus“ gilt auf diesem Gerät für alle Profile. Die Vorgabe ist an. Andere Spielgeräusche bleiben unabhängig. Bei reduzierter Bewegung und während der Rekonstruktion entfallen Schritte.
 
-Chromium, test_steps.py und test_back_speed.py. Geprüft wurden Tonstarts und -ende, Stummschalten, gespeicherte Einstellung, Fortsetzen ohne zusätzliche Schritte, Weg zum Brunnen, Abstieg und Höhleneingang, Rücknavigation und die Kopfzeile bei 360 × 800, 800 × 360, 768 × 1024 und 1024 × 768 mit beiden Größenreglern. Hörbeurteilung auf echten Geräten und Nutzungsrechte für die kommerzielle Fassung bleiben offen.
+Chromium, test_steps.py und test_back_speed.py. Geprüft wurden Tonstarts und -ende, Stummschalten, gespeicherte Einstellung, Fortsetzen ohne zusätzliche Schritte, Weg zum Brunnen, Abstieg und Höhleneingang, Rücknavigation und die Kopfzeile bei 360 × 800, 800 × 360, 768 × 1024 und 1024 × 768 mit beiden Größenreglern.
+
+**Entscheidung vom 14. Dezember 2026**
+
+Heike hat die Schrittgeräusche der Webfassung 85be8c1 bestätigt. Klang, Lautstärke, Timing und Schalter bleiben unverändert. Die Nutzungsrechte für eine kommerzielle Fassung sind weiterhin ungeprüft.
