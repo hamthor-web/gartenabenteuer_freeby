@@ -141,6 +141,29 @@ function rewindSnapshot(){
 function updateRewindButton(){
  $('#readBack').disabled=rewindRunning||(!rewindJournal.length&&!priorRewind)
 }
+// Only reversible operations in the current scene keep a live handler.
+// No DOM references in saved profiles. Rebuilds invalidate all old handlers.
+let liveSteps=new WeakMap();
+function cacheStep(entry,button){
+ if(!button.captureBack)return;
+ const restore=button.captureBack();
+ if(restore)liveSteps.set(entry,{restore,seed:gameRandomState});
+}
+function quickBack(entry){
+ const undo=liveSteps.get(entry);
+ if(!undo)return false;
+ try{
+  stopCaveEcho();
+  gameRandomState=undo.seed;
+  undo.restore();
+  if(rewindSnapshot().key!==entry.key)return false;
+  rewindJournal.pop();
+  liveSteps.delete(entry);
+  updateRewindButton();
+  if(checkpoint)saveGame();else writeLocal(saveKey,null);
+  return true;
+ }catch{return false}
+}
 function rememberRewindEntry(snapshot,button){
  if(rewindRunning||!playing||!snapshot)return;
  const i=snapshot.buttons.indexOf(button);
@@ -148,6 +171,7 @@ function rememberRewindEntry(snapshot,button){
  const entry={key:snapshot.key,index:i,label:rewindLabel(button)};
  const field=$('#actions input[type=text]');
  if(field)entry.answer=field.value;
+ cacheStep(entry,button);
  rewindJournal.push(entry);
  updateRewindButton()
 }
@@ -165,6 +189,7 @@ document.addEventListener('click',e=>{
 },true);
 document.addEventListener('keydown',e=>{if(rewindRunning&&e.isTrusted){e.preventDefault();e.stopImmediatePropagation()}},true);
 function startRewindJournal(resume,packet){
+ liveSteps=new WeakMap();
  if(packet){
   priorRewind=packet.prior||null;rewindBase=packet.base;rewindSeed=packet.seed;rewindResume=packet.resume;
   rewindJournal=[];gameRandomState=rewindSeed;return
@@ -193,6 +218,7 @@ function previousStep(){
 function readPrevious(){
  stopSnort();
  if(rewindRunning||(!rewindJournal.length&&!priorRewind))return;
+ if(rewindJournal.length&&quickBack(rewindJournal.at(-1)))return;
  const request=previousStep();
  saveGame();
  stopCaveEcho();
@@ -275,6 +301,7 @@ async function replayRewind(packet,inPlace=false){
   for(const entry of packet.entries){
    const button=await waitForRewindPage(entry,!packet.directTasks);
    if(!button)continue;
+   cacheStep(entry,button);
    restored.push(entry);
    button.click();await Promise.resolve()
   }

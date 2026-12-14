@@ -845,6 +845,10 @@ function showDialogueLine() {
   balloon.dataset.speaker = line.speaker;
   balloon.textContent = wholeWords(line.text);
   say('','','','Weiter');reserveDialogueSpace();
+  if(conversationStep+1<conversation.length&&!line.hideKeyAfter){
+    const step=conversationStep;
+    $('#next').captureBack=()=>()=>{conversationStep=step;showDialogueLine()};
+  }
   $('#next').focus({preventScroll:true});
 }
 
@@ -1049,6 +1053,15 @@ if(phase === 'garden'){
 
 landscape.innerHTML=img('garden','layer')+img('wall','layer')+doors()+(phase==='intro'?chests():'')+(chosen?keyBadge(): '');
 if(phase==='intro')placeHero();
+for(const b of landscape.querySelectorAll('.chest:enabled,.door:enabled')){
+ b.captureBack=()=>{
+  const prev={phase,selected,chosen,checkpoint,feedback:$('#feedback').textContent};
+  return ()=>{
+   ({phase,selected,chosen,checkpoint}=prev);
+   render();$('#feedback').textContent=prev.feedback;
+  }
+ }
+}
 if(phase==='intro')say('Das kleine Würstchen macht einen Spaziergang. Plötzlich steht es vor einer hohen Gartenmauer. In der Mauer sind drei bunte Türen. Davor stehen drei kleine Kisten.','Was wohl in den Kisten ist?','Tippe auf eine Kiste.');
 if(phase==='door')say('Auf dem Anhänger steht „'+chosen.toUpperCase()+'“.','Welche Tür öffnet mein Schlüssel?','Tippe auf eine Tür.');
 if(phase==='opened')say('Die '+adj[chosen]+' Tür öffnet sich!','Was ist wohl dahinter?','Gut gemacht!','Durch die Tür gehen');}
@@ -1079,7 +1092,13 @@ function feltGrain(g){
  }
  return g.createPattern(woolTile,'repeat');
 }
+let waterfallArt,crankArt,vineArt;
 function woolWaterfall(){
+ if(waterfallArt){
+   const copy=waterfallArt.cloneNode(false);
+   copy.getContext('2d').drawImage(waterfallArt,0,0);
+   return copy
+ }
  const sheet=document.createElement('canvas');sheet.width=600;sheet.height=480;
  const g=sheet.getContext('2d'),nap=feltGrain(g);
  let seed=329;
@@ -1116,6 +1135,7 @@ function woolWaterfall(){
  for(let i=0;i<3;i++)for(let j=0;j<20;j++){
    tuft(48+j*26+rnd()*12,409+18*i+rnd()*10,16+rnd()*15,.72)
  }
+ waterfallArt=sheet;
  return sheet
 }
 
@@ -1123,6 +1143,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   const well = place === destinations.brunnen;
   if (!visits.has(place)) visits.set(place,{step:0,pairs:[],open:[],deck:['Blume','🌼','Blatt','🍃','Stein','🪨'].map((v,i)=>({v,p:i>>1})).sort(()=>gameRandom()-.5)});
   const state=visits.get(place);
+  anchorRewind();
   const words=[['der','Eimer'],['die','Kurbel'],['das','Seil'],['die','Ranke']];
   const done=()=>well?state.step===words.length:state.pairs.length===3;
   const task=()=>well&&done()?'Jemand ruft um Hilfe.':done()?'Du hast alle drei gefunden!':well?'Welcher Artikel passt zu „'+words[state.step][1]+'“?':'Finde zu jedem Wort das passende Bild.';
@@ -1153,7 +1174,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   if(well)scene.classList.add('well-view');
   if(well){
     film.style.pointerEvents='none';film.style.zIndex='4';
-    scene.addEventListener('load',()=>paint(state.lift||0),{once:true});
+    scene.addEventListener('load',()=>{if(!state.route&&film.isConnected)paint(state.lift||0)},{once:true});
   }
   function paint(p){
     state.lift=p;
@@ -1168,7 +1189,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       c.clip(new Path2D('M136 167 Q157 160 178 167 L173 199 H141 Z'));
       c.drawImage(scene,0,0,660,371);c.restore();
     }
-    if(!state.crank){
+    if(!crankArt){
       const patch=document.createElement('canvas');patch.width=240;patch.height=180;
       const f=patch.getContext('2d');f.scale(4,4);f.translate(10,34);
       let seed=365;
@@ -1193,15 +1214,15 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       felt(0,0,-.66,25,5,ochre);
       felt(0,0,0,1,6.4,ochre);
       felt(20,-15,0,16,6.3,['#913923','#ff9860','#ce4f32','#7c2821']);
-      state.crank=patch;
+      crankArt=patch;
     }
-    c.save();c.translate(220,140);c.rotate(.24+p*4*Math.PI);c.drawImage(state.crank,-10,-34,60,45);c.restore();
+    c.save();c.translate(220,140);c.rotate(.24+p*4*Math.PI);c.drawImage(crankArt,-10,-34,60,45);c.restore();
     if(state.step>0)stroke('M137 '+(170-12*p)+' q20 6 39 0',4,'#ffb325');
     if(p>0){
       const v=Math.min(1,p*1.4);
       c.save();c.translate(158,167-12*p);c.scale(v,v);
       const path='M0 0 C18 -24 28 7 42 13 S84 9 94 -20 S139 -35 134 -8 Q123 8 116 -9';
-      if(!state.felt){
+      if(!vineArt){
         const fabric=document.createElement('canvas');
         fabric.width=480;fabric.height=240;
         const f=fabric.getContext('2d');f.scale(3,3);f.translate(8,50);
@@ -1238,19 +1259,21 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
           felt(new Path2D('M0 0 Q7 -16 25 0 Q13 16 0 0'),0,['#324b1b','#62832b',x%2?'#99bb3c':'#76a42c']);
           f.restore();
         }
-        state.felt=fabric;
+        vineArt=fabric;
       }
-      c.drawImage(state.felt,-8,-50,160,80);
+      c.drawImage(vineArt,-8,-50,160,80);
       c.restore();
     }
     c.restore();
   }
+  let liftRun=0;
   function lift(note){
+    const run=++liftRun;
     ball.disabled=true;
     say('Die Kurbel dreht sich. Der Eimer kommt nach oben.','',note);
     const start=performance.now();
     function frame(now){
-      if(!film.isConnected)return;
+      if(!film.isConnected||run!==liftRun)return;
       const t=motionReduced()?1:Math.min(1,Math.max(0,(now-start)/3000));
       paint(t*t*(3-2*t));
       if(t<1)return requestAnimationFrame(frame);
@@ -1353,6 +1376,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       "Schatzkarte": "Eine Schatzkarte zeigt dir, wo ein Schatz versteckt ist.",
       "Schatzsuche": "Bei einer Schatzsuche suchst du einen versteckten Schatz."
 };
+    let sparkle;
     function clue(){
       spirit.hidden=true;ball.hidden=false;ball.disabled=false;
       const [riddle,first,last,choices]=puzzles[progress.n];
@@ -1381,6 +1405,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         say(first+' + '+part+' = '+joined,'Das passt!','');
         const [left,top]=[[59,43],[75,41],[73,76]][progress.n];
         const star=document.createElement('div');
+        sparkle=star;
         if(progress.n===1){
           star.className='amethyst';
           star.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:5;mix-blend-mode:screen';
@@ -1407,6 +1432,18 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         progress.n++;progress.order=null;
         button(progress.n===3?'Truhe öffnen':'Nächstes Rätsel',()=>{star.remove();if(progress.n===3)openBox();else clue()},'action');
       },'choice',grid);
+      let wrong=-1;
+      for(const [i,b] of Array.from(grid.children).entries()){
+        b.captureBack=()=>{
+          const n=progress.n,order=progress.order,previous=wrong;
+          return ()=>{
+            sparkle?.remove();sparkle=null;progress.n=n;progress.order=order;
+            clue();
+            if(previous>=0)actions.querySelector('.wordgrid').children[previous].click();
+          };
+        };
+        b.addEventListener('click',()=>{wrong=i});
+      }
       button('Den Häkelgeist fragen',help,'action');back();
     }
     function help(){
@@ -1517,7 +1554,8 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
         function dialogue(lines,end){
           lock();
           if(lines[0][1]==='Oh, Entschuldigung!')draw();const [who,words]=lines[0];say('',words,'','',who);
-          button('Weiter',lines.length===1?end:()=>dialogue(lines.slice(1),end),'action');
+          const more=button('Weiter',lines.length===1?end:()=>dialogue(lines.slice(1),end),'action');
+          if(lines.length>1&&lines[1][1]!=='Oh, Entschuldigung!')more.captureBack=()=>()=>dialogue(lines,end);
         }
         async function river(){actions.replaceChildren();
           const art=new Image(),pieces=new Image();
@@ -1616,9 +1654,10 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             bird.restore();requestAnimationFrame(frame);
           }
           requestAnimationFrame(frame);
-          const wait=ms=>new Promise(r=>setTimeout(r,rewindRunning?Math.min(20,ms):ms));
+          const wait=ms=>rewindRunning?Promise.resolve():new Promise(r=>setTimeout(r,ms));
           const live=()=>stage.isConnected&&root.classList.contains('river');
           async function tween(ms,fn,flight=false){
+            if(rewindRunning){if(live())fn(1);return}
             await new Promise(done=>{let start;function step(now){
               if(!live())return done();start??=now;const p=motionReduced()?1:Math.min(1,(now-start)/ms);
               if(flight&&motionReduced()&&!rewindRunning){
@@ -1632,7 +1671,8 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             root.dataset.bx=bx;root.dataset.by=by;say('',words,'','',who)}
           function talk(lines,end){
             const [who,words]=lines[0];line(who,words);
-            button('Weiter',lines.length===1?end:()=>talk(lines.slice(1),end),'action')
+            const more=button('Weiter',lines.length===1?end:()=>talk(lines.slice(1),end),'action');
+            if(lines.length>1||words==='Bist du vielleicht JEMAND?')more.captureBack=()=>()=>talk(lines,end);
           }
           function sound(){
             if(rewindRunning)return;
@@ -1722,6 +1762,14 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
               clearTimeout(timer);timer=setTimeout(()=>hit=false,index?710:160);
               record(index)
             },'action',options);
+            for(const b of options.children)b.captureBack=()=>{
+              if(start!=null||busy)return;
+              const previous=seq.slice();
+              return ()=>{
+                clearTimeout(timer);hit=false;seq=previous;stage.querySelector('.drum')?.remove();
+                play(previous.length?dots(previous):note);
+              }
+            };
             pad.onpointerdown=down;pad.onpointerup=pad.onpointercancel=up;pad.oncontextmenu=e=>e.preventDefault();
             pad.onkeydown=e=>{if([' ','Enter'].includes(e.key))down(e)};pad.onkeyup=e=>{if([' ','Enter'].includes(e.key))up(e)};
             button('Noch einmal hören',()=>{if(start==null){pad.remove();listen()}});
@@ -2019,12 +2067,13 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       spirit.src=derwischConversationPoses[1].src;spirit.style.left='51%';
       if(progress.orderRocks)return followYarn(yarnCanvas());if(progress.n===3)return openBox();
       if(progress.n)return clue();
-      say('','Ist hier unten jemand?');echoPage=true;playCaveEcho();button('Weiter',()=>{
+      say('','Ist hier unten jemand?');echoPage=true;playCaveEcho();const echoNext=button('Weiter',()=>{
  const lines=['Ah, offensichtlich ist hier JEMAND.','Mal sehen, ob ich ihn finde.','Da steht ja eine Truhe!'];
- function nextLine(){say('',lines.shift());button('Weiter',lines.length?nextLine:readChest,'action')}
+ function nextLine(i=0){say('',lines[i]);button('Weiter',i+1<lines.length?()=>nextLine(i+1):readChest,'action').captureBack=()=>()=>nextLine(i)}
  nextLine()
  function readChest(){say('Auf der Truhe steht etwas geschrieben.','Drei Wörter öffnen meinen Deckel.','','',null);
       button('Erstes Rätsel lesen',clue,'action');back();}},'action');
+      echoNext.captureBack=()=>arrive;
     }
     function land(){
       if(!film.isConnected)return;
@@ -2040,7 +2089,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   function result(route){
     state.route=route;
     if(route==='down'){
-      inside(true);return descend();
+      anchorRewind();inside(true);return descend();
     }else{
       state.route='';outside();say('Das kleine Würstchen folgt der grünen Ranke zum Rankengarten.','');
       button('Weiter',()=>adventure(true),'action')
@@ -2048,7 +2097,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   }
   function board(note=''){
     if(well){
-      paint(state.raised?1:0);
+      if(!state.route)paint(state.raised?1:0);
       if(state.step===3&&!state.raised)return lift(note);
     }
     if(well&&done()){
@@ -2087,6 +2136,16 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
           state.step++;
           board('Richtig, '+a+' '+noun+'!');
         },'choice',grid);
+        for(const b of grid.children)b.captureBack=()=>{
+          const prev={...state},story=$('#story').textContent;
+          return ()=>{
+            liftRun++;
+            Object.assign(state,prev);
+            state.raised=prev.raised;state.attempts=prev.attempts;
+            ball.hidden=ball.disabled=false;spirit.hidden=true;
+            board(note);$('#story').textContent=story;
+          }
+        };
       }else{
         state.deck.forEach(({v,p},i)=>{
           const found=state.pairs.includes(p),up=found||state.open.includes(i);
@@ -2114,7 +2173,9 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   }
   function question(q,answer){
     say('',q);
-    button('Weiter',answer,'action').focus({preventScroll:true});
+    const next=button('Weiter',answer,'action');
+    next.captureBack=()=>()=>question(q,answer);
+    next.focus({preventScroll:true});
   }
   function line(answer){
     say('',answer,'','','derwisch');
@@ -2175,6 +2236,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     if(page===0)button('Was bedeutet „'+words[state.step][1]+'“?',()=>question('Was bedeutet „'+words[state.step][1]+'“?',()=>respond('',meanings[state.step])),'choice question');
     button(page?'Zurück zu den Fragen':'Mehr über den Häkelgeist',()=>menu(1-page));
     button(page?'Danke!':'Danke, ich versuche es noch mal.',leave);
+    for(const b of actions.children)b.captureBack=()=>()=>menu(page,answer);
     actions.firstChild.focus({preventScroll:true});
   }
   function ask(){
@@ -2245,6 +2307,10 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
           state.pairs.push(p);state.open=[];fly(...stops[state.pairs.length]);
           playCards('Das passt!');
         },'choice',grid);
+        card.captureBack=()=>{
+          const pairs=state.pairs.slice(),open=state.open.slice();
+          return ()=>{state.pairs=pairs;state.open=open;perch(...stops[pairs.length]);playCards(note)};
+        };
         if(visible&&pic!==-1)card.replaceChildren(tile([4,1,3][pic],['Blume','Blatt','Stein'][pic]));
         if(!visible)card.setAttribute('aria-label','Karte '+(i+1));
         card.disabled=visible||state.open.length===2;
@@ -2486,9 +2552,16 @@ function adventure(early=false,resume={}){
      $('#feedback').textContent=attempts>=2?'In dem Wort ist ein l zu viel. Achte auch auf den großen Anfangsbuchstaben.':'Schau dir das Wort noch einmal genau an.';
      return;
     }
-    say('Genau! Wolke schreibt man nur mit einem l.','');
-    btn('Weiter',()=>lines(list.slice(1),end),'action');
+    function correct(){say('Genau! Wolke schreibt man nur mit einem l.','');btn('Weiter',()=>lines(list.slice(1),end),'action').captureBack=()=>correct}
+    correct();
    },'action');
+   check.captureBack=()=>{
+    const value=field.value,count=attempts,hint=$('#feedback').textContent;
+    return ()=>{
+     attempts=count;field.value=value;
+     say(txt,'',hint);$('#actions').replaceChildren(field,check);
+    }
+   };
    field.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){
      e.preventDefault();
      if(!e.isTrusted||e.repeat||rewindRunning)return;
@@ -2498,7 +2571,8 @@ function adventure(early=false,resume={}){
    return;
   }
 say(type==='n'?txt:'',type==='n'?'':txt,'','',type==='n'?null:type);
-  btn('Weiter',()=>list.length===1?end():lines(list.slice(1),end),'action')
+  const more=btn('Weiter',()=>list.length===1?end():lines(list.slice(1),end),'action');
+  if(list.length>1)more.captureBack=()=>()=>lines(list,end);
  }
  function task(text,options,good,go,errors){
   say(text,'');options.forEach((v,i)=>btn(v,()=>{if(i===good)return go();$('#feedback').textContent=errors[i]}))
@@ -3005,6 +3079,7 @@ function anchorRewind(){
  if(!playing||rewindRunning||!rewindJournal.length)return;
  const base=JSON.parse(serializeState(gameState()));
  priorRewind=previousStep();
+ liveSteps=new WeakMap();
  rewindJournal=[];rewindBase=base;rewindSeed=gameRandomState;rewindResume=true
 }
 function saveGame(){
