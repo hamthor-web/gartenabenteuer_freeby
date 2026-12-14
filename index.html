@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Das kleine Würstchen und der geheimnisvolle Garten</title><style>body{margin:8vh auto;padding:20px;max-width:38em;font:20px/1.5 system-ui,sans-serif;background:#f1f0e5;color:#26382d}progress{width:100%;height:24px}button{font:inherit;padding:12px}</style></head><body><h1>Das kleine Würstchen und der geheimnisvolle Garten</h1><p id="status" role="status">Die Spielprobe wird geladen …</p><progress id="progress" max="10" value="0"></progress><button id="retry" hidden>Erneut versuchen</button>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#365c40"><link rel="apple-touch-icon" href="./icon-192.png"><script src="./install.js"></script><title>Das kleine Würstchen und der geheimnisvolle Garten</title><style>body{margin:8vh auto;padding:20px;max-width:38em;font:20px/1.5 system-ui,sans-serif;background:#f1f0e5;color:#26382d}progress{width:100%;height:24px}button{font:inherit;padding:12px}</style></head><body><h1>Das kleine Würstchen und der geheimnisvolle Garten</h1><p>Testversion: vollständige Rücknavigation</p><p id="status" role="status">Die Spielprobe wird geladen …</p><progress id="progress" max="10" value="0"></progress><button id="retry" hidden>Erneut versuchen</button>
 <script>
 (async()=>{
  const status=document.getElementById('status'),progress=document.getElementById('progress'),retry=document.getElementById('retry');
  retry.onclick=()=>location.reload();
- const support={"garden/index.html": "57a7acc3a70ac7dae412024d793fc5db499f4c87e9b966bddc9d4e5238b9b567", "garden/start.js": "542301ed50727c196252b21b42264f34156f756100da1c258f9eb671e4e49abb", "garden/start.css": "4bee211f2676e8bf2b9b735a8c17c4ecea0a73d232c9df7767e3bce02013fed4", "garden/start.html": "b792a8fdf3f7d2ecfd5f6af310294c28571732284ebc61502d0b6c19a29d810f", "garden/fonts/Andika-Regular.ttf": "202b96b1f174a4a43baefe885b40dacacb81786755efd08ed4b7704e79c45515", "garden/fonts/Andika-Bold.ttf": "4361126189a2d0e0da66999352db58aaf1b4ca940faf8a8239d725f8303d890d"};
+ const support={"garden/index.html": "52b40e1f05e1d9651415ac8ebc7eafe4a78a7f9045555e07a530cdd99bf4aa1c", "garden/start.js": "87f0da266f327ddcb9a428aeb211d3dacf6b2497c9e8a49fc52ffa8c37d8c153", "garden/start.css": "dca06c791243e10b1a5a57a8fd9be459e67a93ed04b0458ee12da91eb0af2f0a", "garden/start.html": "b7bf36daa0cf0e2a1d1682654b5ed106ee8460100edf7abe1cf4b640fbccd13d", "garden/fonts/Andika-Regular.ttf": "202b96b1f174a4a43baefe885b40dacacb81786755efd08ed4b7704e79c45515", "garden/fonts/Andika-Bold.ttf": "4361126189a2d0e0da66999352db58aaf1b4ca940faf8a8239d725f8303d890d"};
  async function load(path){
    const file=path.startsWith('../')?path.slice(3):''+path;
    if(!support[file])return fetch(path);
@@ -12,7 +12,7 @@
      const r=await fetch(path+"?v="+support[file].slice(0,12));
      if(r.ok){const b=await r.arrayBuffer();if(b.byteLength)return new Response(b)}
    }catch{}
-   const backup='https://raw.githubusercontent.com/hamthor-web/gartenabenteuer_freeby/c4eee8796f2891b54030dbd49fd947d1bb810e94/';
+   const backup='https://raw.githubusercontent.com/hamthor-web/gartenabenteuer_freeby/3ad8bacca4ff5f7aa8d1e975f20c668c7165bc58/';
    const r=await fetch(backup+file,{credentials:'omit',referrerPolicy:'no-referrer'});
    const b=await r.arrayBuffer();
    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
@@ -68,6 +68,7 @@
  }
  if(source.includes('@@'))throw Error('Unvollständiger Spielaufbau.');
  status.textContent='Spiel wird geöffnet …';
+ source=source.replace('</head>',`<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#365c40"><link rel="apple-touch-icon" href="./icon-192.png"><script src="./install.js"><\/script><style>#installGarden[hidden]{display:none!important}#welcome #installGarden:not(.infoBtn){min-height:48px;color:#294a32;background:#e4efcc;border:2px solid #617c51;font-weight:bold}</style></head>`);
  document.open();document.write(source);document.close();
  }catch(e){status.textContent='Die Spielprobe konnte nicht geladen werden: '+e.message;retry.hidden=false}
 })();
