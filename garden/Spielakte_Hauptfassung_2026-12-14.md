@@ -43,3 +43,14 @@ Chromium-Prüfung mit test_seed_choice.py bei 403 × 898, 800 × 360, 768 × 102
 Heike möchte, dass das Kind das ganze Wort selbst schreibt. „Wollke“ steht nur in der Aufgabe. Das Eingabefeld beginnt leer. „Wolke“ ist richtig, „wolke“ führt zum Hinweis auf den großen Anfangsbuchstaben. Eine leere Eingabe zählt nicht als Fehlversuch. Der Drache behält seinen Namen mit zwei l.
 
 Chromium mit test_back_input.py bei 360 × 800, 800 × 360, 768 × 1024 und 1024 × 768. Geprüft wurden beide Größenregler, leere und falsche Eingaben, die vollständige Eingabe, Bestätigung per Taste und Schaltfläche sowie Zurück mit erhaltener Eingabe. Die Bildschirmtastatur auf echten Geräten bleibt ungeprüft.
+
+## Schritte zum Ausprobieren · 14. Dezember 2026
+
+Heike möchte die Schritte mit der Laufbewegung beurteilen. Die erste Hörprobe aus einzeln zusammengesetzten Schritten klang holprig. Im Spiel laufen zusammenhängende Ausschnitte der drei gelieferten Aufnahmen. Das Tempo orientiert sich am achtteiligen Gangzyklus von 864 ms. Es gibt keine einzelnen künstlichen Trittimpulse.
+
+- Wiese und Gartenwege verwenden „Wiese Schritte.mp3“ (58,26 bis 60,81 s).
+- An der Gartenmauer läuft „steps-on-Stein.mp3“ (0 bis 2,50 s). Die Höhle verwendet dieselbe Aufnahme mit kurzem Nachhall.
+- Der animierte Abstieg im Brunnen verwendet „jensdickmann-schritte-auf-holz-388649.mp3“ (1,51 bis 5,02 s).
+- Der Schalter „Schritte an“ beziehungsweise „Schritte aus“ gilt auf diesem Gerät für alle Profile. Die Vorgabe ist an. Andere Spielgeräusche bleiben unabhängig. Bei reduzierter Bewegung und während der Rekonstruktion entfallen Schritte.
+
+Chromium, test_steps.py und test_back_speed.py. Geprüft wurden Tonstarts und -ende, Stummschalten, gespeicherte Einstellung, Fortsetzen ohne zusätzliche Schritte, Weg zum Brunnen, Abstieg und Höhleneingang, Rücknavigation und die Kopfzeile bei 360 × 800, 800 × 360, 768 × 1024 und 1024 × 768 mit beiden Größenreglern. Hörbeurteilung auf echten Geräten und Nutzungsrechte für die kommerzielle Fassung bleiben offen.
