@@ -240,10 +240,13 @@ def run(browser,route,bonus=False,return_test=False):
   t.evaluate("""()=>{
     window.sawFire=false;
     const watch=new MutationObserver(()=>{
-      const f=document.querySelector('canvas[aria-label="Tüdelinos große Filzflamme"]')
+      const f=document.querySelector('canvas[aria-label="Wollkes große Filzflamme"]')
       if(f){window.sawFire=f.getContext('2d').getImageData(730,350,1,1).data[3]>0;watch.disconnect()}
     });watch.observe(landscape,{childList:true})
   }""")
+  advance('Wort prüfen')
+  t.get_by_label('Schreibe das Wort richtig').fill('Wolke')
+  hit('Wort prüfen')
   advance('Weil er Angst vor der Fledermaus hatte.')
   assert t.evaluate('window.sawFire')
   print('PASS Filzwasserfall und Flamme',flush=True)

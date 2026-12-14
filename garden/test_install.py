@@ -39,6 +39,30 @@ def run_install(browser):
             b.wait_for(state='hidden')
             assert page.evaluate('window.called')
             print('PASS Installieren',flush=True)
+            def hit(name):
+                page.get_by_role('button',name=name,exact=True).click()
+            hit('Ohne Namen spielen')
+            hit('Spiel beginnen')
+            hit('Weiter')
+            page.locator('.chest').first.click()
+            hit('Weiter')
+            hit('Weiter')
+            page.evaluate('document.fonts.ready')
+            for w,h in [(393,780),(780,393),(360,800),(800,360),(768,1024),(1024,768)]:
+                page.set_viewport_size(dict(width=w,height=h))
+                for font in range(3):
+                    for zoom in (0,55,100):
+                        page.evaluate('z=>setScale(z)',zoom)
+                        page.wait_for_timeout(160)
+                        assert page.evaluate('''()=>{
+                          const b=floating.getBoundingClientRect(),r=root.getBoundingClientRect();
+                          return floating.textContent==='Welche Tür öffnet mein Schlüssel?' &&
+                           b.width>0 && b.bottom<=r.top && b.left>=0 && b.right<=innerWidth &&
+                           root.querySelectorAll('.door').length===3 &&
+                           [...root.querySelectorAll('.door')].every(d=>d.getBoundingClientRect().top>b.bottom)
+                        }'''),(w,h,font,zoom)
+                    hit('Schriftgröße ändern')
+            print('PASS Denkblase über dem Bild, 54 Kombinationen',flush=True)
         finally:
             page.close()
             server.shutdown()
