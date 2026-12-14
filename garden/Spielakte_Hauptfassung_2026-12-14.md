@@ -19,3 +19,13 @@ Heike hat entschieden, dass das Ausführen einer sichtbaren Aufgabe die Lesebest
 Heike möchte vor der Echoantwort Lesezeit und ab dem Höhleneingang Denkblasen unmittelbar am Kopf des Würstchens. Die eingestellten 3,5 Sekunden sind eine erste Abstimmung. Bei einem Seitenwechsel wird das Echo abgebrochen. In der Höhle rückt die Denkblase nur so weit nach oben, wie es für die Sicht auf andere Figuren und Gegenstände nötig ist.
 
 Beide Wege mit den direkten Aufgaben in Chromium bis zum Ende gespielt. Frühere Türwahl, Zurück zur Kiste, Abzweigungen, drei Blattverstecke und Flusstüren geprüft. Echo mit verzögertem Start und Rücksprung geprüft. Position der Denkblase bei 403 × 898, 360 × 800, 800 × 360, 768 × 1024 und 1024 × 768 mit verschiedenen Schrift- und Spielfeldgrößen kontrolliert. Keine Geräteabnahme. Webstand ea6d497.
+
+## Flüssigeres Zurückgehen · 14. Dezember 2026
+
+Heike möchte kürzere Wartezeiten beim Zurückgehen. Für direkt umkehrbare Aktionen stellt das Spiel die vorige Bedienung und die zugehörigen Zustände vor Ort wieder her. Das betrifft unter anderem Kisten, Türen, Artikel, Memory-Karten, die Wortwahl an der Truhe, Klopfzeichen, Rechtschreibung und viele Dialoge. Beim erneuten Öffnen, bei komplexen Übergängen und falls der vorige Zustand nicht exakt stimmt, rekonstruiert das Spiel den Ablauf vom letzten geeigneten Zwischenstand. Kurbel, Ranke und Wasserfall werden wiederverwendet. Profilkennungen bleiben unverändert.
+
+### Prüfung
+
+Mit `python test_back_speed.py` nach dem Build wurden 13 Rücksprünge in Chromium verglichen. Bei der Wortwahl an der Truhe brauchte die Wiederherstellung vor der Änderung 1483, 1560 und 1937 ms. Im erneuten Durchlauf waren es 8, 3 und 2 ms. Gemessen wurde vom Funktionsaufruf bis zur Wiederherstellung der Bedienung, ohne den anschließenden Bildaufbau auf dem Gerät. Die Zeiten sind keine Garantie für Mobilgeräte.
+
+Weitere Prüfungen umfassten Wischen und Schaltfläche, geänderte Auswahl, beide Spielwege, Klopfen, Echo, Drachenstimme, drei Flusstüren, Rechtschreibung mit Eingabetaste und Schaltfläche sowie Wiederaufnahme an der Gabelung bei 360 × 800, 800 × 360, 768 × 1024 und 1024 × 768. Noch keine Messung auf einem echten Smartphone oder iPad. Webstand 4a34bb9.
