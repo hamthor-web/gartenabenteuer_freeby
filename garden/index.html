@@ -1682,7 +1682,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             await tween(1500,p=>open=p*p*(3-2*p));if(!live())return;await weiter();
             talk([['hero','Hallo?'],['hero','Bist du vielleicht JEMAND?']],()=>{
               line('eyes','Nicht dein Ernst!');
-              function reply(){talk([['hero','Warum eigentlich nicht?'],['hero','Am Eingang hat man mir mit JEMAND geantwortet …']],askLight)}
+              function reply(){talk([['hero','Warum eigentlich nicht?'],['hero','Am Eingang hat JEMAND mir geantwortet.']],askLight)}
               if(rewindRunning)return reply();
               snorting=true;
               let finished=false;
