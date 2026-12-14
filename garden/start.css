@@ -213,7 +213,7 @@ button,input,select,textarea,summary{font-family:Andika,Arial,sans-serif}
 #prologue{min-height:100svh;display:grid;place-items:center;padding:clamp(8px,2vw,28px);background:radial-gradient(ellipse at 34% 30%,#fff5cf,#ede6cc 48%,#d1ddc2);color:#293e2f}
 .proLayout{display:grid;align-items:center;width:min(1240px,100%);grid-template-columns:minmax(0,1.52fr) minmax(290px,1fr);gap:clamp(12px,2vw,32px)}
 #proArt{width:var(--art,100%);justify-self:center;position:relative;overflow:hidden;border-radius:22px;box-shadow:0 12px 32px #43271138;background:#694526;isolation:isolate}
-#proFilm{display:block;width:100%;aspect-ratio:688/566;object-fit:cover}
+#proFilm{display:block;width:100%;aspect-ratio:1672/940;object-fit:contain}
 .proWords{display:grid;gap:clamp(12px,3vh,32px);align-content:center}
 .proTools,.proNav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 #prologue button{padding:6px 13px;background:#fffbef;color:#304e37;border:1px solid #acac87;font-weight:bold;min-width:44px}

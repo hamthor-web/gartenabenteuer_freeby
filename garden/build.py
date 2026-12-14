@@ -21,10 +21,34 @@ source=(here/'index.html').read_text(encoding='utf8')
 source=source.replace('@@cave-echo@@','data:audio/mpeg;base64,'+base64.b64encode((here/'jemand-echo.mp3').read_bytes()).decode('ascii'))
 for file in ['start.css','start.html','start.js']:
  source=source.replace('@@'+file+'@@',(here/file).read_text(encoding='utf8'))
+for name,kind in [('Buecherwand.mp4','video/mp4'),('Buecherwand.webp','image/webp')]:
+ data[name]='data:'+kind+';base64,'+base64.b64encode((here/name).read_bytes()).decode()
+import shutil,json
+web=out/'web'
+shutil.copytree(here/'web',web,dirs_exist_ok=True)
+page=source.replace('</head>',(web/'head.html').read_text()+'</head>')
+(web/'head.html').unlink()
+media=web/'medien'
+media.mkdir(exist_ok=True)
+for name,uri in data.items():
+ (media/name).write_bytes(base64.b64decode(uri.split(',')[1]))
+ page=page.replace('@@'+name+'@@','medien/'+name)
 for weight in ['Regular','Bold']:
  font=(here/'fonts'/f'Andika-{weight}.ttf').read_bytes()
+ name=f'Andika-{weight}.ttf'
+ (media/name).write_bytes(font)
+ page=page.replace(f'@@font-{weight}@@','medien/'+name)
  source=source.replace(f'@@font-{weight}@@','data:font/ttf;base64,'+base64.b64encode(font).decode('ascii'))
 for mode in ['android','html']:
- text=re.sub(r'@@([0-9]+[.][a-z0-9]+)@@',lambda m:m[1] if mode=='android' and not m[1].endswith(('.mp4','.webm')) else data[m[1]],source)
+ text=re.sub(r'@@((?:[0-9]+|Buecherwand)[.][a-z0-9]+)@@',lambda m:m[1] if mode=='android' and not m[1].endswith(('.mp4','.webm')) else data[m[1]],source)
  assert '@@' not in text
  (assets/'index.html' if mode=='android' else out/'Gartenabenteuer.html').write_text(text,encoding='utf8')
+
+assert '@@' not in page
+(web/'index.html').write_text(page,encoding='utf8')
+files=sorted(f for f in web.rglob('*') if f.is_file() and f.name!='sw.js')
+worker=web/'sw.js'
+digest=hashlib.sha256(worker.read_bytes())
+for f in files:
+ digest.update(f.read_bytes())
+worker.write_text(worker.read_text().replace('@@version@@',digest.hexdigest()[:16]).replace('/*files*/',json.dumps([str(f.relative_to(web)) for f in files])))

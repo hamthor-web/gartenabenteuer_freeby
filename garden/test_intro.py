@@ -13,7 +13,7 @@ with sync_playwright() as pw:
  hit('Ohne Namen spielen');hit('Spiel beginnen')
  p.wait_for_function('proFilm.currentTime>.25')
  p.screenshot(path='/tmp/first.jpg')
- p.wait_for_function('proFilm.ended')
+ p.wait_for_function('proFilm.ended',timeout=23000)
  hit('Weiter')
  p.screenshot(path='/tmp/gaze.jpg')
  hit('Weiter')

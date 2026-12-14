@@ -1,36 +1,11 @@
-"""Serve the Pages loader with the real game and check the installation UI."""
+"""Build before testing the published web app."""
 from pathlib import Path
-import tempfile,shutil,base64,threading,functools,http.server
+import tempfile,shutil,threading,functools,http.server
 def run_install(browser):
     src=Path(__file__).resolve().parent
     with tempfile.TemporaryDirectory() as tmp:
-        base=Path(tmp)
-        web=base
-        shutil.copytree(src/'web',web,dirs_exist_ok=True)
-        (web/'garden').mkdir()
-        for f in ['start.css','start.html','start.js']:
-            shutil.copy(src/f,web/'garden'/f)
-        (web/'garden/index.html').write_text((src/'index.html').read_text().replace('@@cave-echo@@','data:audio/mpeg;base64,'+base64.b64encode((src/'jemand-echo.mp3').read_bytes()).decode()))
-        (base/'garden').mkdir(exist_ok=True)
-        (base/'garden/fonts').symlink_to(src/'fonts')
-        (base/'prototypen').symlink_to(src.parent/'prototypen')
-        recovered=[]
-        class Handler(http.server.SimpleHTTPRequestHandler):
-            def do_GET(self):
-                path=self.path.split('?')[0]
-                name=path.split('/')[-1]
-                if path.startswith('/prototypen/') and name in ('spiel-01','voll'):
-                    self.send_response(200)
-                    self.send_header('Content-Length','0')
-                    self.end_headers()
-                    return
-                if path.startswith('/backup/'):
-                    recovered.append(name)
-                    self.path=path.replace('/backup/','/',1)
-                super().do_GET()
-        loader=web/'index.html'
-        loader.write_text(loader.read_text().replace('https://raw.githubusercontent.com/hamthor-web/gartenabenteuer_freeby/cb7c346a76714c87f963ce0cc2b6faf9026b3c44/','/backup/'))
-        handler=functools.partial(Handler,directory=tmp)
+        shutil.copytree(src/'out/web',tmp,dirs_exist_ok=True)
+        handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=tmp)
         server=http.server.ThreadingHTTPServer(('127.0.0.1',0),handler)
         threading.Thread(target=server.serve_forever,daemon=True).start()
         page=browser.new_page()
@@ -39,8 +14,7 @@ def run_install(browser):
             page.goto(f'http://127.0.0.1:{server.server_port}/')
             b=page.locator('#installGarden')
             b.wait_for(timeout=60000)
-            assert sorted(recovered)==['spiel-01','voll'],recovered
-            print('PASS Wiederherstellung zweier leerer Medienteile',flush=True)
+            assert not page.locator("progress").count()
             page.evaluate('navigator.serviceWorker.ready.then(r=>r.scope)')
             session=page.context.new_cdp_session(page)
             assert not session.send('Page.getAppManifest')['errors']
@@ -60,7 +34,14 @@ def run_install(browser):
             def hit(name):
                 page.get_by_role('button',name=name,exact=True).click()
             hit('Ohne Namen spielen')
-            hit('Spiel beginnen');hit('Intro überspringen')
+            hit('Spiel beginnen')
+            page.wait_for_function('proFilm.currentTime>.25')
+            page.context.set_offline(True)
+            page.reload()
+            hit('Spiel beginnen')
+            page.wait_for_function('proFilm.currentTime>.25')
+            page.context.set_offline(False)
+            hit('Intro überspringen')
             page.locator('.chest').first.click()
             page.evaluate('document.fonts.ready')
             for w,h in [(393,780),(780,393),(360,800),(800,360),(768,1024),(1024,768)]:
@@ -79,6 +60,7 @@ def run_install(browser):
                     hit('Schriftgröße ändern')
             print('PASS Denkblase über dem Bild, 54 Kombinationen',flush=True)
         finally:
+            page.context.set_offline(False)
             page.close()
             server.shutdown()
             server.server_close()
