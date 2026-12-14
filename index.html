@@ -4,7 +4,21 @@
 (async()=>{
  const status=document.getElementById('status'),progress=document.getElementById('progress'),retry=document.getElementById('retry');
  retry.onclick=()=>location.reload();
- async function load(path){const r=await fetch(path);if(!r.ok)throw Error(path+' ('+r.status+')');return r}
+ const support={"garden/index.html": "5917eefc793efdfbd1b4b2241100e673040fe65927f40c10055a33ec26ab696c", "garden/start.js": "c81780823f4898fe147d6fdad8769cc39e98009b3074a954f3904f742c7614f8", "garden/start.css": "4bee211f2676e8bf2b9b735a8c17c4ecea0a73d232c9df7767e3bce02013fed4", "garden/start.html": "98836cd795c039351f34e13c359b031bed8cc47df5944ee4f9be527d2e39318c", "garden/fonts/Andika-Regular.ttf": "202b96b1f174a4a43baefe885b40dacacb81786755efd08ed4b7704e79c45515", "garden/fonts/Andika-Bold.ttf": "4361126189a2d0e0da66999352db58aaf1b4ca940faf8a8239d725f8303d890d"};
+ async function load(path){
+   const file=path.startsWith('../')?path.slice(3):''+path;
+   if(!support[file])return fetch(path);
+   try{
+     const r=await fetch(path);
+     if(r.ok){const b=await r.arrayBuffer();if(b.byteLength)return new Response(b)}
+   }catch{}
+   const backup='https://raw.githubusercontent.com/hamthor-web/gartenabenteuer_freeby/cb7c346a76714c87f963ce0cc2b6faf9026b3c44/';
+   const r=await fetch(backup+file,{credentials:'omit',referrerPolicy:'no-referrer'});
+   const b=await r.arrayBuffer();
+   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
+   if(!r.ok||hash!==support[file])throw Error('Datei fehlt: '+file);
+   return new Response(b);
+ }
  try{
  const archive='prototypen/2026-12-12-spielende/';
  const names=[...Array.from({length:9},(_,i)=>'spiel-0'+i),'voll'];
