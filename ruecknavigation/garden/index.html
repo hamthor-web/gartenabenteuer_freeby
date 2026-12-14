@@ -440,7 +440,7 @@ function alignTalk(){
     if(who==='hero'&&root.classList.contains('batroom'))top=h*.22;
   }
   root.classList.toggle('atDoors',['intro','door','opened'].includes(phase));
-  if(root.classList.contains('atDoors'))top=Math.min(h*.25,24);
+  if(root.classList.contains('atDoors'))top=Math.min(h*.25,16); // Keep the balloon above the picture.
   if(landscape.querySelector('[aria-label="Schmetterling"]'))top=Math.min(top,h*.33);
   if(landscape.querySelector('.potBloom'))top=Math.min(top,h*.36);
   if(who==='eyes'&&Number(root.dataset.by)<60)top=h*.27;
