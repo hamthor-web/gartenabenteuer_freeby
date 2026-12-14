@@ -74,3 +74,9 @@ Chromium-Prüfung mit test_intro.py, test_profiles.py und test_steps.py. Video b
 Auf Heikes Wunsch erscheinen die vier Fragen im Buchintro als gelbe Denkblasen in den Farben des Würstchens. Im Hochformat stehen sie über dem Bild, im Querformat auf breiten Geräten links daneben. Gesicht, Buch und Türen bleiben frei. „Huch!“ bleibt als Ausruf im bisherigen Textfeld.
 
 Chromium mit test_intro.py bei 360 × 800, 800 × 360, 768 × 1024 und 1024 × 768. Beide Größenregler, Navigation und Fortsetzen geprüft. Zusätzlich Sichtprüfung bei 320 × 640 mit großer Schrift. Auf kleinen Bildschirmen kann geringfügiges Scrollen nötig sein.
+
+## Blickkontakt und Blätterrichtung · 14. Dezember 2026
+
+Heike möchte, dass das Würstchen beim Fragen zum Kind sieht. Der eingebettete Clip endet jetzt nach dem Aufschlagen mit angehobenem Blick und einem Lächeln. Das letzte Bild bleibt beim Lesen stehen. Bei reduzierter Bewegung zeigt das Intro diese Einstellung als Standbild. Die hochgeladene Originalaufnahme bleibt unverändert.
+
+Die Seite zur Gartenmauer blättert von rechts nach links. test_intro.py prüft die Lage der rechten und linken Blattkante während des Umblätterns, das Videoende sowie Navigation, Größenregler und Fortsetzen. Chromium in vier Handy- und Tabletformaten, keine Geräteprüfung.

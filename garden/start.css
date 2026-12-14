@@ -230,7 +230,7 @@ button,input,select,textarea,summary{font-family:Andika,Arial,sans-serif}
 #proShadow{position:absolute;left:3%;bottom:14%;width:18%;height:4%;border-radius:50%;background:#562c1666;filter:blur(3px)}
 #prologue[data-page="2"] :is(#proHero,#proShadow){visibility:hidden}
 #prologue[data-page="2"] #proLeaf{animation:leafIn 1.15s ease-in-out}
-@keyframes leafIn{0%{opacity:1;transform:rotateY(-178deg)}88%{opacity:1;transform:rotateY(0)}100%{opacity:0}}
+@keyframes leafIn{0%{opacity:1;transform:rotateY(0)}75%{opacity:1}100%{opacity:0;transform:rotateY(-179deg)}}
 #prologue:is([data-page="3"],[data-page="4"]) #proGarden{width:100%;border-radius:0;transition:width 1.1s ease}
 #prologue:is([data-page="3"],[data-page="4"]) #proGarden:after{opacity:0;transition:opacity .8s}
 #prologue[data-page="3"] #proHero{animation:tumble 1.7s both}

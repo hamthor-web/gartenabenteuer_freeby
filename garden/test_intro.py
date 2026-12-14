@@ -14,7 +14,19 @@ with sync_playwright() as pw:
  p.wait_for_function('proFilm.currentTime>.25')
  p.screenshot(path='/tmp/first.jpg')
  p.wait_for_function('proFilm.ended')
- hit('Weiter');hit('Weiter')
+ hit('Weiter')
+ p.screenshot(path='/tmp/gaze.jpg')
+ hit('Weiter')
+ assert p.evaluate("""()=>{
+  const leaf=document.querySelector('#proLeaf'),anim=leaf.getAnimations()[0];
+  const mid=document.querySelector('#proBook').getBoundingClientRect();
+  const centre=mid.left+mid.width/2;
+  anim.pause();anim.currentTime=100;
+  const right=leaf.getBoundingClientRect().right;
+  anim.currentTime=970;
+  const left=leaf.getBoundingClientRect().left;
+  anim.play();return right>centre+25 && left<centre-25;
+ }""")
  p.wait_for_timeout(1250);p.screenshot(path='/tmp/book.jpg')
  for w,h in [(360,800),(800,360),(768,1024),(1024,768)]:
   p.set_viewport_size(dict(width=w,height=h))
