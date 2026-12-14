@@ -3,7 +3,7 @@
  "name":"Das kleine Würstchen und der geheimnisvolle Garten",
  "short_name":"Gartenabenteuer",
  "lang":"de",
- "start_url":"./",
+ "start_url":"./garten.html",
  "scope":"./",
  "display":"standalone",
  "background_color":"#fdf8db",

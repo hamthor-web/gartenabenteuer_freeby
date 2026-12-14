@@ -1,5 +1,5 @@
-const nameOfCache='garten-hauptspiel-bfca3a8a2b440eeb';
-const files=["icon-192.png", "icon-512.png", "index.html", "install.js", "manifest.webmanifest", "medien/00.webp", "medien/01.webp", "medien/02.webp", "medien/03.webp", "medien/04.webp", "medien/05.webp", "medien/06.webp", "medien/07.webp", "medien/08.webp", "medien/09.webp", "medien/10.webp", "medien/11.webp", "medien/12.mp4", "medien/13.webm", "medien/14.webp", "medien/15.webp", "medien/16.webp", "medien/17.webp", "medien/18.png", "medien/19.png", "medien/20.png", "medien/21.png", "medien/22.png", "medien/23.png", "medien/24.png", "medien/25.png", "medien/26.png", "medien/27.png", "medien/28.png", "medien/Andika-Bold.ttf", "medien/Andika-Regular.ttf", "medien/Buecherwand.mp4", "medien/Buecherwand.webp"];
+const nameOfCache='garten-hauptspiel-27aa384660c669e7';
+const files=["garten.html", "icon-192.png", "icon-512.png", "index.html", "install.js", "manifest.webmanifest", "medien/00.webp", "medien/01.webp", "medien/02.webp", "medien/03.webp", "medien/04.webp", "medien/05.webp", "medien/06.webp", "medien/07.webp", "medien/08.webp", "medien/09.webp", "medien/10.webp", "medien/11.webp", "medien/12.mp4", "medien/13.webm", "medien/14.webp", "medien/15.webp", "medien/16.webp", "medien/17.webp", "medien/18.png", "medien/19.png", "medien/20.png", "medien/21.png", "medien/22.png", "medien/23.png", "medien/24.png", "medien/25.png", "medien/26.png", "medien/27.png", "medien/28.png", "medien/Andika-Bold.ttf", "medien/Andika-Regular.ttf", "medien/Buecherwand.mp4", "medien/Buecherwand.webp"];
 const root=new URL('./',location.href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(nameOfCache);
@@ -22,6 +22,12 @@ self.addEventListener('fetch',event=>{
  const file=url.pathname.slice(root.pathname.length)||'index.html';
  if(!files.includes(file))return;
  event.respondWith((async()=>{
+  if(req.mode==='navigate'){
+   try{
+    const fresh=await fetch('garten.html',{cache:'no-store',signal:AbortSignal.timeout(3000)});
+    if(fresh.ok && (await fresh.clone().blob()).size)return fresh;
+   }catch{}
+  }
   const res=await (await caches.open(nameOfCache)).match(file);
   if(!res)return fetch(req);
   const range=req.headers.get('range');
