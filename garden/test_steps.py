@@ -17,7 +17,7 @@ with sync_playwright() as pw:
  p.set_default_timeout(10000)
  def hit(n):p.get_by_role('button',name=n,exact=True).click()
  def runs():return p.evaluate('runs')
- hit('Ohne Namen spielen');hit('Spiel beginnen')
+ hit('Ohne Namen spielen');hit('Spiel beginnen');hit('Intro überspringen')
  p.wait_for_function('runs.length===1')
  hit('Schritte')
  p.wait_for_function('runs[0].ended')

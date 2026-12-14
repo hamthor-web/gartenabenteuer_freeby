@@ -59,6 +59,53 @@ function pickProfile(){
  const names=$('#names');names.replaceChildren();
  for(const kid of profiles)ui(names,kid.name,()=>choose(kid.id),'primary')
 }
+// The prologue has its own navigation and never records a game action.
+const prologue=$('#prologue'),proFilm=$('#proFilm');
+const proLines=['Weißt du, was ich mich manchmal frage?','Wie wäre es wohl, selbst in einer Geschichte zu sein?','Oh! Was ist denn das?','Huch!','Ähm … kommst du mit?'];
+let proPage=0,proScale=100;
+function openBook(){
+ walker.stop();footsteps.stop();stopSnort();stopCaveEcho();
+ if(playing)writeLocal(saveKey,null);
+ playing=false;mainGame.hidden=true;welcome.hidden=true;prologue.hidden=false;
+ font=[0,1,2].includes(readJson(saveKey+'.font'))?readJson(saveKey+'.font'):0;applyFont();
+ const garden=$('#proGarden');
+ if(!garden.childElementCount){
+  for(const name of ['garden','wall',...C]){
+   const image=new Image(),r=pos[name]||{x:0,y:0,width:1672,height:941};
+   image.src=A[name];image.alt='';
+   image.style.cssText='left:'+r.x/16.72+'%;top:'+r.y/9.41+'%;width:'+r.width/16.72+'%;height:'+r.height/9.41+'%';
+   garden.append(image)
+  }
+  $('#proHero').src=A.hero
+ }
+ bookPage(0);
+}
+function bookPage(n){
+ proPage=n;prologue.dataset.page=String(n);
+ $('#proLine').textContent=proLines[n];$('#proNext').textContent=n===4?'Na klar!':'Weiter';
+ $('#proBook').hidden=n<2;
+ if(n===0&&!motionReduced()){
+  proFilm.currentTime=0;proFilm.play().catch(()=>{})
+ }else if(n>=2)proFilm.pause();
+ else if(motionReduced())proFilm.pause();
+ window.scrollTo(0,0)
+}
+function leaveBook(){
+ proFilm.pause();prologue.hidden=true;
+ launch(false);
+ $('#story').textContent='Vor dem kleinen Würstchen stehen drei Kisten. Hinter jeder Kiste ist eine bunte Tür.';
+}
+function bookBack(){
+ if(proPage)return bookPage(proPage-1);
+ proFilm.pause();prologue.hidden=true;showWelcome()
+}
+$('#proBack').onclick=bookBack;
+$('#proNext').onclick=()=>proPage<4?bookPage(proPage+1):leaveBook();
+$('#proSkip').onclick=leaveBook;
+$('#proFont').onclick=()=>{font=(font+1)%3;applyFont();writeLocal(saveKey+'.font',String(font))};
+$('#proZoom').onclick=()=>{proScale=proScale===100?75:proScale===75?88:100;prologue.style.setProperty('--art',proScale+'%')};
+document.addEventListener('keydown',e=>{if(!prologue.hidden&&e.key==='Escape'){e.preventDefault();bookBack()}});
+
 function showWelcome(){
  playing=false;checkpoint=null;mainGame.hidden=true;welcome.hidden=false;
  const kid=profiles.find(k=>k.id===player);
@@ -66,7 +113,7 @@ function showWelcome(){
  const box=$('#playChoices');box.replaceChildren();
  const saved=readJson(saveKey)?.checkpoint;
  if(saved)ui(box,saved.step==='finished'?'Zum Spielende':'Spiel fortsetzen',()=>launch(true),'primary');
- ui(box,saved?'Neu anfangen':'Spiel beginnen',saved?restartGame:()=>launch(false),saved?'':'primary');
+ ui(box,saved?'Neu anfangen':'Spiel beginnen',saved?restartGame:openBook,saved?'':'primary');
  ui(box,'Kind wechseln',pickProfile);
  if(kid)ui(box,'Profil löschen',()=>askFirst('Profil wirklich löschen?',kid.name+' und der zugehörige Spielstand werden auf diesem Gerät gelöscht.','Profil löschen',()=>{
   writeLocal(saveKey,null);writeLocal(saveKey+'.font',null);profiles=profiles.filter(k=>k.id!==player);player=null;storeProfiles();pickProfile()
@@ -84,7 +131,7 @@ function launch(resume,rewindPacket=null){
 }
 function applyFont(){document.documentElement.style.setProperty('--fs',['1.14rem','1.35rem','1.55rem'][font])}
 function restartGame(){
- askFirst('Möchtest du wirklich von vorne anfangen?','Dein bisheriger Spielstand geht dabei verloren.','Neu anfangen',()=>launch(false));
+ askFirst('Möchtest du wirklich von vorne anfangen?','Dein bisheriger Spielstand geht dabei verloren.','Neu anfangen',openBook);
  bodyPanel.querySelector('button').textContent=playing?'Weiterspielen':'Abbrechen'
 }
 function home(){
@@ -99,7 +146,7 @@ function goHome(){
  ui(bodyPanel,'Weiterspielen',()=>panel.close(),'cancel').focus();
  ui(bodyPanel,'Zur Startseite',()=>{panel.close();home()})
 }
-window.gartenBack=()=>{if(panel.open){panel.close();return true}if(settings.open){settings.open=false;return true}if(playing){if(!$('#readBack').disabled)readPrevious();else if(!rewindRunning)goHome();return true}if(!$('#selection').hidden&&player){showWelcome();return true}return false};
+window.gartenBack=()=>{if(!prologue.hidden){bookBack();return true}if(panel.open){panel.close();return true}if(settings.open){settings.open=false;return true}if(playing){if(!$('#readBack').disabled)readPrevious();else if(!rewindRunning)goHome();return true}if(!$('#selection').hidden&&player){showWelcome();return true}return false};
 $('#newName').onsubmit=e=>{
  e.preventDefault();const name=$('#nickname').value.trim().normalize('NFC').replace(/\s+/g,' ');
  if(!name||name.length>20){$('#nameError').textContent='Bitte gib einen kurzen Spitznamen ein.';return}

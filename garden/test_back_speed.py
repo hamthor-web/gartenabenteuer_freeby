@@ -16,7 +16,7 @@ with sync_playwright() as pw:
     return [rewindSnapshot().key===key,Math.round(sync),Math.round(performance.now()-t)]}""")
   print(label,result,flush=True)
   assert result[0]
- hit('Ohne Namen spielen');hit('Spiel beginnen')
+ hit('Ohne Namen spielen');hit('Spiel beginnen');hit('Intro überspringen')
  p.locator('.chest').first.click();back('Kiste')
  p.locator('.chest').first.click()
  c=p.evaluate('chosen')

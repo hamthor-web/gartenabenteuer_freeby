@@ -58,3 +58,13 @@ Chromium, test_steps.py und test_back_speed.py. Geprüft wurden Tonstarts und -e
 **Entscheidung vom 14. Dezember 2026**
 
 Heike hat die Schrittgeräusche der Webfassung 85be8c1 bestätigt. Klang, Lautstärke, Timing und Schalter bleiben unverändert. Die Nutzungsrechte für eine kommerzielle Fassung sind weiterhin ungeprüft.
+
+## Wie das Würstchen in die Geschichte kommt · 14. Dezember 2026
+
+Heike hat den Einstieg mit dem Bücherregal und dem Sturz ins Buch beauftragt. Die Grundlage ist ihr Clip „Würstchen liest.mp4“. Er ist für das Spiel als stummes WebM eingebettet. Bei reduzierter Bewegung steht das Bild mit dem aufgeschlagenen Buch bereit. Die drei Türen und das Würstchen stammen aus dem Gartenabenteuer.
+
+Das Würstchen fragt sich, wie es wäre, selbst in einer Geschichte zu sein. Auf der Buchseite entdeckt es die Gartenmauer und purzelt hinein. „Huch!“ erscheint als Lesetext. Auf „Ähm … kommst du mit?“ führt „Na klar!“ zu den drei Kisten. Zurück, Intro überspringen, Schriftgröße und Bildgröße sind verfügbar. Der Einstieg erscheint bei einem neuen Spiel. Fortsetzen und die Rückkehr zum Spielende umgehen ihn.
+
+Unter „Warum eigentlich ein Würstchen?“ steht im Infobereich Heikes Elterntext aus „Geschichten zum Lesen und Vorlesen“. Das Lese-Domino selbst bleibt unverändert.
+
+Chromium-Prüfung mit test_intro.py, test_profiles.py und test_steps.py. Video bis zum Ende, Umblättern, Landung, Zurück, Einstieg und Fortsetzen, Elterntext, Profilwechsel, Neustart, Schritte und Größenregler geprüft. Bildschirmformate 360 × 800, 800 × 360, 768 × 1024 und 1024 × 768. Keine Prüfung auf einem echten Android-Gerät.

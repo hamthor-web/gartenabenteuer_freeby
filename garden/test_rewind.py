@@ -52,7 +52,7 @@ def run(browser, url, portrait):
 
     try:
         hit("Ohne Namen spielen")
-        hit("Spiel beginnen")
+        hit("Spiel beginnen");hit('Intro überspringen')
         chest_page=signature()
         order=page.evaluate("order.slice()")
         page.locator(".chest").first.click()

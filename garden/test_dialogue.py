@@ -64,7 +64,7 @@ def run(browser,route):
   hit(['Linkes Blatt','Mittleres Blatt','Rechtes Blatt'][i]);advance('Leuchtsamen aufheben')
   advance('Zur Weggabelung' if route else 'Zurück zur Höhle')
  try:
-  hit('Ohne Namen spielen');hit('Spiel beginnen')
+  hit('Ohne Namen spielen');hit('Spiel beginnen');hit('Intro überspringen')
   t.locator('.chest').first.click()
   color=t.evaluate('chosen')
   t.locator('[data-door="'+color+'"]').click()

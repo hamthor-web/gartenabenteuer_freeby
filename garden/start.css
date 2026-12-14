@@ -209,3 +209,47 @@ main>header h1{flex:1;min-width:min(100%,260px)}
 button,input,select,textarea,summary{font-family:Andika,Arial,sans-serif}
 .scene button.terrain{position:absolute;background:transparent!important;box-shadow:none!important;border:none;padding:0;min-height:0;min-width:0;z-index:6;cursor:pointer}
 .scene button.terrain:focus-visible{outline:4px dashed white;outline-offset:-5px;background:#ffe27940!important}
+
+#prologue{min-height:100svh;display:grid;place-items:center;padding:clamp(8px,2vw,28px);background:radial-gradient(ellipse at 34% 30%,#fff5cf,#ede6cc 48%,#d1ddc2);color:#293e2f}
+.proLayout{display:grid;align-items:center;width:min(1240px,100%);grid-template-columns:minmax(0,1.52fr) minmax(290px,1fr);gap:clamp(12px,2vw,32px)}
+#proArt{width:var(--art,100%);justify-self:center;position:relative;overflow:hidden;border-radius:22px;box-shadow:0 12px 32px #43271138;background:#694526;isolation:isolate}
+#proFilm{display:block;width:100%;aspect-ratio:688/566;object-fit:cover}
+.proWords{display:grid;gap:clamp(12px,3vh,32px);align-content:center}
+.proTools,.proNav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#prologue button{padding:6px 13px;background:#fffbef;color:#304e37;border:1px solid #acac87;font-weight:bold;min-width:44px}
+.proTools button{font-size:clamp(16px,1.6vw,21px)}
+#proLine{position:relative;background:#fffcf0;border:2px solid #bca876;border-radius:30px;font-size:calc(var(--fs,1.14rem) * 1.17);padding:.9em 1em;text-align:center;line-height:1.4;margin:0;box-shadow:0 5px 0 #b8a77d40;text-wrap:balance}
+.proNav button{font-size:var(--fs,1.14rem);min-height:50px;flex:1}
+#prologue #proNext{color:white;background:#325e43;border-color:#264d35}
+#proBook{position:absolute;inset:0;display:grid;place-items:center;perspective:900px;background:linear-gradient(#49331eb0,#282216a8);backdrop-filter:blur(6px)}
+#proGarden{position:relative;width:86%;aspect-ratio:1672/941;background:#f6e5bb;box-shadow:0 0 0 5px #f9eacc,0 6px 0 6px #bda477,0 4px 0 12px #194673,0 18px 26px 8px #2c130b91;border-radius:3%}
+#proGarden img{position:absolute}
+#proGarden:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 42%,#38190644 49.8%,#fffaeaa1 50%,transparent 56%);box-shadow:inset 0 0 12px #4e29185c}
+#proLeaf{position:absolute;left:50%;width:43%;aspect-ratio:836/941;background:linear-gradient(90deg,#c8ac83,#fff8d8 10%,#f6e3ba);transform-origin:left;opacity:0}
+#proHero{position:absolute;height:43%;left:3.5%;bottom:16%;transform-origin:50% 84%;filter:drop-shadow(2px 3px 2px #35190644)}
+#proShadow{position:absolute;left:3%;bottom:14%;width:18%;height:4%;border-radius:50%;background:#562c1666;filter:blur(3px)}
+#prologue[data-page="2"] :is(#proHero,#proShadow){visibility:hidden}
+#prologue[data-page="2"] #proLeaf{animation:leafIn 1.15s ease-in-out}
+@keyframes leafIn{0%{opacity:1;transform:rotateY(-178deg)}88%{opacity:1;transform:rotateY(0)}100%{opacity:0}}
+#prologue:is([data-page="3"],[data-page="4"]) #proGarden{width:100%;border-radius:0;transition:width 1.1s ease}
+#prologue:is([data-page="3"],[data-page="4"]) #proGarden:after{opacity:0;transition:opacity .8s}
+#prologue[data-page="3"] #proHero{animation:tumble 1.7s both}
+#prologue[data-page="3"] #proShadow{animation:landShadow 1.7s both}
+@keyframes tumble{
+ 0%{transform:translate(226%,-175%) rotate(35deg) scale(.5);animation-timing-function:ease-in}
+ 57%{transform:translate(14%,0) rotate(-358deg) scale(.98,1);animation-timing-function:ease-out}
+ 62%{transform:translate(12%,0) rotate(-372deg) scale(1.05,.94)}
+ 76%{transform:translate(5%,-12%) rotate(-355deg);animation-timing-function:ease-in}
+ 88%{transform:translateY(0) rotate(-363deg)}
+ 100%{transform:rotate(-360deg)}
+}
+@keyframes landShadow{0%,32%{opacity:0;transform:scale(.3)}57%,100%{opacity:1}76%{opacity:.55}}
+@media(orientation:portrait),(max-width:620px){
+ .proLayout{grid-template-columns:minmax(0,1fr);max-width: min(100%,65svh)}
+ .proWords{gap:14px}.proTools{order:3}#prologue button{padding-inline:9px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #prologue{padding:8px}.proLayout{grid-template-columns:minmax(0,1fr) minmax(300px,1fr);gap:12px}
+ #proArt{max-width:115svh}.proWords{gap:9px}#proLine{padding:.5em}#prologue button{padding-inline:7px}
+}
+@media(prefers-reduced-motion:reduce){#prologue *{animation:none!important;transition:none!important}}

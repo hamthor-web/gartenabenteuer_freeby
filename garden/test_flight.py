@@ -9,7 +9,7 @@ with sync_playwright() as pw:
     def hit(label):
         t.get_by_role('button',name=label,exact=True).click()
     hit('Ohne Namen spielen')
-    hit('Spiel beginnen')
+    hit('Spiel beginnen');hit('Intro überspringen')
     t.evaluate('document.fonts.ready')
     for w,h in [(360,800),(800,360),(768,1024),(1024,768)]:
         t.set_viewport_size(dict(width=w,height=h))

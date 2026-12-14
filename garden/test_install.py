@@ -60,7 +60,7 @@ def run_install(browser):
             def hit(name):
                 page.get_by_role('button',name=name,exact=True).click()
             hit('Ohne Namen spielen')
-            hit('Spiel beginnen')
+            hit('Spiel beginnen');hit('Intro überspringen')
             page.locator('.chest').first.click()
             page.evaluate('document.fonts.ready')
             for w,h in [(393,780),(780,393),(360,800),(800,360),(768,1024),(1024,768)]:

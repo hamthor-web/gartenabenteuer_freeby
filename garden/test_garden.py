@@ -9,7 +9,7 @@ with sync_playwright() as pw:
     t.goto((Path(__file__).parent/'out/assets/index.html').resolve().as_uri())
     def hit(label='Weiter'):
         t.get_by_role('button',name=label,exact=True).click()
-    hit('Ohne Namen spielen');hit('Spiel beginnen')
+    hit('Ohne Namen spielen');hit('Spiel beginnen');hit('Intro überspringen')
     t.locator('.chest').first.click()
     for w,h in [(360,800),(800,360),(768,1024),(1024,768)]:
         t.set_viewport_size(dict(width=w,height=h))
