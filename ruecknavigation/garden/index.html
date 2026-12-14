@@ -2424,7 +2424,12 @@ function adventure(early=false,resume={}){
     say('Genau! Wolke schreibt man nur mit einem l.','');
     btn('Weiter',()=>lines(list.slice(1),end),'action');
    },'action');
-   field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check.click()}});
+   field.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){
+     e.preventDefault();
+     if(!e.isTrusted||e.repeat||rewindRunning)return;
+     rememberRewindEntry(rewindSnapshot(),check);
+     check.click()
+    }});
    return;
   }
 say(type==='n'?txt:'',type==='n'?'':txt,'','',type==='n'?null:type);
@@ -2945,7 +2950,8 @@ function saveGame(){
 }
 function begin(data=readJson(saveKey)){
  reset(true);
- if(rewindRunning)gameRandomState=rewindSeed;
+ // The initial chest shuffle must consume the same random numbers on resume and replay.
+ if(data?.checkpoint)gameRandomState=rewindSeed;
  if(!data?.checkpoint)return;
    root.inert=false;$('#feedback').hidden=false;
    pages=Array.isArray(data.pages)?data.pages.slice(-80):[];

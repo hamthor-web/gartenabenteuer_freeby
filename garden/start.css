@@ -203,3 +203,9 @@ main>header h1{flex:1;min-width:min(100%,260px)}
  main .game[data-measured]{min-height:var(--reading-total);justify-content:flex-start}
  main .game[data-measured] #scene{margin-top:var(--reading-top)!important}
 }
+
+.game{touch-action:pan-y pinch-zoom}
+.game .drum{touch-action:none}
+button,input,select,textarea,summary{font-family:Andika,Arial,sans-serif}
+.scene button.terrain{position:absolute;background:transparent!important;box-shadow:none!important;border:none;padding:0;min-height:0;min-width:0;z-index:6;cursor:pointer}
+.scene button.terrain:focus-visible{outline:4px dashed white;outline-offset:-5px;background:#ffe27940!important}

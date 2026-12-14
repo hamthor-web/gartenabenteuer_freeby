@@ -139,13 +139,16 @@ function rewindSnapshot(){
  return {key:JSON.stringify([phase,$('#story').textContent,bubble?.dataset.speaker||'',bubble?.textContent||$('#bubble').textContent,feedback.hidden?'':feedback.textContent,buttons.map(rewindLabel)]),buttons}
 }
 function updateRewindButton(){
- $('#readBack').disabled=rewindRunning||!rewindAvailable||(!rewindJournal.length&&!priorRewind)
+ $('#readBack').disabled=rewindRunning||(!rewindJournal.length&&!priorRewind)
 }
 function rememberRewindEntry(snapshot,button){
- if(rewindRunning||!playing||!rewindAvailable||!snapshot)return;
+ if(rewindRunning||!playing||!snapshot)return;
  const i=snapshot.buttons.indexOf(button);
  if(i<0)return;
- rewindJournal.push({key:snapshot.key,index:i,label:rewindLabel(button)});
+ const entry={key:snapshot.key,index:i,label:rewindLabel(button)};
+ const field=$('#actions input[type=text]');
+ if(field)entry.answer=field.value;
+ rewindJournal.push(entry);
  updateRewindButton()
 }
 function rememberKnock(long,snapshot){
@@ -189,7 +192,7 @@ function previousStep(){
 }
 function readPrevious(){
  stopSnort();
- if(rewindRunning||!rewindAvailable||(!rewindJournal.length&&!priorRewind))return;
+ if(rewindRunning||(!rewindJournal.length&&!priorRewind))return;
  const request=previousStep();
  saveGame();
  stopCaveEcho();
@@ -218,10 +221,18 @@ function readPrevious(){
 }
 const rewindDelay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function waitForRewindPage(entry){
+ // Older saves can still contain the former names in dialogue and button labels.
+ const rename=text=>text.replace(/Tüdelino|Flämmchen/g,'Wollke').replace(/Flitzi/g,'Häkelgeist');
+ const key=rename(entry.key),label=rename(entry.label);
  const end=performance.now()+8000;
  while(performance.now()<end){
   const current=rewindSnapshot();
-  if(current.key===entry.key&&rewindLabel(current.buttons[entry.index]||document.createElement('button'))===entry.label)return current.buttons[entry.index];
+  const button=current.buttons[entry.index];
+  if(button && current.key===key && rewindLabel(button)===label){
+   const field=$('#actions input[type=text]');
+   if(field && typeof entry.answer==='string')field.value=entry.answer;
+   return button
+  }
   await rewindDelay(4)
  }
  throw Error('Die frühere Seite stimmt nicht mit dem aufgezeichneten Zustand überein.')
@@ -244,7 +255,7 @@ async function replayRewind(packet,inPlace=false){
   updateRewindButton();if(checkpoint)saveGame();else writeLocal(saveKey,null);showScale();reserveGame();alignTalk()
  }catch(error){
   rewindOverlay?.remove();rewindOverlay=null;
-  if(inPlace){
+  if(inPlace&&rewindAvailable){
    try{
     sessionStorage.setItem(rewindKey,JSON.stringify(packet));
     location.reload();return
