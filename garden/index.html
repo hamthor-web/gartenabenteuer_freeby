@@ -1309,10 +1309,10 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     }
     function back(){button('Zurück zum Brunnenrand',exitCave)}
     const wordHints={
-      "Wasserrad": "Fließendes Wasser dreht das Wasserrad.",
+      "Wasserrad": "Ein Wasserrad dreht sich, wenn Wasser auf seine Schaufeln fließt.",
       "Wasserglas": "Aus einem Wasserglas kannst du Wasser trinken.",
-      "Edelmut": "Du hilfst jemandem, obwohl er dich geärgert hat. Das ist Edelmut.",
-      "Edelmann": "Ein Edelmann war ein Mann aus dem Adel, zum Beispiel ein Graf.",
+      "Edelmut": "Du hilfst einem Kind, obwohl es dich geärgert hat. Das ist Edelmut.",
+      "Edelmann": "Ein Edelmann war ein Mann aus einer adligen Familie, zum Beispiel ein Graf.",
       "Schatzkarte": "Eine Schatzkarte zeigt dir, wo ein Schatz versteckt ist.",
       "Schatzsuche": "Bei einer Schatzsuche suchst du einen versteckten Schatz."
 };
@@ -1328,10 +1328,19 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       for(const part of progress.order)button(part,()=>{
         const joined=first+part.toLowerCase();
         if(part!==last){
-          $('#feedback').textContent=wordHints[joined]+' Passt das zum Rätsel?';
+          const appearing=spirit.hidden;
+          ball.hidden=true;
+          spirit.dataset.leaving='';
+          spirit.hidden=false;
+          lookAtPartner('derwisch');
+          speak('derwisch',wordHints[joined]);
+          $('#bubble').textContent=first+' + '+part+' = '+joined;
+          $('#feedback').textContent='Passt das zum Rätsel?';
+          if(appearing&&!motionReduced())spirit.animate(
+            [{opacity:0,translate:'0 25%'},{opacity:1,translate:'0 0'}],{duration:420});
           return;
         }
-        ball.hidden=true;
+        ball.hidden=spirit.hidden=true;
         say(first+' + '+part+' = '+joined,'Das passt!','');
         const [left,top]=[[59,43],[75,41],[73,76]][progress.n];
         const star=document.createElement('div');
