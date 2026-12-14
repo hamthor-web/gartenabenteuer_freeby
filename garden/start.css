@@ -253,3 +253,51 @@ button,input,select,textarea,summary{font-family:Andika,Arial,sans-serif}
  #proArt{max-width:115svh}.proWords{gap:9px}#proLine{padding:.5em}#prologue button{padding-inline:7px}
 }
 @media(prefers-reduced-motion:reduce){#prologue *{animation:none!important;transition:none!important}}
+
+/* Intro questions use the same colours as the little sausage's thoughts. */
+#prologue:not([data-page="3"]) #proLine{
+ color:#172130;background:none;border:0;box-shadow:none;isolation:isolate;
+ padding:1.04em 10%;line-height:1.32;overflow-wrap:anywhere;z-index:2
+}
+#prologue:not([data-page="3"]) #proLine::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160' preserveAspectRatio='none'%3E%3Cpath fill='%23fff0a6' stroke='%23714300' stroke-width='2' vector-effect='non-scaling-stroke' d='M38 40 Q46 10 104 16 Q143 -6 201 12 Q266 -5 297 17 Q355 8 362 42 Q417 58 386 89 Q403 126 353 130 Q331 157 281 144 Q248 164 201 148 Q143 164 112 144 Q54 154 42 129 Q-7 121 13 87 Q-12 57 38 40Z'/%3E%3C/svg%3E");
+ filter:drop-shadow(0 4px 1px #70471921)
+}
+#prologue:not([data-page="3"]) #proLine::after{
+ content:"";position:absolute;width:15px;height:12px;border-radius:50%;
+ background:var(--heroBg);border:2px solid var(--heroInk);
+ left:calc(100% - 1px);top:56%;transform:rotate(-12deg);
+ box-shadow:18px 0 0 -5px var(--heroBg),18px 0 0 -3.4px var(--heroInk),31px 0 0 -6.5px var(--heroBg),31px 0 0 -5px var(--heroInk)
+}
+@media (orientation:landscape) and (min-width:621px){
+ .proLayout{grid-template-columns:minmax(275px,1fr) minmax(0,1.52fr);column-gap:40px}
+ #proArt{grid-area:1/2}
+ .proWords{grid-area:1/1}
+}
+@media (orientation:portrait),(max-width:620px){
+ .proWords{display:contents}
+ .proLayout{grid-template-columns:minmax(0,1fr);gap:12px}
+ #proLine{grid-row:1;margin-bottom:25px}
+ #proArt{grid-row:2}
+ .proNav{grid-row:3}
+ .proTools{grid-row:4}
+ #prologue:not([data-page="3"]) #proLine::after{
+   top:calc(100% - 4px);left:40%;transform:rotate(102deg)
+ }
+ #prologue[data-page="2"] #proLine::after{left:50%}
+ #prologue[data-page="4"] #proLine::after{left:24%;transform:rotate(117deg)}
+}
+#prologue:not([data-page="3"]) #proLine{
+ width:fit-content;max-width:min(100%,18em);min-height:4.7em;
+ display:grid;place-items:center;justify-self:end;padding-inline:1.55em
+}
+@media (orientation:portrait),(max-width:620px){
+ #prologue:not([data-page="3"]) #proLine{justify-self:center}
+ #prologue[data-page="4"] #proLine{justify-self:start}
+}
+@media (max-width:850px) and (orientation:landscape),(max-width:360px){
+ .proTools{gap:4px}
+ #prologue .proTools button{padding-inline:5px;font-size:16px}
+ #prologue:not([data-page="3"]) #proLine{padding:.86em 9%;line-height:1.23}
+}
