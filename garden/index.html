@@ -2115,7 +2115,27 @@ function adventure(early=false,resume={}){
   const b=document.createElement('button');b.textContent=wholeWords(label);b.className=cl;b.onclick=fn;$('#actions').append(b);return b
  }
  function lines(list,end){
-  const [type,txt]=list[0];say(type==='n'?txt:'',type==='n'?'':txt,'','',type==='n'?null:type);
+  const [type,txt]=list[0];
+  if(type==='spell'){
+   say(txt,'');
+   const field=document.createElement('input');
+   field.type='text';field.value='Wollke';field.autocomplete='off';field.autocapitalize='words';field.spellcheck=false;field.setAttribute('autocorrect','off');field.setAttribute('aria-label','Schreibe das Wort richtig');
+   field.style.cssText='display:block;width:min(100%,16rem);min-height:48px;margin:10px auto;font:inherit;font-size:var(--fs,1.14rem);text-align:center;border:2px solid #617c51;border-radius:12px;background:#fffdf6;color:#26382d;padding:8px';
+   $('#actions').append(field);
+   let attempts=0;
+   const check=btn('Wort prüfen',()=>{
+    if(field.value.trim()!=='Wolke'){
+     attempts++;
+     $('#feedback').textContent=attempts>=2?'In dem Wort ist ein l zu viel. Achte auch auf den großen Anfangsbuchstaben.':'Schau dir das Wort noch einmal genau an.';
+     return;
+    }
+    say('Genau! Wolke schreibt man nur mit einem l.','');
+    btn('Weiter',()=>lines(list.slice(1),end),'action');
+   },'action');
+   field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check.click()}});
+   return;
+  }
+say(type==='n'?txt:'',type==='n'?'':txt,'','',type==='n'?null:type);
   btn('Weiter',()=>list.length===1?end():lines(list.slice(1),end),'action')
  }
  function task(text,options,good,go,errors){
@@ -2321,7 +2341,7 @@ function adventure(early=false,resume={}){
   root.dataset.by=68;
   lines([['eyes','Endlich bist du wieder da!'],['n','Im Licht der Blumen erkennt das kleine Würstchen, wer da vor ihm sitzt.']],()=>{
    eyes.remove();if(slow)darkness.remove();else move(darkness,[{opacity:1},{opacity:0}],1300);
-   lines([['hero','Du bist ein DRACHE und brauchst Licht?!'],['eyes','Ich heiße Flämmchen.'],['eyes','Und ich habe mein Feuer verloren.'],['hero','Wo hast du es denn zuletzt gesehen?'],['eyes','Na, hier!'],['eyes','Dann war es plötzlich dunkel.'],['hero','Und seitdem suchst du es im Dunkeln?'],['eyes','Deshalb habe ich doch um Hilfe gerufen!'],['n','Das kleine Würstchen schenkt Flämmchen '+(pot?'den Blumentopf':'den Strauß')+'.']],()=>{
+   lines([['hero','Du bist ein DRACHE und brauchst Licht?!'],['eyes','Ich heiße Wollke.'],['hero','Wollke? Was ist denn das für ein Name?'],['eyes','Na, so wie die weißen Dinger am Himmel!'],['hero','Moment mal! Da stimmt doch etwas nicht.'],['spell','Wie wird das Wort richtig geschrieben?'],['eyes','Ach, tatsächlich! Aber ich bin ja aus Wolle. Da behalte ich lieber beide l!'],['eyes','Und ich habe mein Feuer verloren.'],['hero','Wo hast du es denn zuletzt gesehen?'],['eyes','Na, hier!'],['eyes','Dann war es plötzlich dunkel.'],['hero','Und seitdem suchst du es im Dunkeln?'],['eyes','Deshalb habe ich doch um Hilfe gerufen!'],['n','Das kleine Würstchen schenkt Wollke '+(pot?'den Blumentopf':'den Strauß')+'.']],()=>{
     gift.remove();carry(59,76,20);
     lines([['eyes','Danke!'],['eyes','Huch, die Blumen kitzeln in der Nase!'],['eyes','Ha … ha … HATSCHI!']],()=>{
       const sparks=[];for(let i=0;i<24;i++){
@@ -2362,10 +2382,10 @@ function adventure(early=false,resume={}){
         if(!slow)requestAnimationFrame(breathe)
        }
        breathe(start);
-       lines([['n','Flämmchen speit eine lange Flamme bis fast an die Höhlendecke.']],()=>{
+       lines([['n','Wollke speit eine lange Flamme bis fast an die Höhlendecke.']],()=>{
         fire.remove();
         add(document.createElement('div'),'position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 38% 25%,#ffb43285,transparent 80%);mix-blend-mode:screen;z-index:4');
-        lines([['eyes','Da ist ja mein Feuer!'],['n','Von nun an leuchtet Flämmchen jedem den Weg, der sich in der Höhle verirrt.']],()=>{
+        lines([['eyes','Da ist ja mein Feuer!'],['n','Von nun an leuchtet Wollke jedem den Weg, der sich in der Höhle verirrt.']],()=>{
          review()
         })
        })
@@ -2376,15 +2396,15 @@ function adventure(early=false,resume={}){
  }
  function review(){
   mark('review');
-  say('Warum hat Flämmchen am Anfang um Hilfe gerufen?','');
+  say('Warum hat Wollke am Anfang um Hilfe gerufen?','');
   const answers=['Weil es Angst vor der Fledermaus hatte.','Weil es sein Feuer verloren hatte.','Weil es einen Blumenstrauß wollte.'];
   answers.forEach((a,i)=>btn(a,()=>{
-   if(i!==1){$('#feedback').textContent=i===0?'Die Fledermaus hat geholfen. Was hat Flämmchen im Dunkeln gesucht?':'Die Blumen haben Flämmchen geholfen. Was fehlte ihm vorher?';return}
-   mark('finishLine');say('Genau! Jetzt kann Flämmchen wieder Feuer speien.','');btn('Ende',finished,'action')
+   if(i!==1){$('#feedback').textContent=i===0?'Die Fledermaus hat geholfen. Was hat Wollke im Dunkeln gesucht?':'Die Blumen haben Wollke geholfen. Was fehlte ihm vorher?';return}
+   mark('finishLine');say('Genau! Jetzt kann Wollke wieder Feuer speien.','');btn('Ende',finished,'action')
   }))
  }
  function finished(){
-   mark('finished');say('Das kleine Würstchen hat Flämmchen geholfen!','');
+   mark('finished');say('Das kleine Würstchen hat Wollke geholfen!','');
    const menu=document.createElement('div');menu.style.cssText='display:grid;gap:8px;max-width:23rem;margin:auto';
    const fork=btn('Zur Weggabelung',showFork,'action');
    const quit=btn('Spiel beenden',()=>{
@@ -2396,7 +2416,7 @@ function adventure(early=false,resume={}){
  if(['finished','review','finishLine'].includes(resume.step)){
   scene(3,29);piece(cast,1,72,61,31).style.scale='-1 1';carry(59,76,20);
   if(resume.step==='review')return review();
-  if(resume.step==='finishLine'){say('Genau! Jetzt kann Flämmchen wieder Feuer speien.','');btn('Ende',finished,'action');return}
+  if(resume.step==='finishLine'){say('Genau! Jetzt kann Wollke wieder Feuer speien.','');btn('Ende',finished,'action');return}
   return finished()
  }
  const stages={garden,hill,planting,outside,toolshed,shed,wall,brook,water,flight,finale};
