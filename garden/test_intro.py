@@ -41,7 +41,17 @@ with sync_playwright() as pw:
  hit('Weiter');p.wait_for_timeout(1800);hit('Weiter')
  p.screenshot(path='/tmp/final.jpg')
  hit('Zurück');hit('Weiter');hit('Na klar!')
- hit('Ohne Namen spielen');hit('Spiel beginnen')
+ def check_doors():
+  assert p.evaluate('''() => {
+   const layers = id => Array.from(document.querySelectorAll(id+' img'), i=>i.getAttribute('src'));
+   const intro = layers('#proGarden'), welcome = layers('#welcomeGarden');
+   return intro.length===5 && intro.every((url,i)=>welcome[i]===url)
+     && welcome.filter(url=>url===A.closed).length===3
+     && document.body.scrollWidth<=innerWidth;
+  }''')
+ check_doors()
+ hit('Ohne Namen spielen');hit('Kind wechseln');check_doors()
+ hit('Ohne Namen spielen');check_doors();hit('Spiel beginnen')
  p.locator('.chest').first.click()
  assert p.evaluate("phase==='door'&&prologue.hidden")
  p.reload();hit('Intro überspringen');hit('Spiel fortsetzen')

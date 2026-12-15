@@ -68,16 +68,6 @@ function openBook(){
 
  playing=false;mainGame.hidden=true;welcome.hidden=true;prologue.hidden=false;
  font=[0,1,2].includes(readJson(saveKey+'.font'))?readJson(saveKey+'.font'):0;applyFont();
- const garden=$('#proGarden');
- if(!garden.childElementCount){
-  for(const name of ['garden','wall',...C]){
-   const image=new Image(),r=pos[name]||{x:0,y:0,width:1672,height:941};
-   image.src=A[name];image.alt='';
-   image.style.cssText='left:'+r.x/16.72+'%;top:'+r.y/9.41+'%;width:'+r.width/16.72+'%;height:'+r.height/9.41+'%';
-   garden.append(image)
-  }
-  $('#proHero').src=A.hero
- }
  bookPage(0);
 }
 function bookPage(n){
@@ -170,7 +160,21 @@ $('#goHome').onclick=goHome;
 $('#restart').onclick=restartGame;
 $('#size').onclick=()=>{font=(font+1)%3;applyFont();writeLocal(saveKey+'.font',String(font));reserveGame();requestAnimationFrame(alignTalk)};
 document.querySelectorAll('.infoBtn').forEach(btn=>btn.onclick=info);
-$('.cover').style.backgroundImage='url("'+A.garden+'")';$('#king').src=A.hero;
+// Beide Ansichten verwenden dieselben Ebenen und Koordinaten.
+for(const garden of [$('#proGarden'),$('#welcomeGarden')]){
+  for(const name of ['garden','wall',...C]){
+   const image=new Image(),r=pos[name]||{x:0,y:0,width:1672,height:941};
+   image.src=A[name];image.alt='';
+   image.style.cssText='left:'+r.x/16.72+'%;top:'+r.y/9.41+'%;width:'+r.width/16.72+'%;height:'+r.height/9.41+'%';
+   garden.insertBefore(image,garden.querySelector("#king"))
+  }
+}
+for(const left of [20,42,64]){
+ const chest=new Image();chest.src=A.closed;chest.alt='';
+ chest.style.cssText='left:'+left+'%;width:18%;bottom:1%';
+ $('#welcomeGarden').append(chest)
+}
+$('#proHero').src=$('#king').src=A.hero;
 const loaded=readJson(profileKey);
 profiles=Array.isArray(loaded?.profiles)?loaded.profiles.filter(k=>typeof k?.name==='string'&&typeof k.id==='string'):[];
 player=profiles.some(k=>k.id===loaded?.player)?loaded.player:loaded?.player==='guest'||readJson(guestKey)?.checkpoint?'guest':null;
