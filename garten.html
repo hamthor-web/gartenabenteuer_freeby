@@ -314,9 +314,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 body{margin:0}
 #welcome{display:grid;place-items:center;min-height:100svh;background:radial-gradient(ellipse at 30% 10%,#fdf8db,#e7ebd8 70%);padding:clamp(10px,3vw,40px);color:var(--ink)}
 .book{overflow:hidden;display:grid;grid-template-columns:55fr 45fr;width:min(1050px,100%);background:var(--cream);border-radius:26px;box-shadow:0 12px 45px #29472520,0 1px 5px #37453029}
-.cover{position:relative;background-position:center;background-size:cover;min-height:clamp(440px,65svh,690px);isolation:isolate}
-.cover h1{position:absolute;top:6%;left:5%;width:90%;text-align:center;font:700 clamp(25px,3.3vw,40px)/1.16 Andika,Arial,sans-serif;color:#273d25;background:#fff9e7fa;border-radius:22px;padding:.55em .3em;box-shadow:0 3px 14px #35291838;outline:2px dashed #ceb17f;outline-offset:-7px}
-#king{position:absolute;bottom:5%;height:43%;left:50%;transform:translateX(-50%);filter:drop-shadow(3px 4px 3px #4c230858)}
+.cover{display:grid;align-content:center;min-width:0;background:#f7ecd1;gap:12px;padding:12px 0}
+.cover h1{margin:0 auto;width:96%;overflow-wrap:anywhere;text-align:center;font:700 clamp(21px,2.7vw,34px)/1.16 Andika,Arial,sans-serif;color:#273d25;background:#fff9e7fa;border-radius:22px;padding:.55em 14px;box-shadow:0 3px 14px #35291838;outline:2px dashed #ceb17f;outline-offset:-7px}
+#king{position:absolute;bottom:10%;height:50%;left:4%;filter:drop-shadow(3px 4px 3px #4c230858)}
 .welcomeText{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(16px,3vw,42px)}
 .toprow{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#59745b;font-weight:bold}
 .infoBtn{display:grid;place-items:center;font:bold 25px/1 Andika,Arial,sans-serif;min-width:44px;background:var(--cream);color:var(--forest);border-radius:50%;border:2px solid #738e74;padding:0}
@@ -347,22 +347,23 @@ main>header h1{flex:1;min-width:min(100%,260px)}
 #actions .vocab{font-size:1rem;margin:6px auto 0}
 #actions .action{white-space:normal}
 #actions .action:only-child{margin-inline:auto}
-@media(max-width:720px) and (orientation:portrait){
- .book{display:block;max-width:500px}
- .cover{height:clamp(220px,37svh,365px);min-height:0}
- .cover h1{font-size:clamp(18px,5.25vw,27px);top:6%}
- #king{height:42%;bottom:3%}
+@media(orientation:portrait),(max-width:510px){
+ .book{display:block;max-width:760px}
+ .cover{padding-bottom:0}
+ .cover h1{font-size:clamp(18px,5.1vw,30px)}
+
  .welcomeText{padding:12px 18px}
  .welcomeText h2{margin:6px 0}
  #welcome{padding:8px}
 }
 @media(max-height:540px) and (orientation:landscape){
- .cover{min-height:300px}
- .cover h1{font-size:clamp(18px,3.2vw,27px)}
+ .cover{gap:6px;padding:6px 0}
+ .cover h1{font-size:clamp(18px,2.85vw,26px)}
  .welcomeText{padding:10px 16px}
  .welcomeText h2{font-size:22px;margin:6px 0}
  #welcome{padding:6px}
- .book{grid-template-columns:1fr 1fr}
+ .book{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #welcome :is(button,input):not(.infoBtn){margin:4px 0;padding:6px;min-height:44px}
 }
 @media(max-width:760px),(max-height:550px){
  main>header h1{display:none}
@@ -437,7 +438,10 @@ button,input,select,textarea,summary{font-family:Andika,Arial,sans-serif}
 #prologue #proNext{color:white;background:#325e43;border-color:#264d35}
 #proBook{position:absolute;inset:0;display:grid;place-items:center;perspective:900px;background:linear-gradient(#49331eb0,#282216a8);backdrop-filter:blur(6px)}
 #proGarden{position:relative;width:86%;aspect-ratio:1672/941;background:#f6e5bb;box-shadow:0 0 0 5px #f9eacc,0 6px 0 6px #bda477,0 4px 0 12px #194673,0 18px 26px 8px #2c130b91;border-radius:3%}
-#proGarden img{position:absolute}
+#welcomeGarden{position:relative;aspect-ratio:1672/941;width:100%;overflow:hidden}
+#proGarden img,#welcomeGarden img{position:absolute}
+.welcomeText{font-size:var(--fs,1.14rem)}
+#saveHint,#nameError{font-size:max(16px,.9em)}
 #proGarden:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 42%,#38190644 49.8%,#fffaeaa1 50%,transparent 56%);box-shadow:inset 0 0 12px #4e29185c}
 #proLeaf{position:absolute;left:50%;width:43%;aspect-ratio:836/941;background:linear-gradient(90deg,#c8ac83,#fff8d8 10%,#f6e3ba);transform-origin:left;opacity:0}
 #proHero{position:absolute;height:43%;left:3.5%;bottom:16%;transform-origin:50% 84%;filter:drop-shadow(2px 3px 2px #35190644)}
@@ -458,7 +462,7 @@ button,input,select,textarea,summary{font-family:Andika,Arial,sans-serif}
  100%{transform:rotate(-360deg)}
 }
 @keyframes landShadow{0%,32%{opacity:0;transform:scale(.3)}57%,100%{opacity:1}76%{opacity:.55}}
-@media(orientation:portrait),(max-width:620px){
+@media(orientation:portrait),(max-width:510px){
  .proLayout{grid-template-columns:minmax(0,1fr);max-width: min(100%,65svh)}
  .proWords{gap:14px}.proTools{order:3}#prologue button{padding-inline:9px}
 }
@@ -546,7 +550,7 @@ main header #steps{min-width:6.7em;min-height:44px;white-space:nowrap}#steps[ari
  <div class="book">
   <div class="cover">
    <h1>Das kleine Würstchen<br>und der geheimnisvolle Garten</h1>
-   <img id="king" alt="Das kleine Würstchen mit Krönchen im gestreiften Schlafanzug">
+   <div id="welcomeGarden" role="img" aria-label="Das kleine Würstchen vor den drei bunten Türen und Kisten."><img id="king" alt=""></div>
   </div>
   <div class="welcomeText">
    <div class="toprow"><span>Ein Leseabenteuer</span><button class="infoBtn" aria-label="Informationen und Kontakt" aria-haspopup="dialog">i</button></div>
@@ -3799,16 +3803,6 @@ function openBook(){
 
  playing=false;mainGame.hidden=true;welcome.hidden=true;prologue.hidden=false;
  font=[0,1,2].includes(readJson(saveKey+'.font'))?readJson(saveKey+'.font'):0;applyFont();
- const garden=$('#proGarden');
- if(!garden.childElementCount){
-  for(const name of ['garden','wall',...C]){
-   const image=new Image(),r=pos[name]||{x:0,y:0,width:1672,height:941};
-   image.src=A[name];image.alt='';
-   image.style.cssText='left:'+r.x/16.72+'%;top:'+r.y/9.41+'%;width:'+r.width/16.72+'%;height:'+r.height/9.41+'%';
-   garden.append(image)
-  }
-  $('#proHero').src=A.hero
- }
  bookPage(0);
 }
 function bookPage(n){
@@ -3901,7 +3895,21 @@ $('#goHome').onclick=goHome;
 $('#restart').onclick=restartGame;
 $('#size').onclick=()=>{font=(font+1)%3;applyFont();writeLocal(saveKey+'.font',String(font));reserveGame();requestAnimationFrame(alignTalk)};
 document.querySelectorAll('.infoBtn').forEach(btn=>btn.onclick=info);
-$('.cover').style.backgroundImage='url("'+A.garden+'")';$('#king').src=A.hero;
+// Beide Ansichten verwenden dieselben Ebenen und Koordinaten.
+for(const garden of [$('#proGarden'),$('#welcomeGarden')]){
+  for(const name of ['garden','wall',...C]){
+   const image=new Image(),r=pos[name]||{x:0,y:0,width:1672,height:941};
+   image.src=A[name];image.alt='';
+   image.style.cssText='left:'+r.x/16.72+'%;top:'+r.y/9.41+'%;width:'+r.width/16.72+'%;height:'+r.height/9.41+'%';
+   garden.insertBefore(image,garden.querySelector("#king"))
+  }
+}
+for(const left of [20,42,64]){
+ const chest=new Image();chest.src=A.closed;chest.alt='';
+ chest.style.cssText='left:'+left+'%;width:18%;bottom:1%';
+ $('#welcomeGarden').append(chest)
+}
+$('#proHero').src=$('#king').src=A.hero;
 const loaded=readJson(profileKey);
 profiles=Array.isArray(loaded?.profiles)?loaded.profiles.filter(k=>typeof k?.name==='string'&&typeof k.id==='string'):[];
 player=profiles.some(k=>k.id===loaded?.player)?loaded.player:loaded?.player==='guest'||readJson(guestKey)?.checkpoint?'guest':null;
