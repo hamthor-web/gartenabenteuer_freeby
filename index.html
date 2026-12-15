@@ -520,6 +520,9 @@ button,input,select,textarea,summary{font-family:Andika,Arial,sans-serif}
  #prologue:not([data-page="3"]) #proLine{padding:.86em 9%;line-height:1.23}
 }
 
+#welcome .toprow{flex-wrap:wrap;gap:6px}
+#welcome #welcomeSound:not(.infoBtn){width:auto;margin:0;padding:6px 12px;min-height:44px}
+
 main header #steps{min-width:6.7em;min-height:44px;white-space:nowrap}#steps[aria-pressed="false"]{background:#f7f3e8;color:#354638}
 
 .scene.chatting .talk.beside-well[data-speaker=hero]::before{left:12px;top:calc(100% + 1px)}
@@ -530,7 +533,7 @@ main header #steps{min-width:6.7em;min-height:44px;white-space:nowrap}#steps[ari
  main .game[data-measured] #scene.scene{margin-top:max(var(--speech-space,0px),calc(var(--reading-top) + var(--steady-space,0px)))!important}
 }
 </style><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#365c40"><link rel="apple-touch-icon" href="./icon-192.png"><script src="./install.js"></script><style>#installGarden[hidden]{display:none!important}#welcome #installGarden:not(.infoBtn){min-height:48px;color:#294a32;background:#e4efcc;border:2px solid #617c51;font-weight:bold}</style></head><body><section id="prologue" hidden aria-label="Wie das Würstchen in die Geschichte kam">
- <audio id="proChime" preload="auto" src="medien/Koshi.m4a"></audio>
+ <audio id="proChime" loop preload="auto" src="medien/KoshiIntro.m4a"></audio>
  <div class="proLayout">
   <div id="proArt">
    <video id="proFilm" muted playsinline preload="auto" aria-label="Das kleine Würstchen nimmt ein Buch aus dem Regal, schaut hinein und blickt dich an." poster="medien/Buecherwand.webp" src="medien/Buecherwand.mp4"></video>
@@ -554,7 +557,7 @@ main header #steps{min-width:6.7em;min-height:44px;white-space:nowrap}#steps[ari
    <div id="welcomeGarden" role="img" aria-label="Das kleine Würstchen vor den drei bunten Türen und Kisten."><img id="king" alt=""></div>
   </div>
   <div class="welcomeText">
-   <div class="toprow"><span>Ein Leseabenteuer</span><button class="infoBtn" aria-label="Informationen und Kontakt" aria-haspopup="dialog">i</button></div>
+   <div class="toprow"><span>Ein Leseabenteuer</span><button id="welcomeSound" hidden>Ton an</button><button class="infoBtn" aria-label="Informationen und Kontakt" aria-haspopup="dialog">i</button></div>
    <h2 id="hello">Wer spielt mit?</h2>
    <div id="playChoices"></div>
    <div id="selection">
@@ -3800,35 +3803,47 @@ const prologue=$('#prologue'),proFilm=$('#proFilm');
 const proLines=['Weißt du, was ich mich manchmal frage?','Wie wäre es wohl, selbst in einer Geschichte zu sein?','Oh! Was ist denn das?','Huch!','Ähm … kommst du mit?'];
 let proPage=0,proScale=100;
 const proChime=$('#proChime'),proSound=$('#proSound');
+function fadeIntro(sound, duration, done) {
+  if (sound.paused) return done();
+  const start = performance.now();
+  const volume = sound.volume;
+  const timer = setInterval(() => {
+    const left = Math.max(0, 1 - (performance.now() - start) / duration);
+    sound.volume = volume * left * left;
+    if (left === 0 || sound.paused) {
+      clearInterval(timer);
+      sound.pause();
+      sound.volume = volume;
+      done();
+    }
+  }, 20);
+}
+const welcomeSound=$('#welcomeSound');
 let chimeBlocked=false,chimeOff=false,chimeAttempt=0;
+function chimeLabel(text){
+ proSound.textContent=welcomeSound.textContent=text;
+}
 function playIntroChime(){
- if(chimeOff || prologue.hidden)return;
+ if(chimeOff || playing || !proChime.paused)return;
  const attempt=++chimeAttempt;
  chimeBlocked=false;
- proChime.currentTime=0;
- proSound.textContent='Ton aus';
+ chimeLabel('Ton aus');
  proChime.play().catch(error=>{
   if(attempt!==chimeAttempt)return;
   chimeBlocked=error.name==='NotAllowedError';
-  proSound.textContent='Ton an';
+  chimeLabel('Ton an');
  });
 }
 function stopIntroChime(){
  chimeAttempt++;
  chimeBlocked=false;
  proChime.pause();
- proChime.currentTime=0;
- proSound.textContent='Ton an';
+ chimeLabel('Ton an');
 }
-proChime.onended=()=>{proSound.textContent='Ton an'};
-proSound.onclick=()=>{
- if(!proChime.paused){chimeOff=true;stopIntroChime();return}
- chimeOff=false;
- if(proPage===0 && !motionReduced()){
-  proFilm.currentTime=0;
-  proFilm.play().catch(()=>{proFilm.controls=true});
- }
- playIntroChime();
+proSound.onclick=welcomeSound.onclick=()=>{
+ chimeOff=!proChime.paused;
+ if(chimeOff)stopIntroChime();
+ else playIntroChime();
 };
 function openBook(){
  walker.stop();footsteps.stop();stopSnort();stopCaveEcho();
@@ -3851,7 +3866,8 @@ function bookPage(n){
  window.scrollTo(0,0)
 }
 function leaveBook(){
- stopIntroChime();
+ welcomeSound.hidden=false;
+ if(chimeBlocked)playIntroChime();
  proFilm.pause();prologue.hidden=true;
  welcome.hidden=false;
  if(player)showWelcome();else pickProfile();
@@ -3889,6 +3905,8 @@ function showWelcome(){
  window.scrollTo(0,0)
 }
 function launch(resume,rewindPacket=null){
+ welcomeSound.hidden=true;
+ fadeIntro(proChime,1100,stopIntroChime);
  stopSnort();
  startRewindJournal(resume,rewindPacket);
  playing=true;welcome.hidden=true;mainGame.hidden=false;window.scrollTo(0,0);
