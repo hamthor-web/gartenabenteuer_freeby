@@ -21,7 +21,7 @@ source=(here/'index.html').read_text(encoding='utf8')
 source=source.replace('@@cave-echo@@','data:audio/mpeg;base64,'+base64.b64encode((here/'jemand-echo.mp3').read_bytes()).decode('ascii'))
 for file in ['start.css','start.html','start.js']:
  source=source.replace('@@'+file+'@@',(here/file).read_text(encoding='utf8'))
-for name,kind in [('Buecherwand.mp4','video/mp4'),('Buecherwand.webp','image/webp')]:
+for name,kind in [('Koshi.m4a','audio/mp4'),('Buecherwand.mp4','video/mp4'),('Buecherwand.webp','image/webp')]:
  data[name]='data:'+kind+';base64,'+base64.b64encode((here/name).read_bytes()).decode()
 import shutil,json
 web=out/'web'
@@ -40,7 +40,7 @@ for weight in ['Regular','Bold']:
  page=page.replace(f'@@font-{weight}@@','medien/'+name)
  source=source.replace(f'@@font-{weight}@@','data:font/ttf;base64,'+base64.b64encode(font).decode('ascii'))
 for mode in ['android','html']:
- text=re.sub(r'@@((?:[0-9]+|Buecherwand)[.][a-z0-9]+)@@',lambda m:m[1] if mode=='android' and not m[1].endswith(('.mp4','.webm')) else data[m[1]],source)
+ text=re.sub(r'@@((?:[0-9]+|Buecherwand|Koshi)[.][a-z0-9]+)@@',lambda m:m[1] if mode=='android' and not m[1].endswith(('.mp4','.webm','.m4a')) else data[m[1]],source)
  assert '@@' not in text
  (assets/'index.html' if mode=='android' else out/'Gartenabenteuer.html').write_text(text,encoding='utf8')
 

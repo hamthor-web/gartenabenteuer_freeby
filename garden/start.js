@@ -63,6 +63,37 @@ function pickProfile(){
 const prologue=$('#prologue'),proFilm=$('#proFilm');
 const proLines=['Weißt du, was ich mich manchmal frage?','Wie wäre es wohl, selbst in einer Geschichte zu sein?','Oh! Was ist denn das?','Huch!','Ähm … kommst du mit?'];
 let proPage=0,proScale=100;
+const proChime=$('#proChime'),proSound=$('#proSound');
+let chimeBlocked=false,chimeOff=false,chimeAttempt=0;
+function playIntroChime(){
+ if(chimeOff || prologue.hidden)return;
+ const attempt=++chimeAttempt;
+ chimeBlocked=false;
+ proChime.currentTime=0;
+ proSound.textContent='Ton aus';
+ proChime.play().catch(error=>{
+  if(attempt!==chimeAttempt)return;
+  chimeBlocked=error.name==='NotAllowedError';
+  proSound.textContent='Ton an';
+ });
+}
+function stopIntroChime(){
+ chimeAttempt++;
+ chimeBlocked=false;
+ proChime.pause();
+ proChime.currentTime=0;
+ proSound.textContent='Ton an';
+}
+proChime.onended=()=>{proSound.textContent='Ton an'};
+proSound.onclick=()=>{
+ if(!proChime.paused){chimeOff=true;stopIntroChime();return}
+ chimeOff=false;
+ if(proPage===0 && !motionReduced()){
+  proFilm.currentTime=0;
+  proFilm.play().catch(()=>{proFilm.controls=true});
+ }
+ playIntroChime();
+};
 function openBook(){
  walker.stop();footsteps.stop();stopSnort();stopCaveEcho();
 
@@ -71,6 +102,7 @@ function openBook(){
  bookPage(0);
 }
 function bookPage(n){
+ if(n===0 || (n===1 && chimeBlocked))playIntroChime();
  proPage=n;prologue.dataset.page=String(n);
  $('#proLine').textContent=proLines[n];$('#proNext').textContent=n===4?'Na klar!':'Weiter';
  $('#proBook').hidden=n<2;
@@ -83,6 +115,7 @@ function bookPage(n){
  window.scrollTo(0,0)
 }
 function leaveBook(){
+ stopIntroChime();
  proFilm.pause();prologue.hidden=true;
  welcome.hidden=false;
  if(player)showWelcome();else pickProfile();
