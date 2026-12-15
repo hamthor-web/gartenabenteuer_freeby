@@ -12,3 +12,6 @@ Für die Wiedererkennung soll im Gartenabenteuer dieselbe Koshi-Tonfolge wie auf
 Einmal beim Introstart abspielen. Sperrt der Browser den Ton, startet er bei „Ton an“ oder beim ersten „Weiter“. „Ton an“ auf der ersten Seite startet den Film mit Klang neu. Überspringen und Verlassen stoppen den Ton. Die übrigen Geräusche bleiben unabhängig.
 
 Geprüft mit Chromium bei erlaubtem und gesperrtem Autostart in Webfassung, Android-HTML und Offline-Datei. Navigation und Bedienelemente in sechs simulierten Bildschirmformaten mit drei Größenstufen geprüft. Kein Test auf echten Geräten.
+
+
+Am 15.12.2026 bestätigte Heike, dass sie „Koshi Wind Chime Soundscape_Audio.mp3“ mit Google Flow Music erzeugt hat. Der Ausschnitt im Gartenintro stammt aus dieser Aufnahme.
