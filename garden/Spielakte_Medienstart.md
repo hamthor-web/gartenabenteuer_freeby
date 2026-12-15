@@ -15,3 +15,11 @@ Geprüft mit Chromium bei erlaubtem und gesperrtem Autostart in Webfassung, Andr
 
 
 Am 15.12.2026 bestätigte Heike, dass sie „Koshi Wind Chime Soundscape_Audio.mp3“ mit Google Flow Music erzeugt hat. Der Ausschnitt im Gartenintro stammt aus dieser Aufnahme.
+
+## 15. Dezember 2026 · Längere Musik bis zum Spielstart
+
+Diese Entscheidung ersetzt den kurzen Ausklang im Intro. KoshiIntro.m4a beginnt mit der bekannten Folge bei 10,185 Sekunden der Originalaufnahme. Die lauteren Abschnitte sind abgesenkt, Ende und Anfang der Aufnahme über drei Sekunden verbunden. Dauer rund 171 Sekunden mit Wiederholung. Die Kurzfassung bleibt erhalten.
+
+Beim Blättern, Überspringen des Intros, Lesen der Informationen und Wechseln des Kindes läuft die Musik weiter. „Ton aus“ pausiert sie. Erst Spielbeginn, Fortsetzen oder der bestätigte Neustart lösen das Ausblenden über 1,1 Sekunden aus. Der Spielstart wartet darauf nicht.
+
+Chromium mit erlaubtem und blockiertem Autostart in Web-, Android-HTML- und Offline-Fassung geprüft. Wiederholung, Navigation, Anmeldung, Informationen, Tonsteuerung, Spielstart und Fortsetzen geprüft. Keine Hörabnahme auf physischen Geräten.

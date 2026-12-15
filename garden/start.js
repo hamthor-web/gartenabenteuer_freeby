@@ -64,35 +64,47 @@ const prologue=$('#prologue'),proFilm=$('#proFilm');
 const proLines=['Weißt du, was ich mich manchmal frage?','Wie wäre es wohl, selbst in einer Geschichte zu sein?','Oh! Was ist denn das?','Huch!','Ähm … kommst du mit?'];
 let proPage=0,proScale=100;
 const proChime=$('#proChime'),proSound=$('#proSound');
+function fadeIntro(sound, duration, done) {
+  if (sound.paused) return done();
+  const start = performance.now();
+  const volume = sound.volume;
+  const timer = setInterval(() => {
+    const left = Math.max(0, 1 - (performance.now() - start) / duration);
+    sound.volume = volume * left * left;
+    if (left === 0 || sound.paused) {
+      clearInterval(timer);
+      sound.pause();
+      sound.volume = volume;
+      done();
+    }
+  }, 20);
+}
+const welcomeSound=$('#welcomeSound');
 let chimeBlocked=false,chimeOff=false,chimeAttempt=0;
+function chimeLabel(text){
+ proSound.textContent=welcomeSound.textContent=text;
+}
 function playIntroChime(){
- if(chimeOff || prologue.hidden)return;
+ if(chimeOff || playing || !proChime.paused)return;
  const attempt=++chimeAttempt;
  chimeBlocked=false;
- proChime.currentTime=0;
- proSound.textContent='Ton aus';
+ chimeLabel('Ton aus');
  proChime.play().catch(error=>{
   if(attempt!==chimeAttempt)return;
   chimeBlocked=error.name==='NotAllowedError';
-  proSound.textContent='Ton an';
+  chimeLabel('Ton an');
  });
 }
 function stopIntroChime(){
  chimeAttempt++;
  chimeBlocked=false;
  proChime.pause();
- proChime.currentTime=0;
- proSound.textContent='Ton an';
+ chimeLabel('Ton an');
 }
-proChime.onended=()=>{proSound.textContent='Ton an'};
-proSound.onclick=()=>{
- if(!proChime.paused){chimeOff=true;stopIntroChime();return}
- chimeOff=false;
- if(proPage===0 && !motionReduced()){
-  proFilm.currentTime=0;
-  proFilm.play().catch(()=>{proFilm.controls=true});
- }
- playIntroChime();
+proSound.onclick=welcomeSound.onclick=()=>{
+ chimeOff=!proChime.paused;
+ if(chimeOff)stopIntroChime();
+ else playIntroChime();
 };
 function openBook(){
  walker.stop();footsteps.stop();stopSnort();stopCaveEcho();
@@ -115,7 +127,8 @@ function bookPage(n){
  window.scrollTo(0,0)
 }
 function leaveBook(){
- stopIntroChime();
+ welcomeSound.hidden=false;
+ if(chimeBlocked)playIntroChime();
  proFilm.pause();prologue.hidden=true;
  welcome.hidden=false;
  if(player)showWelcome();else pickProfile();
@@ -153,6 +166,8 @@ function showWelcome(){
  window.scrollTo(0,0)
 }
 function launch(resume,rewindPacket=null){
+ welcomeSound.hidden=true;
+ fadeIntro(proChime,1100,stopIntroChime);
  stopSnort();
  startRewindJournal(resume,rewindPacket);
  playing=true;welcome.hidden=true;mainGame.hidden=false;window.scrollTo(0,0);

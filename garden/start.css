@@ -305,3 +305,6 @@ button,input,select,textarea,summary{font-family:Andika,Arial,sans-serif}
  #prologue .proTools button{padding-inline:5px;font-size:16px}
  #prologue:not([data-page="3"]) #proLine{padding:.86em 9%;line-height:1.23}
 }
+
+#welcome .toprow{flex-wrap:wrap;gap:6px}
+#welcome #welcomeSound:not(.infoBtn){width:auto;margin:0;padding:6px 12px;min-height:44px}
