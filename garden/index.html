@@ -618,24 +618,47 @@ function stopSnort(){
 }
 window.addEventListener('pagehide',()=>snort.pause());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)snort.pause()});
-let caveEcho=null,echoPage=false,echoTimer;
+let caveEcho=null,echoPage=false,echoTimer,echoAttempt=0;
 const echoReadingTime=3500;
+const caveEchoFile='@@cave-echo-file@@',caveEchoEmbedded='@@cave-echo@@';
 function prepareCaveEcho(){
- if(!caveEcho){caveEcho=new Audio('@@cave-echo@@');caveEcho.preload='auto'}
+ if(!caveEcho){caveEcho=new Audio(caveEchoFile||caveEchoEmbedded);caveEcho.preload='auto'}
  return caveEcho;
 }
 function stopCaveEcho(){
- clearTimeout(echoTimer);
+ clearTimeout(echoTimer);echoAttempt++;
  if(caveEcho){caveEcho.pause();try{caveEcho.currentTime=0}catch{}}
 }
-function playCaveEcho(){
+function playCaveEcho(immediate=false){
  if(rewindRunning)return;
  clearTimeout(echoTimer);
- echoTimer=setTimeout(()=>{
-   if(!echoPage||rewindRunning||!playing||document.hidden||!floating.isConnected)return;
-   if(panel.open){panel.addEventListener('close',()=>{if(echoPage)playCaveEcho()},{once:true});return}
-   try{const sound=prepareCaveEcho();sound.currentTime=0;sound.play().catch(()=>{})}catch{}
- },echoReadingTime);
+ const attempt=++echoAttempt;
+ function active(){return attempt===echoAttempt&&echoPage&&!rewindRunning&&playing&&!document.hidden&&floating.isConnected}
+ function fail(){
+   if(!active())return;
+   const retry=$('#actions [data-echo-replay]');
+   if(retry){retry.hidden=false;retry.style.display='';retry.disabled=false}
+ }
+ function start(){
+   if(!active())return;
+   if(panel.open){panel.addEventListener('close',()=>{if(active())playCaveEcho()},{once:true});return}
+   const sound=prepareCaveEcho();
+   // An offline media load can fail on older caches. Retain the identical
+   // embedded recording as a fallback; a real tap also unlocks mobile audio.
+   if(sound.error&&caveEchoFile&&!sound.src.startsWith('data:'))sound.src=caveEchoEmbedded;
+   try{
+     sound.currentTime=0;
+     const retry=$('#actions [data-echo-replay]');
+     const playback=sound.play();
+     if(playback)playback.then(()=>{if(active()&&retry){retry.hidden=true;retry.style.display='none'}}).catch(error=>{
+       if(!active())return;
+       if(error?.name!=='NotAllowedError'&&caveEchoFile&&!sound.src.startsWith('data:')){
+         sound.src=caveEchoEmbedded;start();
+       }else fail();
+     });
+   }catch{fail()}
+ }
+ if(immediate)start();else echoTimer=setTimeout(start,echoReadingTime);
 }
 window.addEventListener('pagehide',stopCaveEcho);
 document.addEventListener('visibilitychange',()=>{
@@ -2186,13 +2209,17 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       spirit.src=derwischConversationPoses[1].src;spirit.style.left='51%';
       if(progress.orderRocks)return followYarn(yarnCanvas());if(progress.n===3)return openBox();
       if(progress.n)return clue();
-      say('','Ist hier unten jemand?');echoPage=true;playCaveEcho();const echoNext=button('Weiter',()=>{
+      say('','Ist hier unten jemand?');echoPage=true;const echoNext=button('Weiter',()=>{
  const lines=['Ah, offensichtlich ist hier JEMAND.','Mal sehen, ob ich ihn finde.','Da steht ja eine Truhe!'];
  function nextLine(i=0){say('',lines[i]);button('Weiter',i+1<lines.length?()=>nextLine(i+1):readChest,'action').captureBack=()=>()=>nextLine(i)}
  nextLine()
  function readChest(){say('Auf der Truhe steht etwas geschrieben.','Drei Wörter öffnen meinen Deckel.','','',null);
       button('Erstes Rätsel lesen',clue,'action');back();}},'action');
       echoNext.captureBack=()=>arrive;
+      const echoRetry=button('Echo anhören',()=>playCaveEcho(true));
+      echoRetry.dataset.replay='';echoRetry.dataset.echoReplay='';
+      echoRetry.hidden=true;echoRetry.style.display='none';
+      playCaveEcho();
     }
     function land(){
       if(!film.isConnected)return;

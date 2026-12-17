@@ -26,7 +26,8 @@ data['01.webp']='data:image/webp;base64,'+base64.b64encode(fork).decode('ascii')
 (assets/'01.webp').write_bytes(fork)
 source=(here/'index.html').read_text(encoding='utf8')
 # Embed Heike's approved cave echo in both offline builds.
-source=source.replace('@@cave-echo@@','data:audio/mpeg;base64,'+base64.b64encode((here/'jemand-echo.mp3').read_bytes()).decode('ascii'))
+echo=(here/'jemand-echo.mp3').read_bytes()
+source=source.replace('@@cave-echo@@','data:audio/mpeg;base64,'+base64.b64encode(echo).decode('ascii'))
 for file in ['start.css','start.html','start.js']:
  source=source.replace('@@'+file+'@@',(here/file).read_text(encoding='utf8'))
 for name,kind in [('KoshiIntro.m4a','audio/mp4'),('Buecherwand.mp4','video/mp4'),('Buecherwand.webp','image/webp')]:
@@ -38,6 +39,11 @@ page=source.replace('</head>',(web/'head.html').read_text()+'</head>')
 (web/'head.html').unlink()
 media=web/'medien'
 media.mkdir(exist_ok=True)
+# Explicitly cache the original recording for PWA media requests.
+echo_name='jemand-echo-'+hashlib.sha256(echo).hexdigest()[:12]+'.mp3'
+(media/echo_name).write_bytes(echo)
+page=page.replace('@@cave-echo-file@@','medien/'+echo_name)
+source=source.replace('@@cave-echo-file@@','')
 # Version both coordinated backgrounds to avoid old PWA cache entries.
 versioned={'01.webp':fork,'16.webp':well}
 for name in versioned:

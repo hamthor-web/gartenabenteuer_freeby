@@ -237,7 +237,7 @@ let rewindOverlay=null,rewindAvailable=false;
 try{sessionStorage.setItem(rewindKey+'.check','1');sessionStorage.removeItem(rewindKey+'.check');rewindAvailable=true}catch{}
 function rewindButtons(){
  return Array.from(document.querySelectorAll('#scene button,#actions button')).filter(b=>
-  !b.disabled&&!b.closest('[hidden],[inert]')&&b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'&&!b.matches('[data-restart]'));
+  !b.disabled&&!b.closest('[hidden],[inert]')&&b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'&&!b.matches('[data-restart],[data-echo-replay]'));
 }
 function rewindLabel(b){
  return [b.id||'',b.getAttribute('aria-label')||'',b.textContent.trim(),b.dataset.chest??'',b.dataset.door??'',b.dataset.path??'',b.className].join('|')
