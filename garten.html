@@ -1706,10 +1706,61 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
   const scene=landscape.querySelector('img.layer');
   const meanings=['Mit dem Eimer holst du Wasser aus dem Brunnen.','Wenn du die Kurbel drehst, zieht sie den Eimer nach oben.','Ein Seil ist eine sehr dicke Schnur.','Eine Ranke ist ein Teil einer Pflanze, der sich um etwas windet.'];
   const film=well?yarnCanvas():null;
+  const sparkleFilm=well?yarnCanvas():null;
   if(well)scene.classList.add('well-view');
   if(well){
     film.style.pointerEvents='none';film.style.zIndex='4';
+    sparkleFilm.style.pointerEvents='none';sparkleFilm.style.zIndex='4';
     scene.addEventListener('load',()=>{if(!state.route&&film.isConnected)paint(state.lift||0)},{once:true});
+  }
+  // A separate canvas keeps the felt art static while the light points twinkle.
+  const vineStars=[[11,-11,2.1,0],[34,8,2.4,1.3],[54,14,2.2,3],[75,8,2.8,4.7],[93,-15,2.1,2.2],[109,-29,2.6,5.3],[130,-23,2,3.8],[125,-4,2.1,.8],[48,-1,1.4,4.2],[32,-8,2,2.7],[112,-39,1.8,1.7]];
+  let sparkleFrame=null,sparkleLift=0,sparkleLast=-Infinity;
+  function stopVineSparkles(){
+    if(sparkleFrame!==null)cancelAnimationFrame(sparkleFrame);
+    sparkleFrame=null;sparkleLift=0;sparkleLast=-Infinity;
+    if(sparkleFilm)sparkleFilm.getContext('2d').clearRect(0,0,1672,941);
+  }
+  function drawVineSparkles(t){
+    const c=sparkleFilm.getContext('2d'),v=Math.min(1,sparkleLift*1.4);
+    c.clearRect(0,0,1672,941);c.save();c.scale(1672/660,941/371);
+    c.translate(158,167-12*sparkleLift);c.scale(v,v);
+    for(const [x,y,r,p] of vineStars){
+      const a=.16+.84*Math.pow((1+Math.sin(t*2*Math.PI/3+p))/2,2.7);
+      const s=1.55*r*(.55+.45*a);
+      c.globalAlpha=a;
+      const g=c.createRadialGradient(x,y,0,x,y,s*2.5);
+      g.addColorStop(0,'#fff9c8b0');g.addColorStop(1,'#fff9c800');
+      c.fillStyle=g;c.fillRect(x-s*2.5,y-s*2.5,s*5,s*5);
+      c.fillStyle='#fffee4';c.beginPath();c.moveTo(x,y-s*1.65);
+      c.quadraticCurveTo(x+.36*s,y-.38*s,x+s,y);
+      c.quadraticCurveTo(x+.36*s,y+.38*s,x,y+s*1.65);
+      c.quadraticCurveTo(x-.36*s,y+.38*s,x-s,y);
+      c.quadraticCurveTo(x-.36*s,y-.38*s,x,y-s*1.65);c.fill();
+    }
+    c.restore();
+  }
+  function sparkleVisible(){
+    return !!(sparkleFilm?.isConnected&&film.isConnected&&scene.isConnected&&
+      scene.classList.contains('well-view')&&sparkleLift>0);
+  }
+  function sparkleTick(now){
+    sparkleFrame=null;
+    if(!sparkleVisible()){stopVineSparkles();return}
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){drawVineSparkles(0);return}
+    // 30 fps is sufficient for the slow, three-second cycle.
+    if(now-sparkleLast>=32){drawVineSparkles(rewindRunning?0:now/1000);sparkleLast=now}
+    sparkleFrame=requestAnimationFrame(sparkleTick);
+  }
+  function syncVineSparkles(p){
+    sparkleLift=p;
+    if(!sparkleVisible()){stopVineSparkles();return}
+    drawVineSparkles(motionReduced()?0:performance.now()/1000);
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+      if(sparkleFrame!==null)cancelAnimationFrame(sparkleFrame);
+      sparkleFrame=null;return;
+    }
+    if(sparkleFrame===null)sparkleFrame=requestAnimationFrame(sparkleTick);
   }
   function paint(p){
     state.lift=p;
@@ -1783,15 +1834,15 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
             f.beginPath();f.moveTo(x,y);f.lineTo(x+random()*3-1.5,y+random()*3-1.5);
             f.strokeStyle=random()<.52?'#fff9b54d':'#173e1640';f.lineWidth=.2+random()*.42;f.stroke();
           }
-          f.setLineDash([2.1,2.1]);f.strokeStyle='#e7e5a5';f.lineWidth=.8;
+          f.setLineDash([2.1,2.1]);f.strokeStyle='#fff9c9';f.lineWidth=.8;
           f.stroke(width?shape:new Path2D('M2 0 Q11 -2 22 0'));f.restore();
         }
         const guide=document.createElementNS('http://www.w3.org/2000/svg','path');
         guide.setAttribute('d',path);
-        felt(new Path2D(path),9,['#234721','#466427','#639035']);
+        felt(new Path2D(path),9,['#31562a','#8fc449','#c8ef75']);
         for(const [x,y,a] of [[30,6,-1],[55,14,.8],[82,1,-2],[98,-25,-1],[125,-26,-.5]]){
           f.save();f.translate(x,y);f.rotate(a);
-          felt(new Path2D('M0 0 Q7 -16 25 0 Q13 16 0 0'),0,['#324b1b','#62832b',x%2?'#99bb3c':'#76a42c']);
+          felt(new Path2D('M0 0 Q7 -16 25 0 Q13 16 0 0'),0,['#355b28','#92c73e',x%2?'#dcfa91':'#c3ef70']);
           f.restore();
         }
         vineArt=fabric;
@@ -1800,6 +1851,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       c.restore();
     }
     c.restore();
+    syncVineSparkles(p);
   }
   let liftRun=0;
   function lift(note){
@@ -1856,6 +1908,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
     });
   }
   function inside(ladder){
+    stopVineSparkles();
     scene.classList.remove('well-view');
     hero.style.opacity='0';
     film.style.zIndex='7';
