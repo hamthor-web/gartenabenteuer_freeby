@@ -16,6 +16,10 @@ for i,m in enumerate(re.finditer(rb'data:(?:image|video)/([a-z0-9]+);base64,([A-
  if name.endswith(('.webm','.mp4')):(assets/name).unlink(missing_ok=True)
  else:(assets/name).write_bytes(base64.b64decode(m[2]))
 assert len(data)==29
+# Freigegebene Brunnenkulisse: Archiv bleibt unverändert; alle drei Builds nutzen dieselbe Grafik.
+well=(here.parent/'assets'/'landschaften'/'brunnen-ranke.webp').read_bytes()
+data['16.webp']='data:image/webp;base64,'+base64.b64encode(well).decode('ascii')
+(assets/'16.webp').write_bytes(well)
 source=(here/'index.html').read_text(encoding='utf8')
 # Embed Heike's approved cave echo in both offline builds.
 source=source.replace('@@cave-echo@@','data:audio/mpeg;base64,'+base64.b64encode((here/'jemand-echo.mp3').read_bytes()).decode('ascii'))
