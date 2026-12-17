@@ -20,6 +20,10 @@ assert len(data)==29
 well=(here.parent/'assets'/'landschaften'/'brunnen-ranke.webp').read_bytes()
 data['16.webp']='data:image/webp;base64,'+base64.b64encode(well).decode('ascii')
 (assets/'16.webp').write_bytes(well)
+# The wide fork view must show the same garden geography as the well close-up.
+fork=(here.parent/'assets'/'landschaften'/'weggabelung-ranke.webp').read_bytes()
+data['01.webp']='data:image/webp;base64,'+base64.b64encode(fork).decode('ascii')
+(assets/'01.webp').write_bytes(fork)
 source=(here/'index.html').read_text(encoding='utf8')
 # Embed Heike's approved cave echo in both offline builds.
 source=source.replace('@@cave-echo@@','data:audio/mpeg;base64,'+base64.b64encode((here/'jemand-echo.mp3').read_bytes()).decode('ascii'))
@@ -34,11 +38,13 @@ page=source.replace('</head>',(web/'head.html').read_text()+'</head>')
 (web/'head.html').unlink()
 media=web/'medien'
 media.mkdir(exist_ok=True)
-# Version the approved well background URL to prevent a previously installed PWA
-# from mixing the new scene code with the old cached woodland background.
-(media/'16.webp').unlink(missing_ok=True)
+# Version both coordinated backgrounds to avoid old PWA cache entries.
+versioned={'01.webp':fork,'16.webp':well}
+for name in versioned:
+ (media/name).unlink(missing_ok=True)
+ for stale in media.glob(Path(name).stem+'-*'+Path(name).suffix):stale.unlink()
 for name,uri in data.items():
- web_name='16-'+hashlib.sha256(well).hexdigest()[:12]+'.webp' if name=='16.webp' else name
+ web_name=Path(name).stem+'-'+hashlib.sha256(versioned[name]).hexdigest()[:12]+Path(name).suffix if name in versioned else name
  (media/web_name).write_bytes(base64.b64decode(uri.split(',')[1]))
  page=page.replace('@@'+name+'@@','medien/'+web_name)
 for weight in ['Regular','Bold']:
