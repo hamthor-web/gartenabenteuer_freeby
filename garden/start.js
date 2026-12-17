@@ -372,7 +372,7 @@ function oldPrompt(entry,current){
 }
 async function waitForRewindPage(entry,legacy=false){
  // Older saves can still contain the former names in dialogue and button labels.
- const rename=text=>text.replace(/Tüdelino|Flämmchen/g,'Wollke').replace(/Flitzi/g,'Häkelgeist');
+ const rename=text=>text.replace(/Tüdelino|Flämmchen/g,'Wollke').replace(/Flitzi/g,'Häkelgeist').replace(/Ist hier unten jemand\?/g,'Ist da jemand?');
  const key=rename(entry.key),label=rename(entry.label);
  const end=performance.now()+8000;
  while(performance.now()<end){

@@ -25,8 +25,8 @@ fork=(here.parent/'assets'/'landschaften'/'weggabelung-ranke.webp').read_bytes()
 data['01.webp']='data:image/webp;base64,'+base64.b64encode(fork).decode('ascii')
 (assets/'01.webp').write_bytes(fork)
 source=(here/'index.html').read_text(encoding='utf8')
-# Embed Heike's approved cave echo in both offline builds.
-echo=(here/'jemand-echo.mp3').read_bytes()
+# Embed the cleaned question followed by the unchanged original echo.
+echo=(here/'brunnen-frage-echo.mp3').read_bytes()
 source=source.replace('@@cave-echo@@','data:audio/mpeg;base64,'+base64.b64encode(echo).decode('ascii'))
 for file in ['start.css','start.html','start.js']:
  source=source.replace('@@'+file+'@@',(here/file).read_text(encoding='utf8'))
@@ -40,7 +40,8 @@ page=source.replace('</head>',(web/'head.html').read_text()+'</head>')
 media=web/'medien'
 media.mkdir(exist_ok=True)
 # Explicitly cache the original recording for PWA media requests.
-echo_name='jemand-echo-'+hashlib.sha256(echo).hexdigest()[:12]+'.mp3'
+echo_name='jemand-echo-frage-'+hashlib.sha256(echo).hexdigest()[:12]+'.mp3'
+for stale in media.glob('jemand-echo-*.mp3'):stale.unlink()
 (media/echo_name).write_bytes(echo)
 page=page.replace('@@cave-echo-file@@','medien/'+echo_name)
 source=source.replace('@@cave-echo-file@@','')

@@ -2209,7 +2209,7 @@ function encounter(place) {checkpoint={step:'visit',place:place===destinations.b
       spirit.src=derwischConversationPoses[1].src;spirit.style.left='51%';
       if(progress.orderRocks)return followYarn(yarnCanvas());if(progress.n===3)return openBox();
       if(progress.n)return clue();
-      say('','Ist hier unten jemand?');echoPage=true;const echoNext=button('Weiter',()=>{
+      say('','Ist da jemand?');echoPage=true;const echoNext=button('Weiter',()=>{
  const lines=['Ah, offensichtlich ist hier JEMAND.','Mal sehen, ob ich ihn finde.','Da steht ja eine Truhe!'];
  function nextLine(i=0){say('',lines[i]);button('Weiter',i+1<lines.length?()=>nextLine(i+1):readChest,'action').captureBack=()=>()=>nextLine(i)}
  nextLine()

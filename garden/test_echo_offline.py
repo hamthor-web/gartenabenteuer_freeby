@@ -1,12 +1,12 @@
-"""Verify the original delayed cave echo offline, including an autoplay rejection."""
+"""Verify the delayed question-and-echo sequence offline, including an autoplay rejection."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import hashlib, os, threading, functools, http.server
 garden=Path(__file__).parent
 root=garden/'out/web'
-original=(garden/'jemand-echo.mp3').read_bytes()
+original=(garden/'brunnen-frage-echo.mp3').read_bytes()
 digest=hashlib.sha256(original).hexdigest()
-url='medien/jemand-echo-'+digest[:12]+'.mp3'
+url='medien/jemand-echo-frage-'+digest[:12]+'.mp3'
 assert (root/url).read_bytes()==original
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
@@ -34,7 +34,7 @@ try:
             p.wait_for_function("document.querySelector('#story').textContent.startsWith('Kurz über dem Wasser')")
             p.evaluate("""reject=>{window.echoCount=0;window.echoStarted=-1; caveEcho.addEventListener('playing',()=>{echoCount++;echoStarted=performance.now()}); if(reject){let first=true;const play=caveEcho.play.bind(caveEcho);caveEcho.play=()=>{if(first){first=false;return Promise.reject(new DOMException('Autoplay test','NotAllowedError'))}return play()}}}""",reject)
             p.get_by_role('button',name='Weiter',exact=True).click()
-            p.wait_for_function("echoPage && floating.textContent.includes('Ist hier unten jemand?')")
+            p.wait_for_function("echoPage && floating.textContent.includes('Ist da jemand?')")
             # The question is visible and the echo remains silent during the reading pause.
             assert p.evaluate("caveEcho.paused && echoCount===0")
             p.wait_for_timeout(1500)
@@ -52,6 +52,9 @@ try:
                 p.wait_for_function('caveEcho.currentTime>.1&&!caveEcho.paused',timeout=9000)
                 assert not retry.is_visible()
             assert p.evaluate('echoCount===1')
+            assert p.evaluate('caveEcho.duration')>6.0
+            p.wait_for_function('caveEcho.currentTime>2.0 && !caveEcho.paused',timeout=8000)
+            assert p.evaluate('echoCount===1') # same continuous recording into the echo
             assert p.evaluate('caveEcho.src.includes("jemand-echo-")')
             p.get_by_role('button',name='Weiter',exact=True).click()
             assert p.evaluate('caveEcho.paused && caveEcho.currentTime===0')
@@ -59,7 +62,7 @@ try:
             p.wait_for_function("echoPage && !rewindRunning && caveEcho.currentTime>.1",timeout=60000)
             assert p.evaluate('echoCount===2')
             assert not errors,errors
-            print('PASS offline: original echo, reading pause, '+('blocked autoplay recovery' if reject else 'automatic playback')+', stop and replay on Back',flush=True)
+            print('PASS offline: spoken question, immediate echo, reading pause, '+('blocked autoplay recovery' if reject else 'automatic playback')+', stop and replay on Back',flush=True)
             c.close()
         b.close()
 finally:
