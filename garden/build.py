@@ -34,9 +34,13 @@ page=source.replace('</head>',(web/'head.html').read_text()+'</head>')
 (web/'head.html').unlink()
 media=web/'medien'
 media.mkdir(exist_ok=True)
+# Version the approved well background URL to prevent a previously installed PWA
+# from mixing the new scene code with the old cached woodland background.
+(media/'16.webp').unlink(missing_ok=True)
 for name,uri in data.items():
- (media/name).write_bytes(base64.b64decode(uri.split(',')[1]))
- page=page.replace('@@'+name+'@@','medien/'+name)
+ web_name='16-'+hashlib.sha256(well).hexdigest()[:12]+'.webp' if name=='16.webp' else name
+ (media/web_name).write_bytes(base64.b64decode(uri.split(',')[1]))
+ page=page.replace('@@'+name+'@@','medien/'+web_name)
 for weight in ['Regular','Bold']:
  font=(here/'fonts'/f'Andika-{weight}.ttf').read_bytes()
  name=f'Andika-{weight}.ttf'
